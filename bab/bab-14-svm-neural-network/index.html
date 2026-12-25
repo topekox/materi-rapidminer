@@ -16,6 +16,8 @@
         <link rel="prev" href="../bab-13-ensemble/">
       
       
+        <link rel="next" href="../bab-15-seleksi-fitur/">
+      
       
         
       
@@ -805,6 +807,10 @@
       
         
       
+        
+      
+        
+      
     
     
     
@@ -1120,6 +1126,62 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-15-seleksi-fitur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 15: Seleksi Fitur dan Reduksi Dimensi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-16-optimasi-validasi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 16: Optimasi dan Validasi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1513,8 +1575,10 @@
 <h3 id="bagian-c-neural-net">Bagian C: Neural Net<a class="headerlink" href="#bagian-c-neural-net" title="Permanent link">&para;</a></h3>
 <p><strong>Langkah 12.</strong> Buat proses seperti Bagian A, tetapi ganti learner dengan <strong>Neural Net</strong>. Atur <code>training cycles = 200</code>, <code>learning rate = 0.01</code>, <code>momentum = 0.9</code>. Pada parameter lanjutan, hapus centang <code>normalize</code> dan aktifkan seed 1992.</p>
 <p><img alt="Parameter Neural Net" src="../../assets/images/bab-14/06-parameter-neural-net.png" /></p>
-<p><strong>Langkah 13.</strong> Jalankan. Tab model menampilkan jaringannya: 60 atribut masuk, satu hidden layer yang dibuat otomatis, dan dua simpul keluaran. Gulir ke bawah untuk melihat keluarannya.</p>
-<p><img alt="Diagram jaringan saraf" src="../../assets/images/bab-14/07-model-neural-net.png" /></p>
+<p><strong>Langkah 13.</strong> Jalankan. Tab model menampilkan jaringannya: 60 atribut masuk, satu hidden layer berisi 32 simpul yang dibuat otomatis, dan dua simpul keluaran.</p>
+<p><img alt="Tampilan tab model Neural Net, sebagian jaringan" src="../../assets/images/bab-14/07-model-neural-net.png" /></p>
+<p>Jaringan ini lebih tinggi daripada layar, sehingga di tab model Anda perlu menggulir. Untuk melihatnya utuh, pilih <strong>File → Print/Export Image</strong>, pilih <strong>Neural Net</strong>, lalu <strong>Export Image</strong> dan simpan sebagai PNG. Gambar berikut adalah hasil ekspornya, dengan ruang kosong di kanan dipotong. Simpul abu-abu adalah <em>bias</em>, masukan tetap yang menggeser hasil perhitungan.</p>
+<p><img alt="Jaringan saraf utuh: 60 simpul masukan, 32 simpul hidden layer, dan 2 simpul keluaran" src="../../assets/images/bab-14/07-model-neural-net-utuh.png" width="400" /></p>
 <p><img alt="Neural Net tanpa normalisasi: accuracy 77,88% dan AUC 0,830" src="../../assets/images/bab-14/08-performa-nn-tanpa.png" /></p>
 <p><strong>Langkah 14.</strong> Tambahkan <strong>Normalize</strong> dan <strong>Apply Normalize</strong> seperti Langkah 6 sampai 10, lalu jalankan.</p>
 <p><img alt="Neural Net dengan normalisasi: accuracy 77,90% dan AUC 0,863" src="../../assets/images/bab-14/09-performa-nn-normalize.png" /></p>
@@ -1726,7 +1790,7 @@
 <li><code>gamma</code> yang tidak cocok membuat kernel radial menebak satu kelas saja.</li>
 <li><strong>Polynominal by Binominal Classification</strong> memungkinkan model dua kelas dipakai untuk banyak kelas.</li>
 </ul>
-<p>Di Bab 15, Anda akan mempelajari seleksi fitur dan reduksi dimensi untuk mengurangi atribut Sonar.</p>
+<p>Di <a href="../bab-15-seleksi-fitur/">Bab 15</a>, Anda akan mempelajari seleksi fitur dan reduksi dimensi untuk mengurangi atribut Sonar.</p>
 
 
 
@@ -1779,6 +1843,22 @@
             </div>
           </a>
         
+        
+          
+          <a href="../bab-15-seleksi-fitur/" class="md-footer__link md-footer__link--next" aria-label="Selanjutnya: Bab 15: Seleksi Fitur dan Reduksi Dimensi">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Selanjutnya
+              </span>
+              <div class="md-ellipsis">
+                Bab 15: Seleksi Fitur dan Reduksi Dimensi
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
         
       </nav>
     
