@@ -55,6 +55,7 @@ nav:
       - "Bab 7: Penggabungan dan Ringkasan": bab/bab-07-penggabungan-dan-ringkasan.md
   - "Bagian 3: Pemodelan":
       - "Bab 8: Klasifikasi": bab/bab-08-klasifikasi.md
+      - "Bab 9: Evaluasi Model": bab/bab-09-evaluasi-model.md
 
 # --- Plugins ----------------------------------------------------------------
 plugins:

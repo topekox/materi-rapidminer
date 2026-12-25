@@ -290,4 +290,4 @@ Masukkan `Life Boat` ke dalam atribut **Logistic Regression**. Apa yang terjadi 
 - Bandingkan akurasi dengan tebakan paling sederhana.
 - Buang atribut yang tidak akan tersedia saat model dipakai.
 
-Di Bab 9, Anda akan mengevaluasi model dengan precision, recall, AUC, dan Cross Validation.
+Di [Bab 9](bab-09-evaluasi-model.md), Anda akan mengevaluasi model dengan precision, recall, AUC, dan Cross Validation.
