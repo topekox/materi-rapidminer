@@ -1,0 +1,1667 @@
+
+<!doctype html>
+<html lang="id" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Materi pembelajaran RapidMiner untuk data mining dan machine learning.">
+      
+      
+      
+        <link rel="canonical" href="https://topekox.github.io/materi-rapidminer/bab/bab-06-transformasi-data/">
+      
+      
+        <link rel="prev" href="../bab-05-pembersihan-data/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Bab 6: Transformasi Data - Materi RapidMiner</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#bab-6-transformasi-data" class="md-skip">
+          Lewati ke isi
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Materi RapidMiner" class="md-header__button md-logo" aria-label="Materi RapidMiner" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Materi RapidMiner
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Bab 6: Transformasi Data
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Theme: system (click for light)"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Theme: system (click for light)" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Theme: light (click for dark)"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Theme: light (click for dark)" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Theme: dark (click for system)"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Theme: dark (click for system)" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Cari" placeholder="Cari" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Cari">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Kosongkan" aria-label="Kosongkan" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Mempersiapkan pencarian
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigasi" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Materi RapidMiner" class="md-nav__button md-logo" aria-label="Materi RapidMiner" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Materi RapidMiner
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Beranda
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bagian 1: Pemula
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Bagian 1: Pemula
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-01-pengenalan-data-mining/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 1: Pengenalan Data Mining
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-02-mengenal-rapidminer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 2: Mengenal RapidMiner
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-03-mengelola-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 3: Mengelola Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-04-eksplorasi-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 4: Eksplorasi Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bagian 2: Persiapan Data
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Bagian 2: Persiapan Data
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-05-pembersihan-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 5: Pembersihan Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 6: Transformasi Data
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 6: Transformasi Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Daftar isi">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Daftar isi
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tujuan-pembelajaran" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tujuan pembelajaran
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#konsep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Konsep
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Konsep">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#apa-itu-transformasi-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Apa itu transformasi data?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#istilah" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Istilah
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dua-cara-normalisasi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dua cara normalisasi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#persiapan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Persiapan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#langkah-detail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Langkah detail
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Langkah detail">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bagian-a-memilih-baris-dan-kolom" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian A: Memilih baris dan kolom
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bagian-b-membuat-atribut-jumlah-anggota-keluarga" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian B: Membuat atribut jumlah anggota keluarga
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bagian-c-mengelompokkan-umur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian C: Mengelompokkan umur
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bagian-d-menyamakan-skala-dan-mengubah-kategori" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian D: Menyamakan skala dan mengubah kategori
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contoh-apakah-bepergian-sendiri-berkaitan-dengan-keselamatan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contoh: Apakah bepergian sendiri berkaitan dengan keselamatan?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kesalahan-umum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kesalahan umum
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#latihan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Latihan">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#latihan-1-mudah-menyaring-penumpang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan 1 (mudah): Menyaring penumpang
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#latihan-2-sedang-atribut-keluarga" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan 2 (sedang): Atribut keluarga
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#latihan-3-menantang-pengaruh-normalisasi-pada-outlier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan 3 (menantang): Pengaruh normalisasi pada outlier
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jawaban" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jawaban
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ringkasan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ringkasan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Daftar isi">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Daftar isi
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tujuan-pembelajaran" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tujuan pembelajaran
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#konsep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Konsep
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Konsep">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#apa-itu-transformasi-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Apa itu transformasi data?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#istilah" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Istilah
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dua-cara-normalisasi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dua cara normalisasi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#persiapan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Persiapan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#langkah-detail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Langkah detail
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Langkah detail">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bagian-a-memilih-baris-dan-kolom" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian A: Memilih baris dan kolom
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bagian-b-membuat-atribut-jumlah-anggota-keluarga" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian B: Membuat atribut jumlah anggota keluarga
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bagian-c-mengelompokkan-umur" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian C: Mengelompokkan umur
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bagian-d-menyamakan-skala-dan-mengubah-kategori" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian D: Menyamakan skala dan mengubah kategori
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contoh-apakah-bepergian-sendiri-berkaitan-dengan-keselamatan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contoh: Apakah bepergian sendiri berkaitan dengan keselamatan?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kesalahan-umum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kesalahan umum
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#latihan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Latihan">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#latihan-1-mudah-menyaring-penumpang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan 1 (mudah): Menyaring penumpang
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#latihan-2-sedang-atribut-keluarga" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan 2 (sedang): Atribut keluarga
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#latihan-3-menantang-pengaruh-normalisasi-pada-outlier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan 3 (menantang): Pengaruh normalisasi pada outlier
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jawaban" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jawaban
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ringkasan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ringkasan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigasi" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Beranda
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../bab-05-pembersihan-data/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Bagian 2: Persiapan Data
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="bab-6-transformasi-data">Bab 6: Transformasi Data<a class="headerlink" href="#bab-6-transformasi-data" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Versi yang dipakai</p>
+<p>Langkah, screenshot, dan angka hasil di bab ini diambil dari <strong>Rapidminer AI Studio Educational 2609</strong> di macOS. Nama operator dan parameter bisa berbeda pada versi lain.</p>
+</div>
+<h2 id="tujuan-pembelajaran">Tujuan pembelajaran<a class="headerlink" href="#tujuan-pembelajaran" title="Permanent link">&para;</a></h2>
+<p>Setelah menyelesaikan bab ini, Anda dapat:</p>
+<ol>
+<li>menyaring baris dengan <strong>Filter Examples</strong> dan memilih kolom dengan <strong>Select Attributes</strong>;</li>
+<li>membuat atribut baru dengan <strong>Generate Attributes</strong>;</li>
+<li>mengelompokkan angka menjadi kategori dengan <strong>Discretize</strong>;</li>
+<li>menyamakan skala dengan <strong>Normalize</strong>;</li>
+<li>mengubah kategori menjadi angka dengan <strong>Nominal to Numerical</strong>.</li>
+</ol>
+<h2 id="konsep">Konsep<a class="headerlink" href="#konsep" title="Permanent link">&para;</a></h2>
+<h3 id="apa-itu-transformasi-data">Apa itu transformasi data?<a class="headerlink" href="#apa-itu-transformasi-data" title="Permanent link">&para;</a></h3>
+<p><strong>Transformasi data</strong> mengubah bentuk data agar lebih berguna bagi analisis atau algoritma. Pembersihan di <a href="../bab-05-pembersihan-data/">Bab 5</a> memperbaiki nilai yang bermasalah, sedangkan transformasi mengubah susunan dan representasinya.</p>
+<pre class="mermaid"><code>flowchart LR
+    A["Filter Examples: pilih baris"] --&gt; B["Select Attributes: pilih kolom"]
+    B --&gt; C["Generate Attributes: kolom baru"]
+    C --&gt; D["Discretize: angka ke kategori"]
+    D --&gt; E["Normalize: samakan skala"]
+    E --&gt; F["Nominal to Numerical: kategori ke angka"]</code></pre>
+<h3 id="istilah">Istilah<a class="headerlink" href="#istilah" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Istilah</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Atribut turunan</strong></td>
+<td>Atribut baru yang dihitung dari atribut lain</td>
+</tr>
+<tr>
+<td><strong>Diskretisasi</strong></td>
+<td>Mengubah angka menjadi beberapa kelompok</td>
+</tr>
+<tr>
+<td><strong>Normalisasi</strong></td>
+<td>Mengubah skala angka tanpa mengubah urutannya</td>
+</tr>
+<tr>
+<td><strong>Dummy coding</strong></td>
+<td>Satu kolom 0/1 untuk setiap nilai kategori</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dua-cara-normalisasi">Dua cara normalisasi<a class="headerlink" href="#dua-cara-normalisasi" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Metode</th>
+<th>Rumus</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Range transformation</strong></td>
+<td><span class="arithmatex">\(\dfrac{x - min}{max - min}\)</span></td>
+<td>Nilai antara 0 dan 1</td>
+</tr>
+<tr>
+<td><strong>Z-transformation</strong></td>
+<td><span class="arithmatex">\(\dfrac{x - rata\text{-}rata}{simpangan\ baku}\)</span></td>
+<td>Rata-rata 0, simpangan baku 1</td>
+</tr>
+</tbody>
+</table>
+<h2 id="persiapan">Persiapan<a class="headerlink" href="#persiapan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Dataset:</strong> <code>//Samples/data/Titanic</code>.</li>
+<li><strong>Extension:</strong> tidak ada.</li>
+<li><strong>Bab prasyarat:</strong> <a href="../bab-03-mengelola-data/">Bab 3</a> untuk tipe data, dan <a href="../bab-05-pembersihan-data/">Bab 5</a> untuk nilai kosong.</li>
+</ul>
+<h2 id="langkah-detail">Langkah detail<a class="headerlink" href="#langkah-detail" title="Permanent link">&para;</a></h2>
+<p>Semua operator disusun dalam satu proses berurutan.</p>
+<p><strong>Langkah 1.</strong> Buat proses baru, lalu tarik <strong>Titanic</strong> dari <code>//Samples/data/</code> ke kanvas.</p>
+<p><strong>Langkah 2.</strong> Cari dan tarik operator berikut secara berurutan, lalu sambungkan keluaran setiap operator ke masukan operator berikutnya:</p>
+<ol>
+<li><strong>Filter Examples</strong></li>
+<li><strong>Select Attributes</strong></li>
+<li><strong>Generate Attributes</strong></li>
+<li><strong>Discretize by User Specification</strong></li>
+<li><strong>Normalize</strong></li>
+<li><strong>Nominal to Numerical</strong></li>
+</ol>
+<p><img alt="Tujuh operator tersambung berurutan dari Retrieve Titanic sampai Nominal to Numerical" src="../../assets/images/bab-06/01-proses-transformasi.png" /></p>
+<p>Sebagian besar port bernama <code>exa</code>. Pada <strong>Generate Attributes</strong>, port datanya bernama <code>tab</code>. Di screenshot, <strong>Discretize by User Specification</strong> tampil dengan nama pendek <strong>Discretize</strong>.</p>
+<h3 id="bagian-a-memilih-baris-dan-kolom">Bagian A: Memilih baris dan kolom<a class="headerlink" href="#bagian-a-memilih-baris-dan-kolom" title="Permanent link">&para;</a></h3>
+<p><strong>Langkah 3.</strong> Pilih <strong>Filter Examples</strong>, lalu klik <strong>Add Filters...</strong>.</p>
+<p><strong>Langkah 4.</strong> Buat tiga syarat dengan <strong>Add Entry</strong>, pilih <strong>Match all</strong>, lalu klik <strong>OK</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Atribut</th>
+<th>Perbandingan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Age</code></td>
+<td><code>is not missing</code></td>
+</tr>
+<tr>
+<td><code>Passenger Fare</code></td>
+<td><code>is not missing</code></td>
+</tr>
+<tr>
+<td><code>Port of Embarkation</code></td>
+<td><code>is not missing</code></td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Tiga syarat filter is not missing" src="../../assets/images/bab-06/02-dialog-filter.png" /></p>
+<p><strong>Match all</strong> berarti baris dipertahankan hanya jika memenuhi semua syarat. <strong>Match any</strong> cukup salah satu.</p>
+<p><strong>Langkah 5.</strong> Pilih <strong>Select Attributes</strong>. Atur <code>type</code> = <code>exclude attributes</code> dan <code>attribute filter type</code> = <code>a subset</code>, lalu pilih <code>Cabin</code>, <code>Life Boat</code>, <code>Name</code>, dan <code>Ticket Number</code>.</p>
+<p><img alt="Select Attributes dengan type exclude attributes" src="../../assets/images/bab-06/03-parameter-select-attributes.png" /></p>
+<p>Dengan <code>exclude attributes</code>, atribut yang dipilih justru <strong>dibuang</strong>.</p>
+<h3 id="bagian-b-membuat-atribut-jumlah-anggota-keluarga">Bagian B: Membuat atribut jumlah anggota keluarga<a class="headerlink" href="#bagian-b-membuat-atribut-jumlah-anggota-keluarga" title="Permanent link">&para;</a></h3>
+<p><strong>Langkah 6.</strong> Pilih <strong>Generate Attributes</strong>, lalu klik <strong>Edit List</strong> pada <code>function descriptions</code>.</p>
+<p><strong>Langkah 7.</strong> Isi satu baris, lalu klik <strong>Apply</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>column name</th>
+<th>function expressions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Family Size</code></td>
+<td><code>[No of Siblings or Spouses on Board]+[No of Parents or Children on Board]+1</code></td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Rumus Family Size" src="../../assets/images/bab-06/04-rumus-family-size.png" /></p>
+<p>Nama atribut yang mengandung spasi ditulis di dalam kurung siku. Angka <code>+1</code> menghitung penumpang itu sendiri.</p>
+<h3 id="bagian-c-mengelompokkan-umur">Bagian C: Mengelompokkan umur<a class="headerlink" href="#bagian-c-mengelompokkan-umur" title="Permanent link">&para;</a></h3>
+<p><strong>Langkah 8.</strong> Pilih <strong>Discretize</strong>. Atur <code>attribute filter type</code> = <code>single</code> dan <code>attribute</code> = <code>Age</code>.</p>
+<p><img alt="Parameter Discretize pada atribut Age" src="../../assets/images/bab-06/05-parameter-discretize.png" /></p>
+<p><strong>Langkah 9.</strong> Klik <strong>Edit List</strong> pada <code>classes</code>, isi tiga baris, lalu klik <strong>Apply</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>class names</th>
+<th>upper limit</th>
+<th>Artinya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Anak</code></td>
+<td><code>12.0</code></td>
+<td>sampai 12 tahun</td>
+</tr>
+<tr>
+<td><code>Dewasa</code></td>
+<td><code>59.0</code></td>
+<td>di atas 12 sampai 59 tahun</td>
+</tr>
+<tr>
+<td><code>Lansia</code></td>
+<td><code>Infinity</code></td>
+<td>di atas 59 tahun</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Daftar kelas umur Anak, Dewasa, dan Lansia" src="../../assets/images/bab-06/06-daftar-kelas-umur.png" /></p>
+<p>Batas kelompok ini dipilih untuk latihan. Sesuaikan dengan kebutuhan analisis Anda.</p>
+<h3 id="bagian-d-menyamakan-skala-dan-mengubah-kategori">Bagian D: Menyamakan skala dan mengubah kategori<a class="headerlink" href="#bagian-d-menyamakan-skala-dan-mengubah-kategori" title="Permanent link">&para;</a></h3>
+<p><strong>Langkah 10.</strong> Pilih <strong>Normalize</strong>. Atur <code>attribute filter type</code> = <code>subset</code>, lalu pilih <code>Passenger Fare</code> dan <code>Family Size</code>.</p>
+<p><strong>Langkah 11.</strong> Klik <strong>Show advanced parameters</strong>, lalu atur <code>method</code> = <code>range transformation</code>, <code>min</code> = <code>0.0</code>, dan <code>max</code> = <code>1.0</code>.</p>
+<p><img alt="Parameter Normalize dengan method range transformation" src="../../assets/images/bab-06/07-parameter-normalize.png" /></p>
+<p><strong>Langkah 12.</strong> Pilih <strong>Nominal to Numerical</strong>. Atur <code>attribute filter type</code> = <code>subset</code>, pilih <code>Sex</code> dan <code>Port of Embarkation</code>, lalu pastikan <code>coding type</code> = <code>dummy coding</code>.</p>
+<p><img alt="Parameter Nominal to Numerical dengan dummy coding" src="../../assets/images/bab-06/08-parameter-nominal-to-numerical.png" /></p>
+<p><strong>Langkah 13.</strong> Sambungkan keluaran terakhir ke <code>res</code>, simpan proses dengan nama <code>bab-06-transformasi</code>, lalu klik <strong>Run</strong>.</p>
+<p><img alt="Data hasil transformasi" src="../../assets/images/bab-06/09-hasil-transformasi-data.png" /></p>
+<p><strong>Langkah 14.</strong> Klik <strong>Statistics</strong> untuk memeriksa hasilnya.</p>
+<p><img alt="Statistik data hasil transformasi" src="../../assets/images/bab-06/10-hasil-transformasi-statistik.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Yang diperiksa</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jumlah baris</td>
+<td>1.043, dari 1.309</td>
+</tr>
+<tr>
+<td>Jumlah atribut</td>
+<td>12</td>
+</tr>
+<tr>
+<td><code>Passenger Fare</code></td>
+<td>0 sampai 1</td>
+</tr>
+<tr>
+<td><code>Family Size</code></td>
+<td>0 sampai 1</td>
+</tr>
+<tr>
+<td><code>Age</code></td>
+<td>Dewasa 911, Anak 94, Lansia 38</td>
+</tr>
+<tr>
+<td><code>Sex</code></td>
+<td>menjadi <code>Sex = Female</code> dan <code>Sex = Male</code></td>
+</tr>
+<tr>
+<td><code>Port of Embarkation</code></td>
+<td>menjadi tiga kolom</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Membuang baris ada harganya</p>
+<p>Filter di bab ini membuang 266 baris, sekitar 20% data. Alternatifnya adalah mengisi nilai kosong seperti di Bab 5.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Membaca angka setelah normalisasi</p>
+<p><code>Family Size</code> 0,3 berarti 4 orang, karena rentang aslinya 1 sampai 11: <span class="arithmatex">\((4-1)/(11-1) = 0{,}3\)</span>. Jika angka aslinya masih ingin dibaca, simpan salinannya sebelum <strong>Normalize</strong>.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Normalisasi dan data leakage</p>
+<p>Nilai minimum, maksimum, rata-rata, dan simpangan baku dipelajari dari data. Saat membuat model, hitung hanya dari data latih. Caranya dibahas di Bab 9 dan 16.</p>
+</div>
+<h2 id="contoh-apakah-bepergian-sendiri-berkaitan-dengan-keselamatan">Contoh: Apakah bepergian sendiri berkaitan dengan keselamatan?<a class="headerlink" href="#contoh-apakah-bepergian-sendiri-berkaitan-dengan-keselamatan" title="Permanent link">&para;</a></h2>
+<p>Kasus: kita ingin tahu apakah penumpang yang sendirian lebih sering selamat atau tidak.</p>
+<pre class="mermaid"><code>flowchart LR
+    A["Retrieve Titanic"] --&gt; B["Generate Attributes: Family Size dan Status"]
+    B --&gt; C["Aggregate: hitung per Status dan Survived"]</code></pre>
+<p>Atribut <code>Status</code> dibuat dengan rumus pada Latihan 2. Lalu <strong>Aggregate</strong> menghitung (<code>count</code>) atribut <code>Name</code>, dikelompokkan menurut <code>Status</code> dan <code>Survived</code>. <strong>Aggregate</strong> dibahas lengkap di Bab 7.</p>
+<p><img alt="Hasil agregasi empat baris menurut Survived dan Status" src="../../assets/images/bab-06/14-contoh-hasil-agregasi.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Selamat</th>
+<th>Tidak selamat</th>
+<th>Jumlah</th>
+<th>Persentase selamat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sendiri</td>
+<td>239</td>
+<td>551</td>
+<td>790</td>
+<td>30,3%</td>
+</tr>
+<tr>
+<td>Bersama Keluarga</td>
+<td>261</td>
+<td>258</td>
+<td>519</td>
+<td>50,3%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cara membacanya:</strong> penumpang yang bersama keluarga lebih banyak selamat secara persentase. Ini belum berarti keluarga <strong>menyebabkan</strong> selamat. Jenis kelamin, umur, atau kelas penumpang bisa ikut berperan, dan belum diperiksa di sini.</p>
+<h2 id="kesalahan-umum">Kesalahan umum<a class="headerlink" href="#kesalahan-umum" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Masalah</th>
+<th>Penyebab</th>
+<th>Cara mengatasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Filter menghasilkan data kosong</td>
+<td>Syarat yang saling meniadakan digabung dengan <strong>Match all</strong></td>
+<td>Periksa syaratnya atau pilih <strong>Match any</strong></td>
+</tr>
+<tr>
+<td>Atribut yang diinginkan justru hilang</td>
+<td><code>type</code> terpilih <code>exclude attributes</code></td>
+<td>Ganti ke <code>include attributes</code></td>
+</tr>
+<tr>
+<td>Rumus <strong>Generate Attributes</strong> error</td>
+<td>Nama atribut berspasi tidak diberi kurung siku</td>
+<td>Tulis <code>[Nama Atribut]</code></td>
+</tr>
+<tr>
+<td>Parameter <code>method</code> tidak terlihat</td>
+<td>Termasuk parameter lanjutan</td>
+<td>Klik <strong>Show advanced parameters</strong></td>
+</tr>
+<tr>
+<td><code>Age</code> tidak bisa dinormalisasi</td>
+<td>Sudah menjadi kategori oleh <strong>Discretize</strong></td>
+<td>Normalisasi sebelum diskretisasi, atau salin atributnya</td>
+</tr>
+</tbody>
+</table>
+<h2 id="latihan">Latihan<a class="headerlink" href="#latihan" title="Permanent link">&para;</a></h2>
+<h3 id="latihan-1-mudah-menyaring-penumpang">Latihan 1 (mudah): Menyaring penumpang<a class="headerlink" href="#latihan-1-mudah-menyaring-penumpang" title="Permanent link">&para;</a></h3>
+<p>Berapa penumpang <strong>perempuan</strong> di <strong>kelas tiga</strong>?</p>
+<h3 id="latihan-2-sedang-atribut-keluarga">Latihan 2 (sedang): Atribut keluarga<a class="headerlink" href="#latihan-2-sedang-atribut-keluarga" title="Permanent link">&para;</a></h3>
+<p>Buat atribut <code>Family Size</code>, lalu atribut <code>Status</code> yang bernilai <code>Sendiri</code> jika <code>Family Size</code> = 1 dan <code>Bersama Keluarga</code> jika lebih.</p>
+<ol>
+<li>Berapa rata-rata dan nilai terbesar <code>Family Size</code>?</li>
+<li>Berapa persen penumpang bepergian sendiri?</li>
+</ol>
+<h3 id="latihan-3-menantang-pengaruh-normalisasi-pada-outlier">Latihan 3 (menantang): Pengaruh normalisasi pada outlier<a class="headerlink" href="#latihan-3-menantang-pengaruh-normalisasi-pada-outlier" title="Permanent link">&para;</a></h3>
+<p>Ulangi deteksi outlier dari <a href="../bab-05-pembersihan-data/">Bab 5</a>, tetapi sisipkan <strong>Normalize</strong> (<code>Z-transformation</code>) sebelum <strong>Detect Outlier (Distances)</strong>. Apakah sepuluh baris yang ditandai sama?</p>
+<h2 id="jawaban">Jawaban<a class="headerlink" href="#jawaban" title="Permanent link">&para;</a></h2>
+<details class="success">
+<summary>Jawaban Latihan 1</summary>
+<p><strong>Langkah:</strong> tarik <strong>Titanic</strong> dan <strong>Filter Examples</strong>, klik <strong>Add Filters...</strong>, buat dua syarat dengan <strong>Match all</strong>:</p>
+<ul>
+<li><code>Passenger Class</code> <code>equals</code> <code>Third</code></li>
+<li><code>Sex</code> <code>equals</code> <code>Female</code></li>
+</ul>
+<p><strong>Hasil:</strong> <strong>216</strong> penumpang.</p>
+<p><img alt="Hasil filter berisi 216 baris" src="../../assets/images/bab-06/11-latihan-hasil-filter.png" /></p>
+</details>
+<details class="success">
+<summary>Jawaban Latihan 2</summary>
+<p><strong>Langkah:</strong> pada <strong>Generate Attributes</strong>, isi dua baris. Urutannya penting karena <code>Status</code> memakai <code>Family Size</code>.</p>
+<table>
+<thead>
+<tr>
+<th>column name</th>
+<th>function expressions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Family Size</code></td>
+<td><code>[No of Siblings or Spouses on Board]+[No of Parents or Children on Board]+1</code></td>
+</tr>
+<tr>
+<td><code>Status</code></td>
+<td><code>if([Family Size]==1,"Sendiri","Bersama Keluarga")</code></td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Dua rumus pada Generate Attributes" src="../../assets/images/bab-06/12-latihan-rumus-status.png" /></p>
+<p><strong>Hasil:</strong> gulir ke bawah pada tab <strong>Statistics</strong>.</p>
+<p><img alt="Statistik Family Size dan Status" src="../../assets/images/bab-06/13-latihan-statistik-keluarga.png" /></p>
+<ol>
+<li>Rata-rata <strong>1,884</strong> dan nilai terbesar <strong>11</strong> orang.</li>
+<li>790 dari 1.309, yaitu <strong>60,4%</strong>.</li>
+</ol>
+</details>
+<details class="success">
+<summary>Jawaban Latihan 3</summary>
+<p><strong>Langkah:</strong> susun <strong>Titanic</strong>, <strong>Select Attributes</strong> (<code>Age</code>, <code>Passenger Fare</code>), <strong>Replace Missing Values</strong>, <strong>Normalize</strong>, lalu <strong>Detect Outlier (Distances)</strong>. Pada <strong>Normalize</strong>, pakai <code>attribute filter type</code> = <code>all</code> dan <code>method</code> = <code>Z-transformation</code>. Parameter outlier sama seperti Bab 5.</p>
+<p><img alt="Proses deteksi outlier dengan Normalize" src="../../assets/images/bab-06/15-latihan-proses-normalize-outlier.png" /></p>
+<p>Klik <strong>Run</strong>, lalu klik judul kolom <code>outlier</code> dua kali.</p>
+<p><img alt="Sepuluh outlier setelah normalisasi" src="../../assets/images/bab-06/16-latihan-hasil-outlier-normalized.png" /></p>
+<p><strong>Hasil:</strong> tidak sama persis. Delapan baris tetap, dua berganti.</p>
+<table>
+<thead>
+<tr>
+<th>Perubahan</th>
+<th>Baris</th>
+<th><code>Age</code></th>
+<th><code>Passenger Fare</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tidak lagi ditandai</td>
+<td>117</td>
+<td>60</td>
+<td>263</td>
+</tr>
+<tr>
+<td>Tidak lagi ditandai</td>
+<td>250</td>
+<td>13</td>
+<td>262,375</td>
+</tr>
+<tr>
+<td>Baru ditandai</td>
+<td>3</td>
+<td>2</td>
+<td>151,550</td>
+</tr>
+<tr>
+<td>Baru ditandai</td>
+<td>287</td>
+<td>63</td>
+<td>221,779</td>
+</tr>
+</tbody>
+</table>
+<p>Setelah skalanya disamakan, umur ikut lebih menentukan jarak. <code>Age</code> dan <code>Passenger Fare</code> pada hasil tampil sebagai nilai Z, bukan angka asli.</p>
+</details>
+<h2 id="ringkasan">Ringkasan<a class="headerlink" href="#ringkasan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Filter Examples</strong> memilih baris, <strong>Select Attributes</strong> memilih kolom.</li>
+<li><strong>Generate Attributes</strong> membuat atribut baru, misalnya <code>Family Size</code>.</li>
+<li><strong>Discretize</strong> mengubah angka menjadi kategori.</li>
+<li><strong>Normalize</strong> menyamakan skala, penting untuk metode berbasis jarak.</li>
+<li><strong>Nominal to Numerical</strong> mengubah kategori menjadi kolom angka.</li>
+</ul>
+<p>Di Bab 7, Anda akan menggabungkan dan meringkas beberapa tabel.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Kembali ke atas
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../bab-05-pembersihan-data/" class="md-footer__link md-footer__link--prev" aria-label="Sebelumnya: Bab 5: Pembersihan Data">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Sebelumnya
+              </span>
+              <div class="md-ellipsis">
+                Bab 5: Pembersihan Data
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.indexes", "navigation.path", "navigation.footer", "navigation.top", "navigation.tracking", "toc.follow", "search.highlight", "search.suggest", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Tersalin ke clipboard", "clipboard.copy": "Salin ke clipboard", "search.result.more.one": "1 lagi di halaman ini", "search.result.more.other": "# lagi di halaman ini", "search.result.none": "Tidak ada dokumen yang sesuai", "search.result.one": "1 dokumen ditemukan", "search.result.other": "# dokumen ditemukan", "search.result.placeholder": "Ketik untuk mulai pencarian", "search.result.term.missing": "Tidak ada", "select.version": "Pilih versi"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+      
+        <script src="../../javascripts/mermaid-config.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
