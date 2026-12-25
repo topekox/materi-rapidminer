@@ -52,6 +52,7 @@ nav:
   - "Bagian 2: Persiapan Data":
       - "Bab 5: Pembersihan Data": bab/bab-05-pembersihan-data.md
       - "Bab 6: Transformasi Data": bab/bab-06-transformasi-data.md
+      - "Bab 7: Penggabungan dan Ringkasan": bab/bab-07-penggabungan-dan-ringkasan.md
 
 # --- Plugins ----------------------------------------------------------------
 plugins:

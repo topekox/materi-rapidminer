@@ -267,4 +267,4 @@ Ulangi deteksi outlier dari [Bab 5](bab-05-pembersihan-data.md), tetapi sisipkan
 - **Normalize** menyamakan skala, penting untuk metode berbasis jarak.
 - **Nominal to Numerical** mengubah kategori menjadi kolom angka.
 
-Di Bab 7, Anda akan menggabungkan dan meringkas beberapa tabel.
+Di [Bab 7](bab-07-penggabungan-dan-ringkasan.md), Anda akan menggabungkan dan meringkas beberapa tabel.

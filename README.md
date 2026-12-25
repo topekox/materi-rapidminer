@@ -16,7 +16,7 @@ Situs dibangun dengan [MkDocs](https://www.mkdocs.org/) + [Material for MkDocs](
 | 1. Pemula | [Bab 4: Eksplorasi Data](docs/bab/bab-04-eksplorasi-data.md) | Tersedia |
 | 2. Persiapan Data | [Bab 5: Pembersihan Data](docs/bab/bab-05-pembersihan-data.md) | Tersedia |
 | 2. Persiapan Data | [Bab 6: Transformasi Data](docs/bab/bab-06-transformasi-data.md) | Tersedia |
-| 2. Persiapan Data | Bab 7 | Direncanakan |
+| 2. Persiapan Data | [Bab 7: Penggabungan dan Ringkasan](docs/bab/bab-07-penggabungan-dan-ringkasan.md) | Tersedia |
 | 3. Pemodelan | Bab 8-12 | Direncanakan |
 | 4. Praktisi | Bab 13-20 | Direncanakan |
 | 5. Proyek Akhir | Churn, harga rumah, segmentasi pelanggan, keranjang belanja | Direncanakan |
