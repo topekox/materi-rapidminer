@@ -94,9 +94,13 @@ Semua proses memakai susunan Cross Validation seperti di Bab 13: `number of fold
 
 ![Parameter Neural Net](../assets/images/bab-14/06-parameter-neural-net.png)
 
-**Langkah 13.** Jalankan. Tab model menampilkan jaringannya: 60 atribut masuk, satu hidden layer yang dibuat otomatis, dan dua simpul keluaran. Gulir ke bawah untuk melihat keluarannya.
+**Langkah 13.** Jalankan. Tab model menampilkan jaringannya: 60 atribut masuk, satu hidden layer berisi 32 simpul yang dibuat otomatis, dan dua simpul keluaran.
 
-![Diagram jaringan saraf](../assets/images/bab-14/07-model-neural-net.png)
+![Tampilan tab model Neural Net, sebagian jaringan](../assets/images/bab-14/07-model-neural-net.png)
+
+Jaringan ini lebih tinggi daripada layar, sehingga di tab model Anda perlu menggulir. Untuk melihatnya utuh, pilih **File → Print/Export Image**, pilih **Neural Net**, lalu **Export Image** dan simpan sebagai PNG. Gambar berikut adalah hasil ekspornya, dengan ruang kosong di kanan dipotong. Simpul abu-abu adalah *bias*, masukan tetap yang menggeser hasil perhitungan.
+
+![Jaringan saraf utuh: 60 simpul masukan, 32 simpul hidden layer, dan 2 simpul keluaran](../assets/images/bab-14/07-model-neural-net-utuh.png){ width="400" }
 
 ![Neural Net tanpa normalisasi: accuracy 77,88% dan AUC 0,830](../assets/images/bab-14/08-performa-nn-tanpa.png)
 
