@@ -1,0 +1,1813 @@
+
+<!doctype html>
+<html lang="id" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Materi pembelajaran RapidMiner untuk data mining dan machine learning.">
+      
+      
+      
+        <link rel="canonical" href="https://topekox.github.io/materi-rapidminer/bab/bab-03-mengelola-data/">
+      
+      
+        <link rel="prev" href="../bab-02-mengenal-rapidminer/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Bab 3: Mengelola Data - Materi RapidMiner</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#bab-3-mengelola-data" class="md-skip">
+          Lewati ke isi
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Materi RapidMiner" class="md-header__button md-logo" aria-label="Materi RapidMiner" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Materi RapidMiner
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Bab 3: Mengelola Data
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Theme: system (click for light)"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Theme: system (click for light)" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Theme: light (click for dark)"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Theme: light (click for dark)" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Theme: dark (click for system)"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Theme: dark (click for system)" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Cari" placeholder="Cari" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Cari">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Kosongkan" aria-label="Kosongkan" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Mempersiapkan pencarian
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigasi" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Materi RapidMiner" class="md-nav__button md-logo" aria-label="Materi RapidMiner" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Materi RapidMiner
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Beranda
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bagian 1: Pemula
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Bagian 1: Pemula
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-01-pengenalan-data-mining/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 1: Pengenalan Data Mining
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-02-mengenal-rapidminer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 2: Mengenal RapidMiner
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 3: Mengelola Data
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 3: Mengelola Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Daftar isi">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Daftar isi
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tujuan-pembelajaran" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tujuan pembelajaran
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#konsep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Konsep
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Konsep">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mengapa-data-perlu-diimpor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mengapa data perlu diimpor?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tipe-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tipe data
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#role" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Role
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dua-cara-mengatur-role" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dua cara mengatur role
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#persiapan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Persiapan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#langkah-detail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Langkah detail
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Langkah detail">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bagian-a-mengimpor-file-excel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian A: Mengimpor file Excel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bagian-b-mengatur-tipe-dan-role-di-wizard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian B: Mengatur tipe dan role di wizard
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bagian-c-menyimpan-ke-repository" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian C: Menyimpan ke repository
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bagian-d-menandai-label-dengan-set-role" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian D: Menandai label dengan Set Role
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bagian-e-menyimpan-hasil-dengan-store" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian E: Menyimpan hasil dengan Store
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contoh-menyiapkan-data-untuk-prediksi-pelanggan-berhenti" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contoh: Menyiapkan data untuk prediksi pelanggan berhenti
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kesalahan-umum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kesalahan umum
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#latihan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Latihan">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#latihan-1-mudah-menentukan-tipe-dan-role" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan 1 (mudah): Menentukan tipe dan role
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#latihan-2-sedang-mengimpor-data-rumah" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan 2 (sedang): Mengimpor data rumah
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#latihan-3-menantang-membalik-nilai-positif" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan 3 (menantang): Membalik nilai positif
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jawaban" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jawaban
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ringkasan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ringkasan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Daftar isi">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Daftar isi
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tujuan-pembelajaran" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tujuan pembelajaran
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#konsep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Konsep
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Konsep">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mengapa-data-perlu-diimpor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mengapa data perlu diimpor?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tipe-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tipe data
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#role" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Role
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dua-cara-mengatur-role" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dua cara mengatur role
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#persiapan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Persiapan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#langkah-detail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Langkah detail
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Langkah detail">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bagian-a-mengimpor-file-excel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian A: Mengimpor file Excel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bagian-b-mengatur-tipe-dan-role-di-wizard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian B: Mengatur tipe dan role di wizard
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bagian-c-menyimpan-ke-repository" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian C: Menyimpan ke repository
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bagian-d-menandai-label-dengan-set-role" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian D: Menandai label dengan Set Role
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bagian-e-menyimpan-hasil-dengan-store" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian E: Menyimpan hasil dengan Store
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contoh-menyiapkan-data-untuk-prediksi-pelanggan-berhenti" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contoh: Menyiapkan data untuk prediksi pelanggan berhenti
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kesalahan-umum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kesalahan umum
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#latihan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Latihan">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#latihan-1-mudah-menentukan-tipe-dan-role" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan 1 (mudah): Menentukan tipe dan role
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#latihan-2-sedang-mengimpor-data-rumah" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan 2 (sedang): Mengimpor data rumah
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#latihan-3-menantang-membalik-nilai-positif" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan 3 (menantang): Membalik nilai positif
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jawaban" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jawaban
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ringkasan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ringkasan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigasi" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Beranda
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../bab-01-pengenalan-data-mining/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Bagian 1: Pemula
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="bab-3-mengelola-data">Bab 3: Mengelola Data<a class="headerlink" href="#bab-3-mengelola-data" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Versi yang dipakai</p>
+<p>Langkah dan screenshot di bab ini diambil dari <strong>Rapidminer AI Studio Educational 2609</strong> di macOS. Nama menu dan tampilan wizard bisa berbeda pada versi lain.</p>
+</div>
+<h2 id="tujuan-pembelajaran">Tujuan pembelajaran<a class="headerlink" href="#tujuan-pembelajaran" title="Permanent link">&para;</a></h2>
+<p>Setelah menyelesaikan bab ini, Anda dapat:</p>
+<ol>
+<li>mengimpor file Excel dengan wizard <strong>Import Data</strong>;</li>
+<li>memilih tipe data yang tepat untuk setiap kolom;</li>
+<li>menentukan kolom mana yang menjadi <code>id</code> dan <code>label</code>;</li>
+<li>mengatur role lewat wizard dan lewat operator <strong>Set Role</strong>;</li>
+<li>menyimpan data ke repository, lalu memakainya kembali di proses lain.</li>
+</ol>
+<h2 id="konsep">Konsep<a class="headerlink" href="#konsep" title="Permanent link">&para;</a></h2>
+<h3 id="mengapa-data-perlu-diimpor">Mengapa data perlu diimpor?<a class="headerlink" href="#mengapa-data-perlu-diimpor" title="Permanent link">&para;</a></h3>
+<p>File Excel dibuat untuk dibaca manusia. AI Studio memerlukan dua keterangan tambahan yang tidak tertulis jelas di Excel:</p>
+<ul>
+<li><strong>Tipe data:</strong> isi kolom ini berupa angka, kategori, atau tanggal?</li>
+<li><strong>Role:</strong> kolom ini dipakai untuk apa? Bahan prediksi, nomor pengenal, atau jawaban yang ingin ditebak?</li>
+</ul>
+<p>Saat diimpor, data disalin ke repository bersama kedua keterangan itu. Proses berikutnya cukup mengambil data dari repository.</p>
+<pre class="mermaid"><code>flowchart LR
+    A["File Excel"] --&gt; B["Import Data: tipe dan role"]
+    B --&gt; C["Repository: pelanggan"]
+    C --&gt; D["Set Role: label"]
+    D --&gt; E["Store: pelanggan_berlabel"]</code></pre>
+<div class="admonition note">
+<p class="admonition-title">Salinan, bukan tautan</p>
+<p>Data di repository adalah salinan. Jika file Excel diubah setelah diimpor, data di repository tidak ikut berubah. Anda perlu mengimpornya lagi.</p>
+</div>
+<h3 id="tipe-data">Tipe data<a class="headerlink" href="#tipe-data" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Tipe</th>
+<th>Isi</th>
+<th>Contoh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>integer</strong></td>
+<td>Bilangan bulat</td>
+<td>Umur: 34</td>
+</tr>
+<tr>
+<td><strong>real</strong></td>
+<td>Bilangan desimal</td>
+<td>Berat: 52,5</td>
+</tr>
+<tr>
+<td><strong>polynominal</strong></td>
+<td>Kategori, jumlah pilihannya bebas</td>
+<td>Kota: Bandung, Medan, Surabaya</td>
+</tr>
+<tr>
+<td><strong>binominal</strong></td>
+<td>Kategori dengan tepat dua pilihan</td>
+<td>Berhenti: ya, tidak</td>
+</tr>
+<tr>
+<td><strong>date</strong></td>
+<td>Tanggal</td>
+<td>13 Januari 2025</td>
+</tr>
+<tr>
+<td><strong>time</strong></td>
+<td>Jam</td>
+<td>14:30</td>
+</tr>
+<tr>
+<td><strong>date_time</strong></td>
+<td>Tanggal dan jam</td>
+<td>13 Januari 2025, 14:30</td>
+</tr>
+</tbody>
+</table>
+<p>Tipe menentukan apa yang bisa dilakukan pada kolom itu. Rata-rata hanya bermakna untuk angka, sedangkan kategori dihitung frekuensinya.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tidak semua angka adalah jumlah</p>
+<p>Kode pos <code>40115</code> ditulis dengan angka, tetapi rata-rata kode pos tidak bermakna. Kolom seperti ini lebih tepat bertipe <strong>polynominal</strong>.</p>
+</div>
+<h3 id="role">Role<a class="headerlink" href="#role" title="Permanent link">&para;</a></h3>
+<p><strong>Role</strong> adalah peran sebuah atribut dalam analisis.</p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Arti</th>
+<th>Dipakai model sebagai bahan prediksi?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>regular</strong></td>
+<td>Atribut biasa. Ini nilai bawaan</td>
+<td>Ya</td>
+</tr>
+<tr>
+<td><strong>id</strong></td>
+<td>Pengenal unik tiap baris</td>
+<td>Tidak</td>
+</tr>
+<tr>
+<td><strong>label</strong></td>
+<td>Jawaban yang ingin diprediksi</td>
+<td>Tidak, ini yang ditebak</td>
+</tr>
+</tbody>
+</table>
+<p>Atribut dengan role selain <em>regular</em> disebut <strong>special attribute</strong>. Di Results View, kolom <code>id</code> berwarna biru dan kolom <code>label</code> berwarna hijau.</p>
+<p><strong>Mengapa <code>id</code> harus ditandai?</strong> Nomor pelanggan 1001 tidak menjelaskan mengapa seseorang berhenti berlangganan. Jika dibiarkan <em>regular</em>, model bisa menghafal nomor itu alih-alih mempelajari polanya.</p>
+<p><strong>Mengapa <code>label</code> harus ditandai?</strong> Tanpa label, algoritma klasifikasi dan regresi tidak tahu kolom mana yang harus diprediksi.</p>
+<h3 id="dua-cara-mengatur-role">Dua cara mengatur role<a class="headerlink" href="#dua-cara-mengatur-role" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Cara</th>
+<th>Kapan dipakai</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Change Role</strong> di wizard import</td>
+<td>Role sudah pasti dan berlaku untuk semua analisis, misalnya <code>id</code></td>
+</tr>
+<tr>
+<td>Operator <strong>Set Role</strong> di proses</td>
+<td>Role bergantung pada tujuan analisis, misalnya <code>label</code></td>
+</tr>
+</tbody>
+</table>
+<p>Bab ini memakai keduanya: <code>id</code> diatur di wizard, <code>label</code> diatur dengan <strong>Set Role</strong>.</p>
+<h2 id="persiapan">Persiapan<a class="headerlink" href="#persiapan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Dataset:</strong> unduh dua file berikut. Seluruh isinya <strong>data fiktif</strong> yang dibuat untuk latihan.<ul>
+<li><a href="../../assets/data/bab-03/pelanggan.xlsx">pelanggan.xlsx</a>: 30 pelanggan, dipakai pada langkah detail</li>
+<li><a href="../../assets/data/bab-03/rumah.xlsx">rumah.xlsx</a>: 20 rumah, dipakai pada Latihan 2</li>
+</ul>
+</li>
+<li><strong>Extension:</strong> tidak ada.</li>
+<li><strong>Bab prasyarat:</strong> <a href="../bab-02-mengenal-rapidminer/">Bab 2</a>, terutama menarik data ke kanvas, menyambungkan port, dan menyimpan proses.</li>
+</ul>
+<p>Isi <code>pelanggan.xlsx</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Kolom</th>
+<th>Arti</th>
+<th>Tipe</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id_pelanggan</code></td>
+<td>Nomor pelanggan</td>
+<td>integer</td>
+<td><strong>id</strong></td>
+</tr>
+<tr>
+<td><code>jenis_kelamin</code></td>
+<td>P atau L</td>
+<td>polynominal</td>
+<td>regular</td>
+</tr>
+<tr>
+<td><code>umur</code></td>
+<td>Umur dalam tahun</td>
+<td>integer</td>
+<td>regular</td>
+</tr>
+<tr>
+<td><code>kota</code></td>
+<td>Kota tempat tinggal</td>
+<td>polynominal</td>
+<td>regular</td>
+</tr>
+<tr>
+<td><code>tanggal_daftar</code></td>
+<td>Tanggal mendaftar</td>
+<td>date</td>
+<td>regular</td>
+</tr>
+<tr>
+<td><code>total_belanja</code></td>
+<td>Total belanja dalam rupiah</td>
+<td>integer</td>
+<td>regular</td>
+</tr>
+<tr>
+<td><code>jumlah_keluhan</code></td>
+<td>Banyaknya keluhan</td>
+<td>integer</td>
+<td>regular</td>
+</tr>
+<tr>
+<td><code>berhenti</code></td>
+<td>Berhenti berlangganan? ya atau tidak</td>
+<td>binominal</td>
+<td><strong>label</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="langkah-detail">Langkah detail<a class="headerlink" href="#langkah-detail" title="Permanent link">&para;</a></h2>
+<h3 id="bagian-a-mengimpor-file-excel">Bagian A: Mengimpor file Excel<a class="headerlink" href="#bagian-a-mengimpor-file-excel" title="Permanent link">&para;</a></h3>
+<p><strong>Langkah 1.</strong> Pada panel <strong>Repository</strong>, klik <strong>Import Data</strong>.</p>
+<p><img alt="Halaman pertama wizard Import Data dengan pilihan My Computer dan Database" src="../../assets/images/bab-03/01-import-pilih-sumber.png" /></p>
+<p><strong>Langkah 2.</strong> Klik <strong>My Computer</strong>, karena filenya tersimpan di komputer.</p>
+<p><strong>Langkah 3.</strong> Buka folder tempat Anda menyimpan unduhan, lalu klik <code>pelanggan.xlsx</code>.</p>
+<p><img alt="File pelanggan.xlsx terpilih dan dikenali sebagai Excel" src="../../assets/images/bab-03/02-import-pilih-file.png" /></p>
+<p>Di kanan bawah tertulis <code>The selected file will be imported as: Excel</code>. Jika jenisnya keliru, klik <strong>Change</strong>.</p>
+<p><strong>Langkah 4.</strong> Klik <strong>Next</strong>.</p>
+<p><strong>Langkah 5.</strong> Periksa sel yang akan diimpor.</p>
+<p><img alt="Pemilihan sheet, rentang sel, dan baris judul" src="../../assets/images/bab-03/03-import-pilih-sel.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Pengaturan</th>
+<th>Nilai</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sheet</strong></td>
+<td><code>Pelanggan</code></td>
+<td>Lembar yang diambil</td>
+</tr>
+<tr>
+<td><strong>Cell range</strong></td>
+<td><code>A:H</code></td>
+<td>Kolom A sampai H</td>
+</tr>
+<tr>
+<td><strong>Define header row</strong></td>
+<td>dicentang, <code>1</code></td>
+<td>Baris 1 berisi nama kolom, bukan data</td>
+</tr>
+</tbody>
+</table>
+<p>Angka ditampilkan seperti <code>1001.000</code>. Ini hanya tampilan di halaman ini, karena tipe kolom baru ditentukan di halaman berikutnya.</p>
+<p><strong>Langkah 6.</strong> Klik <strong>Next</strong>.</p>
+<h3 id="bagian-b-mengatur-tipe-dan-role-di-wizard">Bagian B: Mengatur tipe dan role di wizard<a class="headerlink" href="#bagian-b-mengatur-tipe-dan-role-di-wizard" title="Permanent link">&para;</a></h3>
+<p><strong>Langkah 7.</strong> Periksa tipe yang ditebak AI Studio. Tipe tertulis miring di bawah nama kolom.</p>
+<p><img alt="Halaman Format your columns dengan tipe setiap kolom" src="../../assets/images/bab-03/04-import-format-kolom.png" /></p>
+<p>Tanda <code>?</code> menunjukkan <strong>missing value</strong>, yaitu sel yang kosong. Misalnya, <code>umur</code> pelanggan 1007 dan <code>kota</code> pelanggan 1012. Biarkan dulu, penanganannya dibahas di Bab 5.</p>
+<p><strong>Langkah 8.</strong> Klik ikon roda gigi di samping nama kolom <code>id_pelanggan</code>.</p>
+<p><img alt="Menu kolom berisi Change Type, Change Role, Rename column, dan Exclude column" src="../../assets/images/bab-03/05-import-menu-kolom.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Menu</th>
+<th>Fungsi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Change Type</strong></td>
+<td>Mengganti tipe data</td>
+</tr>
+<tr>
+<td><strong>Change Role</strong></td>
+<td>Mengganti role</td>
+</tr>
+<tr>
+<td><strong>Rename column</strong></td>
+<td>Mengganti nama kolom</td>
+</tr>
+<tr>
+<td><strong>Exclude column</strong></td>
+<td>Tidak mengikutsertakan kolom</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Langkah 9.</strong> Klik <strong>Change Role</strong>.</p>
+<p><strong>Langkah 10.</strong> Isi dengan <code>id</code>, lalu klik <strong>OK</strong>.</p>
+<p><img alt="Dialog Change role berisi id" src="../../assets/images/bab-03/06-import-role-id.png" /></p>
+<p>Kolom <code>id_pelanggan</code> menjadi biru dan tulisan <em>id</em> muncul di bawah tipenya.</p>
+<p><strong>Langkah 11.</strong> Klik ikon roda gigi pada kolom <code>berhenti</code>, lalu arahkan ke <strong>Change Type</strong>.</p>
+<p><img alt="Submenu Change Type dengan tujuh pilihan tipe data" src="../../assets/images/bab-03/07-import-ubah-tipe.png" /></p>
+<p><strong>Langkah 12.</strong> Pilih <strong>binominal</strong>, karena isinya hanya <code>ya</code> dan <code>tidak</code>.</p>
+<p><img alt="Kolom id_pelanggan berwarna biru dan kolom berhenti bertipe binominal" src="../../assets/images/bab-03/08-import-siap.png" /></p>
+<p><strong>Langkah 13.</strong> Pastikan di kanan bawah tertulis <strong>no problems</strong>, lalu klik <strong>Next</strong>.</p>
+<h3 id="bagian-c-menyimpan-ke-repository">Bagian C: Menyimpan ke repository<a class="headerlink" href="#bagian-c-menyimpan-ke-repository" title="Permanent link">&para;</a></h3>
+<p><strong>Langkah 14.</strong> Buka <strong>Local Repository</strong>, lalu klik folder <strong>data</strong>.</p>
+<p><strong>Langkah 15.</strong> Biarkan <strong>Name</strong> berisi <code>pelanggan</code>. Nama ini diambil otomatis dari nama file.</p>
+<p><img alt="Lokasi penyimpanan di Local Repository, folder data" src="../../assets/images/bab-03/09-import-simpan.png" /></p>
+<p><strong>Langkah 16.</strong> Pastikan <strong>Location</strong> menunjukkan <code>//Local Repository/data/pelanggan</code>, lalu klik <strong>Finish</strong>.</p>
+<p><img alt="Data pelanggan terbuka di Results View" src="../../assets/images/bab-03/10-hasil-import.png" /></p>
+<p>Data langsung terbuka di Results, dan <code>pelanggan</code> muncul di Local Repository. Keterangan di bawah tabel berbunyi <code>30 examples, 1 special attribute, 7 regular attributes</code>. Satu-satunya special attribute saat ini adalah <code>id_pelanggan</code>.</p>
+<p><strong>Langkah 17.</strong> Klik <strong>Statistics</strong> dan cocokkan hasilnya dengan file Excel.</p>
+<p><img alt="Statistik data pelanggan beserta jumlah missing value" src="../../assets/images/bab-03/11-statistik-pelanggan.png" /></p>
+<p>Biasakan memeriksa tiga hal setelah mengimpor: jumlah baris, tipe setiap kolom, dan jumlah <em>Missing</em>.</p>
+<h3 id="bagian-d-menandai-label-dengan-set-role">Bagian D: Menandai label dengan Set Role<a class="headerlink" href="#bagian-d-menandai-label-dengan-set-role" title="Permanent link">&para;</a></h3>
+<p><strong>Langkah 18.</strong> Buka menu <strong>File</strong>, pilih <strong>New Process</strong>, lalu pilih <strong>Blank Process</strong> jika jendela sambutan muncul.</p>
+<p><strong>Langkah 19.</strong> Tarik <code>pelanggan</code> dari <code>//Local Repository/data/</code> ke kanvas. Muncul operator <strong>Retrieve pelanggan</strong>.</p>
+<p><strong>Langkah 20.</strong> Pada panel <strong>Operators</strong>, ketik <code>set role</code>, lalu tekan <span class="keys"><kbd class="key-enter">Enter</kbd></span>.</p>
+<p><strong>Langkah 21.</strong> Tarik <strong>Set Role</strong> ke kanvas, di kanan <strong>Retrieve pelanggan</strong>.</p>
+<p><strong>Langkah 22.</strong> Sambungkan <code>out</code> pada <strong>Retrieve pelanggan</strong> ke <code>exa</code> di sisi kiri <strong>Set Role</strong>.</p>
+<p><strong>Langkah 23.</strong> Klik <strong>Set Role</strong>, lalu klik <strong>Edit List (0)...</strong> pada parameter <code>set roles</code>.</p>
+<p><strong>Langkah 24.</strong> Pada <strong>attribute name</strong>, pilih <code>berhenti</code>.</p>
+<p><strong>Langkah 25.</strong> Pada <strong>target role</strong>, pilih <code>label</code>.</p>
+<p><img alt="Daftar set roles berisi atribut berhenti dengan target role label" src="../../assets/images/bab-03/13-set-role-daftar.png" /></p>
+<p>Untuk mengatur beberapa atribut sekaligus, tambahkan baris dengan <strong>Add Entry</strong>.</p>
+<p><strong>Langkah 26.</strong> Klik <strong>Apply</strong>. Tombolnya berubah menjadi <strong>Edit List (1)...</strong>.</p>
+<p><strong>Langkah 27.</strong> Sambungkan <code>exa</code> di sisi kanan <strong>Set Role</strong> ke <code>res</code>.</p>
+<p><img alt="Retrieve pelanggan tersambung ke Set Role lalu ke port res" src="../../assets/images/bab-03/12-set-role-tersambung.png" /></p>
+<div class="admonition note">
+<p class="admonition-title">Port exa dan ori</p>
+<p>Port <code>exa</code> mengeluarkan data yang sudah diubah. Port <code>ori</code> mengeluarkan data asli (<em>original</em>). Pastikan yang disambungkan adalah <code>exa</code>.</p>
+</div>
+<p><strong>Langkah 28.</strong> Pilih <strong>File</strong>, lalu <strong>Save Process as...</strong>. Simpan di folder <code>processes</code> dengan nama <code>bab-03-set-role</code>, lalu klik <strong>OK</strong>.</p>
+<p><img alt="Penyimpanan proses bab-03-set-role di folder processes" src="../../assets/images/bab-03/14-simpan-proses.png" /></p>
+<p><strong>Langkah 29.</strong> Klik <strong>Run</strong>.</p>
+<p><img alt="Hasil Set Role: kolom berhenti berwarna hijau di sebelah id_pelanggan" src="../../assets/images/bab-03/15-hasil-set-role.png" /></p>
+<p>Kolom <code>berhenti</code> menjadi hijau dan pindah ke samping <code>id_pelanggan</code>. Keterangannya kini <code>2 special attributes, 6 regular attributes</code>.</p>
+<h3 id="bagian-e-menyimpan-hasil-dengan-store">Bagian E: Menyimpan hasil dengan Store<a class="headerlink" href="#bagian-e-menyimpan-hasil-dengan-store" title="Permanent link">&para;</a></h3>
+<p><strong>Set Role</strong> hanya mengubah data yang mengalir di dalam proses. Data <code>pelanggan</code> di repository tetap tanpa label. Agar hasilnya bisa dipakai proses lain, simpan dengan operator <strong>Store</strong>.</p>
+<p><strong>Langkah 30.</strong> Klik <strong>Design</strong>, lalu klik area kosong di kanvas supaya tidak ada operator yang terpilih.</p>
+<p><strong>Langkah 31.</strong> Cari <code>store</code> di panel <strong>Operators</strong>, lalu tarik <strong>Store</strong> ke kanan <strong>Set Role</strong>.</p>
+<p><strong>Langkah 32.</strong> Sambungkan <code>exa</code> pada <strong>Set Role</strong> ke <code>inp</code> pada <strong>Store</strong>. Sambungan lama ke <code>res</code> terputus otomatis.</p>
+<p><strong>Langkah 33.</strong> Sambungkan <code>thr</code> pada <strong>Store</strong> ke <code>res</code>. Port <code>thr</code> (<em>through</em>) meneruskan data yang sama.</p>
+<p><strong>Langkah 34.</strong> Klik <strong>Store</strong>, lalu isi parameter <code>repository entry</code> dengan <code>../data/pelanggan_berlabel</code>.</p>
+<p><img alt="Proses lengkap dengan operator Store dan parameter repository entry" src="../../assets/images/bab-03/17-store.png" /></p>
+<p>Alamat ini bersifat <strong>relatif</strong> terhadap lokasi proses. Tanda <code>..</code> berarti naik satu folder: dari <code>processes</code> ke <code>Local Repository</code>, lalu masuk ke <code>data</code>.</p>
+<p><strong>Langkah 35.</strong> Pilih <strong>File</strong>, lalu <strong>Save Process</strong>.</p>
+<p><strong>Langkah 36.</strong> Klik <strong>Run</strong>.</p>
+<p><strong>Langkah 37.</strong> Klik dua kali <code>pelanggan_berlabel</code> di panel <strong>Repository</strong>.</p>
+<p><img alt="Data pelanggan_berlabel dibuka dari repository dengan role id dan label" src="../../assets/images/bab-03/18-hasil-store.png" /></p>
+<p>Warna biru dan hijau tetap ada. Artinya, role ikut tersimpan.</p>
+<div class="admonition warning">
+<p class="admonition-title">Store menimpa data lama</p>
+<p>Saat proses dijalankan ulang, <strong>Store</strong> langsung menimpa data dengan nama yang sama tanpa bertanya. Periksa <code>repository entry</code> sebelum menekan <strong>Run</strong>.</p>
+</div>
+<h2 id="contoh-menyiapkan-data-untuk-prediksi-pelanggan-berhenti">Contoh: Menyiapkan data untuk prediksi pelanggan berhenti<a class="headerlink" href="#contoh-menyiapkan-data-untuk-prediksi-pelanggan-berhenti" title="Permanent link">&para;</a></h2>
+<p>Kasus: sebuah toko ingin tahu pelanggan mana yang cenderung berhenti berlangganan. Ini tugas <strong>klasifikasi</strong>, karena yang ditebak adalah kategori. Data harus disiapkan sebelum model dibuat.</p>
+<pre class="mermaid"><code>flowchart LR
+    A["Retrieve pelanggan"] -- "out ke exa" --&gt; B["Set Role: berhenti = label"]
+    B -- "exa ke inp" --&gt; C["Store: pelanggan_berlabel"]
+    C -- "thr ke res" --&gt; D["Results"]</code></pre>
+<p>Statistik hasil proses <code>bab-03-set-role</code>:</p>
+<p><img alt="Statistik setelah Set Role dengan berhenti sebagai label" src="../../assets/images/bab-03/16-statistik-set-role.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Atribut</th>
+<th>Role</th>
+<th>Tipe</th>
+<th>Missing</th>
+<th>Ringkasan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id_pelanggan</code></td>
+<td>id</td>
+<td>Integer</td>
+<td>0</td>
+<td>1001 sampai 1030</td>
+</tr>
+<tr>
+<td><code>berhenti</code></td>
+<td>label</td>
+<td>Binominal</td>
+<td>0</td>
+<td>ya 18, tidak 12</td>
+</tr>
+<tr>
+<td><code>jenis_kelamin</code></td>
+<td>regular</td>
+<td>Polynominal</td>
+<td>0</td>
+<td>P 18, L 12</td>
+</tr>
+<tr>
+<td><code>umur</code></td>
+<td>regular</td>
+<td>Integer</td>
+<td>2</td>
+<td>19 sampai 56, rata-rata 37,75</td>
+</tr>
+<tr>
+<td><code>kota</code></td>
+<td>regular</td>
+<td>Polynominal</td>
+<td>1</td>
+<td>Terbanyak Surabaya (15)</td>
+</tr>
+<tr>
+<td><code>tanggal_daftar</code></td>
+<td>regular</td>
+<td>Date-time</td>
+<td>0</td>
+<td>12 Januari 2024 sampai 2 November 2025</td>
+</tr>
+<tr>
+<td><code>total_belanja</code></td>
+<td>regular</td>
+<td>Integer</td>
+<td>0</td>
+<td>70.000 sampai 920.000, rata-rata 605.000</td>
+</tr>
+<tr>
+<td><code>jumlah_keluhan</code></td>
+<td>regular</td>
+<td>Integer</td>
+<td>0</td>
+<td>0 sampai 6, rata-rata 3,533</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cara membacanya:</strong></p>
+<ul>
+<li><strong>Susunan role sudah tepat untuk klasifikasi</strong>, karena ada satu label dan enam atribut reguler sebagai bahan prediksi.</li>
+<li><strong>Baseline-nya 60%.</strong> Jika kita selalu menebak <code>ya</code>, tebakan benar 18 dari 30. Model yang baik harus lebih tinggi dari itu.</li>
+<li><strong>Ada tiga sel kosong:</strong> dua di <code>umur</code> dan satu di <code>kota</code>. Sel ini perlu ditangani sebelum pemodelan.</li>
+<li><strong>Rata-rata <code>id_pelanggan</code> (1015,5) tidak bermakna.</strong> Aplikasi tetap menghitungnya karena tipenya angka.</li>
+<li><strong>Nilai <em>Positive</em> pada <code>berhenti</code> adalah <code>tidak</code></strong>, bukan <code>ya</code>. Pada data ini, nilai yang muncul lebih dulu (<code>ya</code>) tercatat sebagai <em>Negative</em>. Hal ini berpengaruh saat menghitung precision dan recall di Bab 9. Latihan 3 membahas cara membaliknya.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Date atau Date-time?</p>
+<p>Di wizard, <code>tanggal_daftar</code> bertipe <em>date</em>, tetapi Statistics menampilkannya sebagai <em>Date-time</em>. Nilai tanggalnya tetap sama.</p>
+</div>
+<h2 id="kesalahan-umum">Kesalahan umum<a class="headerlink" href="#kesalahan-umum" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Masalah</th>
+<th>Penyebab</th>
+<th>Cara mengatasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nama kolom ikut menjadi baris data</td>
+<td><strong>Define header row</strong> tidak dicentang atau nomornya salah</td>
+<td>Centang dan isi nomor baris judul</td>
+</tr>
+<tr>
+<td>Kolom yang diimpor kurang atau salah lembar</td>
+<td><strong>Sheet</strong> atau <strong>Cell range</strong> tidak sesuai</td>
+<td>Periksa <strong>Sheet</strong>, lalu klik <strong>Select All</strong></td>
+</tr>
+<tr>
+<td>Kolom angka terbaca sebagai polynominal</td>
+<td>Ada teks di antara angka, misalnya <code>20 tahun</code></td>
+<td>Rapikan di Excel, atau ubah tipenya lewat <strong>Change Type</strong></td>
+</tr>
+<tr>
+<td>Data tersimpan di folder yang salah</td>
+<td>Folder yang terpilih bukan <code>data</code></td>
+<td>Periksa baris <strong>Location</strong> sebelum <strong>Finish</strong></td>
+</tr>
+<tr>
+<td>Label tidak berwarna hijau di Results</td>
+<td>Role belum diatur, atau yang tersambung adalah port <code>ori</code></td>
+<td>Periksa <strong>Edit List</strong> dan sambungkan port <code>exa</code></td>
+</tr>
+<tr>
+<td>Role hilang saat data dipakai di proses lain</td>
+<td><strong>Set Role</strong> hanya berlaku di dalam proses</td>
+<td>Simpan hasilnya dengan <strong>Store</strong></td>
+</tr>
+<tr>
+<td>Muncul operator ganda, misalnya <strong>Set Role (2)</strong></td>
+<td><span class="keys"><kbd class="key-enter">Enter</kbd></span> ditekan saat sebuah operator sudah terpilih di hasil pencarian</td>
+<td>Hapus operator ganda dengan <span class="keys"><kbd class="key-backspace">Backspace</kbd></span></td>
+</tr>
+<tr>
+<td><strong>Store</strong> ada di kanvas, tetapi data tidak tersimpan</td>
+<td>Garis hanya lewat di belakang operator, tidak tersambung ke <code>inp</code></td>
+<td>Tarik sambungan ke <code>inp</code> secara manual</td>
+</tr>
+</tbody>
+</table>
+<h2 id="latihan">Latihan<a class="headerlink" href="#latihan" title="Permanent link">&para;</a></h2>
+<h3 id="latihan-1-mudah-menentukan-tipe-dan-role">Latihan 1 (mudah): Menentukan tipe dan role<a class="headerlink" href="#latihan-1-mudah-menentukan-tipe-dan-role" title="Permanent link">&para;</a></h3>
+<p>Sebuah klinik ingin memprediksi apakah pasien akan datang sesuai janji. Tentukan tipe dan role setiap kolom:</p>
+<table>
+<thead>
+<tr>
+<th>Kolom</th>
+<th>Contoh isi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>no_rekam_medis</code></td>
+<td>RM-0231</td>
+</tr>
+<tr>
+<td><code>umur</code></td>
+<td>45</td>
+</tr>
+<tr>
+<td><code>berat_badan</code></td>
+<td>61,5</td>
+</tr>
+<tr>
+<td><code>poli</code></td>
+<td>Gigi, Anak, Umum</td>
+</tr>
+<tr>
+<td><code>tanggal_janji</code></td>
+<td>3 Maret 2025</td>
+</tr>
+<tr>
+<td><code>hadir</code></td>
+<td>ya, tidak</td>
+</tr>
+</tbody>
+</table>
+<h3 id="latihan-2-sedang-mengimpor-data-rumah">Latihan 2 (sedang): Mengimpor data rumah<a class="headerlink" href="#latihan-2-sedang-mengimpor-data-rumah" title="Permanent link">&para;</a></h3>
+<p>Impor <code>rumah.xlsx</code> ke <code>//Local Repository/data/rumah</code>. Tujuannya adalah memprediksi harga rumah.</p>
+<ol>
+<li>Kolom mana yang menjadi <code>id</code> dan mana yang menjadi <code>label</code>?</li>
+<li>Atur kedua role itu langsung di wizard. Berapa jumlah special attribute dan atribut regulernya?</li>
+<li>Berapa harga terendah, tertinggi, dan rata-ratanya?</li>
+<li>Apakah ini klasifikasi atau regresi? Jelaskan.</li>
+</ol>
+<h3 id="latihan-3-menantang-membalik-nilai-positif">Latihan 3 (menantang): Membalik nilai positif<a class="headerlink" href="#latihan-3-menantang-membalik-nilai-positif" title="Permanent link">&para;</a></h3>
+<p>Toko ingin fokus pada pelanggan yang <strong>berhenti</strong>, sehingga <code>ya</code> seharusnya menjadi nilai <em>Positive</em>. Tambahkan operator <strong>Remap Binominals</strong> setelah <strong>Store</strong> pada proses <code>bab-03-set-role</code>, lalu atur parameternya.</p>
+<ol>
+<li>Parameter apa saja yang perlu diisi?</li>
+<li>Mengapa <strong>include special attributes</strong> harus dicentang?</li>
+<li>Apakah jumlah <code>ya</code> dan <code>tidak</code> berubah?</li>
+</ol>
+<h2 id="jawaban">Jawaban<a class="headerlink" href="#jawaban" title="Permanent link">&para;</a></h2>
+<details class="success">
+<summary>Jawaban Latihan 1</summary>
+<table>
+<thead>
+<tr>
+<th>Kolom</th>
+<th>Tipe</th>
+<th>Role</th>
+<th>Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>no_rekam_medis</code></td>
+<td>polynominal</td>
+<td>id</td>
+<td>Unik untuk setiap pasien dan mengandung huruf</td>
+</tr>
+<tr>
+<td><code>umur</code></td>
+<td>integer</td>
+<td>regular</td>
+<td>Bilangan bulat</td>
+</tr>
+<tr>
+<td><code>berat_badan</code></td>
+<td>real</td>
+<td>regular</td>
+<td>Bilangan desimal</td>
+</tr>
+<tr>
+<td><code>poli</code></td>
+<td>polynominal</td>
+<td>regular</td>
+<td>Kategori dengan lebih dari dua pilihan</td>
+</tr>
+<tr>
+<td><code>tanggal_janji</code></td>
+<td>date</td>
+<td>regular</td>
+<td>Tanggal tanpa jam</td>
+</tr>
+<tr>
+<td><code>hadir</code></td>
+<td>binominal</td>
+<td>label</td>
+<td>Dua pilihan, dan inilah yang diprediksi</td>
+</tr>
+</tbody>
+</table>
+<p>Jika satu pasien bisa memiliki beberapa janji, <code>no_rekam_medis</code> tidak lagi unik per baris. Dalam kasus itu, nomor janji lebih tepat dijadikan <code>id</code>.</p>
+</details>
+<details class="success">
+<summary>Jawaban Latihan 2</summary>
+<p><strong>Langkah:</strong></p>
+<ol>
+<li>Klik <strong>Import Data</strong>, lalu <strong>My Computer</strong>, dan pilih <code>rumah.xlsx</code>.</li>
+<li>Klik <strong>Next</strong> dua kali sampai halaman <em>Format your columns</em>.</li>
+<li>Klik roda gigi <code>kode_rumah</code>, pilih <strong>Change Role</strong>, isi <code>id</code>, lalu klik <strong>OK</strong>.</li>
+<li>Klik roda gigi <code>harga_juta</code>, pilih <strong>Change Role</strong>, isi <code>label</code>, lalu klik <strong>OK</strong>.</li>
+<li>Klik <strong>Next</strong>, pilih folder <strong>data</strong> di Local Repository, lalu klik <strong>Finish</strong>.</li>
+<li>Buka <strong>Statistics</strong>.</li>
+</ol>
+<p><img alt="Statistik data rumah dengan kode_rumah sebagai id dan harga_juta sebagai label" src="../../assets/images/bab-03/19-latihan-rumah.png" /></p>
+<p><strong>Hasil:</strong></p>
+<ol>
+<li><code>kode_rumah</code> menjadi <strong>id</strong> dan <code>harga_juta</code> menjadi <strong>label</strong>.</li>
+<li>Ada <strong>2 special attribute</strong> dan <strong>4 atribut reguler</strong>: <code>luas_bangunan</code>, <code>jumlah_kamar</code>, <code>lokasi</code>, dan <code>usia_bangunan</code>. Jumlah barisnya 20.</li>
+<li>Harga terendah <strong>375 juta</strong>, tertinggi <strong>1.400 juta</strong>, dan rata-ratanya <strong>859,3 juta</strong>.</li>
+<li><strong>Regresi</strong>, karena labelnya berupa angka, bukan kategori.</li>
+</ol>
+</details>
+<details class="success">
+<summary>Jawaban Latihan 3</summary>
+<p><strong>Langkah:</strong></p>
+<ol>
+<li>Buka proses <code>bab-03-set-role</code>.</li>
+<li>Cari <code>remap binominals</code>, lalu tarik <strong>Remap Binominals</strong> ke kanvas.</li>
+<li>Sambungkan <code>thr</code> pada <strong>Store</strong> ke <code>exa</code> di sisi kiri <strong>Remap Binominals</strong>.</li>
+<li>Sambungkan <code>exa</code> di sisi kanan <strong>Remap Binominals</strong> ke <code>res</code>.</li>
+<li>
+<p>Atur parameternya:</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Nilai</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>attribute filter type</code></td>
+<td><code>all</code></td>
+</tr>
+<tr>
+<td><code>include special attributes</code></td>
+<td>dicentang</td>
+</tr>
+<tr>
+<td><code>negative value</code></td>
+<td><code>tidak</code></td>
+</tr>
+<tr>
+<td><code>positive value</code></td>
+<td><code>ya</code></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>Klik <strong>Run</strong>, lalu buka <strong>Statistics</strong>.</p>
+</li>
+</ol>
+<p><img alt="Proses dengan Remap Binominals dan parameternya" src="../../assets/images/bab-03/20-latihan-remap.png" /></p>
+<p><img alt="Statistik setelah Remap Binominals: Negative tidak, Positive ya" src="../../assets/images/bab-03/21-hasil-remap.png" /></p>
+<p><strong>Hasil:</strong></p>
+<ol>
+<li>Yang diisi adalah <code>negative value</code>, <code>positive value</code>, dan <code>include special attributes</code>.</li>
+<li><code>berhenti</code> memiliki role <code>label</code>, jadi termasuk special attribute. Pilihan atribut hanya mencakup atribut reguler, kecuali kotak itu dicentang.</li>
+<li><strong>Tidak berubah.</strong> Tetap <code>ya</code> 18 dan <code>tidak</code> 12. Yang berubah hanya penandaan mana yang positif dan negatif.</li>
+</ol>
+<p>Nilai <code>all</code> aman di sini karena <code>berhenti</code> satu-satunya atribut binominal. Karena operator ini diletakkan setelah <strong>Store</strong>, hasilnya tidak ikut tersimpan di <code>pelanggan_berlabel</code>.</p>
+</details>
+<h2 id="ringkasan">Ringkasan<a class="headerlink" href="#ringkasan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Import Data</strong> menyalin file ke repository lewat lima halaman: sumber, file, sel, format kolom, dan lokasi simpan.</li>
+<li><strong>Tipe data</strong> menjelaskan isi kolom, sedangkan <strong>role</strong> menjelaskan kegunaannya.</li>
+<li><code>id</code> mengenali baris, <code>label</code> adalah jawaban yang diprediksi, dan sisanya atribut <em>regular</em>.</li>
+<li>Role bisa diatur di wizard atau dengan operator <strong>Set Role</strong>.</li>
+<li><strong>Set Role</strong> tidak mengubah data di repository. Gunakan <strong>Store</strong> untuk menyimpan hasilnya.</li>
+<li>Setelah mengimpor, selalu periksa jumlah baris, tipe, dan missing value.</li>
+</ul>
+<p>Di Bab 4, Anda akan menjelajahi data lebih dalam dengan statistik, grafik, dan korelasi.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Kembali ke atas
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../bab-02-mengenal-rapidminer/" class="md-footer__link md-footer__link--prev" aria-label="Sebelumnya: Bab 2: Mengenal RapidMiner">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Sebelumnya
+              </span>
+              <div class="md-ellipsis">
+                Bab 2: Mengenal RapidMiner
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.indexes", "navigation.path", "navigation.footer", "navigation.top", "navigation.tracking", "toc.follow", "search.highlight", "search.suggest", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Tersalin ke clipboard", "clipboard.copy": "Salin ke clipboard", "search.result.more.one": "1 lagi di halaman ini", "search.result.more.other": "# lagi di halaman ini", "search.result.none": "Tidak ada dokumen yang sesuai", "search.result.one": "1 dokumen ditemukan", "search.result.other": "# dokumen ditemukan", "search.result.placeholder": "Ketik untuk mulai pencarian", "search.result.term.missing": "Tidak ada", "select.version": "Pilih versi"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+      
+        <script src="../../javascripts/mermaid-config.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
