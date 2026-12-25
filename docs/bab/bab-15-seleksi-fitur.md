@@ -227,7 +227,7 @@ Untuk operator kapal: jika tujuannya mengurangi sensor yang harus dipasang, pili
 
     ![20 atribut teratas: accuracy 81,14% dan AUC 0,912](../assets/images/bab-15/12-latihan-ig20.png)
 
-    Sepertiga atribut sudah cukup untuk menyamai patokan. Namun memilih `k` terbaik dengan mencoba-coba pada skor Cross Validation yang sama juga membuat skornya sedikit optimis. Bab 16 membahas optimasi parameter yang benar.
+    Sepertiga atribut sudah cukup untuk menyamai patokan. Namun memilih `k` terbaik dengan mencoba-coba pada skor Cross Validation yang sama juga membuat skornya sedikit optimis. [Bab 16](bab-16-optimasi-validasi.md) membahas optimasi parameter yang benar.
 
 ??? success "Jawaban Latihan 2"
     Tersisa **7 komponen**, dengan accuracy **84,12% ± 6,42** dan AUC **0,893**.
@@ -262,4 +262,4 @@ Untuk operator kapal: jika tujuannya mengurangi sensor yang harus dipasang, pili
 - Di Sonar, PCA 95% meringkas 60 atribut menjadi 17 komponen tanpa menurunkan hasil.
 - Seleksi fitur di luar Cross Validation membuat skor terlalu optimis.
 
-Di Bab 16, Anda akan mempelajari optimasi parameter dan validasi, termasuk data tidak seimbang dan data leakage.
+Di [Bab 16](bab-16-optimasi-validasi.md), Anda akan mempelajari optimasi parameter dan validasi, termasuk data tidak seimbang dan data leakage.
