@@ -64,6 +64,7 @@ nav:
       - "Bab 14: SVM dan Neural Network": bab/bab-14-svm-neural-network.md
       - "Bab 15: Seleksi Fitur dan Reduksi Dimensi": bab/bab-15-seleksi-fitur.md
       - "Bab 16: Optimasi dan Validasi": bab/bab-16-optimasi-validasi.md
+      - "Bab 18: Time Series": bab/bab-18-time-series.md
 
 # --- Plugins ----------------------------------------------------------------
 plugins:

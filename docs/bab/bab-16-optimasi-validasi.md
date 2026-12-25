@@ -247,4 +247,4 @@ Cara membacanya:
 - **Group Models** menyatukan preprocessing dan model.
 - **SMOTE** akan ditambahkan setelah extension Operator Toolbox bisa dipasang.
 
-Di Bab 17, Anda akan mempelajari text mining untuk menganalisis sentimen ulasan produk.
+Bab 17 (text mining) menyusul setelah extension Text Processing bisa dipasang. Sementara itu, lanjutkan ke [Bab 18](bab-18-time-series.md) tentang time series.
