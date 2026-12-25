@@ -1,0 +1,1919 @@
+
+<!doctype html>
+<html lang="id" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Materi pembelajaran RapidMiner untuk data mining dan machine learning.">
+      
+      
+      
+        <link rel="canonical" href="https://topekox.github.io/materi-rapidminer/bab/bab-18-time-series/">
+      
+      
+        <link rel="prev" href="../bab-16-optimasi-validasi/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Bab 18: Time Series - Materi RapidMiner</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#bab-18-time-series" class="md-skip">
+          Lewati ke isi
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Materi RapidMiner" class="md-header__button md-logo" aria-label="Materi RapidMiner" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Materi RapidMiner
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Bab 18: Time Series
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Theme: system (click for light)"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Theme: system (click for light)" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Theme: light (click for dark)"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Theme: light (click for dark)" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Theme: dark (click for system)"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Theme: dark (click for system)" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Cari" placeholder="Cari" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Cari">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Kosongkan" aria-label="Kosongkan" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Mempersiapkan pencarian
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigasi" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Materi RapidMiner" class="md-nav__button md-logo" aria-label="Materi RapidMiner" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Materi RapidMiner
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Beranda
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bagian 1: Dasar
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Bagian 1: Dasar
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-01-pengenalan-data-mining/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 1: Pengenalan Data Mining
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-02-mengenal-rapidminer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 2: Mengenal RapidMiner
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-03-mengelola-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 3: Mengelola Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-04-eksplorasi-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 4: Eksplorasi Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bagian 2: Persiapan Data
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Bagian 2: Persiapan Data
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-05-pembersihan-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 5: Pembersihan Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-06-transformasi-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 6: Transformasi Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-07-penggabungan-dan-ringkasan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 7: Penggabungan dan Ringkasan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bagian 3: Pemodelan
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Bagian 3: Pemodelan
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-08-klasifikasi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 8: Klasifikasi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-09-evaluasi-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 9: Evaluasi Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-10-regresi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 10: Regresi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-11-clustering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 11: Clustering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-12-association-rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 12: Association Rules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bagian 4: Lanjutan
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Bagian 4: Lanjutan
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-13-ensemble/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 13: Ensemble
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-14-svm-neural-network/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 14: SVM dan Neural Network
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-15-seleksi-fitur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 15: Seleksi Fitur dan Reduksi Dimensi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-16-optimasi-validasi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 16: Optimasi dan Validasi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 18: Time Series
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 18: Time Series
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Daftar isi">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Daftar isi
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tujuan-pembelajaran" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tujuan pembelajaran
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#konsep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Konsep
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#persiapan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Persiapan
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Persiapan">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#preprocessing-yang-diperlukan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preprocessing yang diperlukan
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#langkah-detail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Langkah detail
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Langkah detail">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bagian-a-melihat-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian A: melihat data
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bagian-b-memisahkan-tren-dan-musiman" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian B: memisahkan tren dan musiman
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bagian-c-meramal-dengan-holt-winters-dan-validasi-berurutan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian C: meramal dengan Holt-Winters dan validasi berurutan
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bagian-d-arima-dan-baseline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian D: ARIMA dan baseline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bagian-e-windowing-dan-linear-regression" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian E: Windowing dan Linear Regression
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bagian-f-meramal-masa-depan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian F: meramal masa depan
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contoh-merencanakan-stok-bulanan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contoh: merencanakan stok bulanan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kesalahan-umum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kesalahan umum
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#latihan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jawaban" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jawaban
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ringkasan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ringkasan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Daftar isi">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Daftar isi
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tujuan-pembelajaran" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tujuan pembelajaran
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#konsep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Konsep
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#persiapan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Persiapan
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Persiapan">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#preprocessing-yang-diperlukan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preprocessing yang diperlukan
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#langkah-detail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Langkah detail
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Langkah detail">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bagian-a-melihat-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian A: melihat data
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bagian-b-memisahkan-tren-dan-musiman" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian B: memisahkan tren dan musiman
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bagian-c-meramal-dengan-holt-winters-dan-validasi-berurutan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian C: meramal dengan Holt-Winters dan validasi berurutan
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bagian-d-arima-dan-baseline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian D: ARIMA dan baseline
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bagian-e-windowing-dan-linear-regression" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian E: Windowing dan Linear Regression
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bagian-f-meramal-masa-depan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian F: meramal masa depan
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contoh-merencanakan-stok-bulanan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contoh: merencanakan stok bulanan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kesalahan-umum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kesalahan umum
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#latihan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jawaban" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jawaban
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ringkasan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ringkasan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigasi" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Beranda
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../bab-13-ensemble/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Bagian 4: Lanjutan
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="bab-18-time-series">Bab 18: Time Series<a class="headerlink" href="#bab-18-time-series" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Versi yang dipakai</p>
+<p>Langkah, screenshot, dan angka hasil di bab ini diambil dari <strong>Rapidminer AI Studio Educational 2609</strong> di macOS dengan extension <strong>Time Series 11.0.0</strong>. Nama operator, parameter, dan angka hasil bisa berbeda pada versi lain.</p>
+</div>
+<h2 id="tujuan-pembelajaran">Tujuan pembelajaran<a class="headerlink" href="#tujuan-pembelajaran" title="Permanent link">&para;</a></h2>
+<p>Setelah menyelesaikan bab ini, Anda dapat:</p>
+<ol>
+<li>mengenali tren dan pola musiman pada data berurutan waktu;</li>
+<li>memisahkan komponen data dengan <strong>Classic Decomposition</strong>;</li>
+<li>meramal dengan <strong>Holt-Winters</strong> dan <strong>ARIMA</strong>;</li>
+<li>menilai ramalan dengan validasi berurutan (<strong>Forecast Validation</strong>);</li>
+<li>mengubah deret waktu menjadi tabel biasa dengan <strong>Windowing</strong>.</li>
+</ol>
+<h2 id="konsep">Konsep<a class="headerlink" href="#konsep" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Istilah</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Time series</strong> (deret waktu)</td>
+<td>Data yang dicatat berurutan menurut waktu</td>
+</tr>
+<tr>
+<td><strong>Tren</strong></td>
+<td>Arah jangka panjang, naik atau turun</td>
+</tr>
+<tr>
+<td><strong>Musiman</strong></td>
+<td>Pola yang berulang dengan panjang tetap, misalnya setiap 12 bulan</td>
+</tr>
+<tr>
+<td><strong>Periode</strong></td>
+<td>Panjang satu putaran musiman</td>
+</tr>
+<tr>
+<td><strong>Forecast</strong> (ramalan)</td>
+<td>Perkiraan nilai untuk waktu yang akan datang</td>
+</tr>
+<tr>
+<td><strong>Horizon</strong></td>
+<td>Berapa langkah ke depan yang diramal</td>
+</tr>
+<tr>
+<td><strong>Holt-Winters</strong></td>
+<td>Ramalan yang memperbarui level, tren, dan musiman secara bertahap</td>
+</tr>
+<tr>
+<td><strong>ARIMA(p, d, q)</strong></td>
+<td>Model yang memakai <code>p</code> nilai sebelumnya, <code>d</code> kali pembedaan, dan <code>q</code> galat sebelumnya</td>
+</tr>
+<tr>
+<td><strong>Windowing</strong></td>
+<td>Menjadikan beberapa nilai sebelumnya sebagai atribut untuk menebak nilai berikutnya</td>
+</tr>
+<tr>
+<td><strong>Baseline</strong></td>
+<td>Cara meramal paling sederhana, sebagai pembanding</td>
+</tr>
+</tbody>
+</table>
+<p>Perbedaan penting dengan bab sebelumnya: <strong>urutan baris tidak boleh diacak.</strong> Model hanya boleh belajar dari masa lalu untuk menebak masa depan.</p>
+<h2 id="persiapan">Persiapan<a class="headerlink" href="#persiapan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Dataset:</strong> <code>//Samples/Time Series/data sets/Monthly Milk Production</code>, 168 baris bulanan, Januari 1962 sampai Desember 1975. Data ini berisi produksi susu per sapi, dipakai sebagai pengganti data penjualan bulanan karena polanya serupa.</li>
+<li><strong>Extension:</strong> <strong>Time Series</strong>. Pada instalasi yang dipakai di bab ini, extension tersebut sudah ikut terpasang.</li>
+<li><strong>Bab prasyarat:</strong> <a href="../bab-09-evaluasi-model/">Bab 9</a> untuk validasi, <a href="../bab-10-regresi/">Bab 10</a> untuk RMSE, MAE, dan Linear Regression.</li>
+</ul>
+<h3 id="preprocessing-yang-diperlukan">Preprocessing yang diperlukan<a class="headerlink" href="#preprocessing-yang-diperlukan" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Langkah</th>
+<th>Diperlukan?</th>
+<th>Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Menentukan kolom waktu (<code>has indices</code>, <code>indices attribute = Date</code>)</td>
+<td>Ya</td>
+<td>Operator time series perlu tahu urutan waktunya</td>
+</tr>
+<tr>
+<td>Mengisi nilai kosong dan menyamakan jarak waktu</td>
+<td>Tidak</td>
+<td>Data ini lengkap dan tercatat tiap bulan. Untuk data lain, lihat operator <strong>Replace Missing Values (Series)</strong> dan <strong>Equalize Time Stamps</strong></td>
+</tr>
+<tr>
+<td><strong>Normalize</strong></td>
+<td>Tidak</td>
+<td>Holt-Winters, ARIMA, dan Linear Regression pada satu deret tidak bergantung pada skala seperti k-NN</td>
+</tr>
+<tr>
+<td><strong>Windowing</strong></td>
+<td>Hanya Bagian E</td>
+<td>Algoritma regresi biasa memerlukan bentuk tabel atribut dan label</td>
+</tr>
+<tr>
+<td>Pembagian data berurutan</td>
+<td>Ya</td>
+<td>Mencegah model melihat masa depan (data leakage, lihat <a href="../bab-16-optimasi-validasi/">Bab 16</a>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="langkah-detail">Langkah detail<a class="headerlink" href="#langkah-detail" title="Permanent link">&para;</a></h2>
+<h3 id="bagian-a-melihat-data">Bagian A: melihat data<a class="headerlink" href="#bagian-a-melihat-data" title="Permanent link">&para;</a></h3>
+<p><strong>Langkah 1.</strong> Seret <code>Monthly Milk Production</code> dari repository ke proses, beri nama <strong>Retrieve Milk</strong>, sambungkan ke <code>res</code>, lalu jalankan.</p>
+<p><img alt="Data produksi susu bulanan" src="../../assets/images/bab-18/01-data.png" /></p>
+<p><strong>Langkah 2.</strong> Buka <strong>Visualizations</strong>, pilih <code>Plot type = Line</code>, <code>X-Axis column = Date</code>, dan kolom produksi susu sebagai nilai.</p>
+<p><img alt="Grafik garis: tren naik dengan pola tahunan" src="../../assets/images/bab-18/02-grafik.png" /></p>
+<p>Ada dua pola: <strong>tren</strong> naik dari tahun ke tahun, dan <strong>musiman</strong> dengan puncak yang berulang setiap tahun.</p>
+<h3 id="bagian-b-memisahkan-tren-dan-musiman">Bagian B: memisahkan tren dan musiman<a class="headerlink" href="#bagian-b-memisahkan-tren-dan-musiman" title="Permanent link">&para;</a></h3>
+<p><strong>Langkah 3.</strong> Sambungkan Retrieve Milk ke <strong>Classic Decomposition</strong>. Atur <code>has indices</code> dicentang, <code>indices attribute = Date</code>, <code>decomposition mode = multiplicative</code>, <code>seasonality = 12</code>, dan biarkan <code>attribute filter type = all</code>.</p>
+<p><strong>Langkah 4.</strong> Sambungkan port <code>dec</code> ke <code>res</code>. Jalankan dan simpan sebagai <code>bab-18-dekomposisi</code>.</p>
+<p><img alt="Proses Classic Decomposition" src="../../assets/images/bab-18/03-proses-dekomposisi.png" /></p>
+<p>Hasilnya empat kolom angka: data asli, <strong>tren</strong>, <strong>musiman</strong>, dan <strong>sisa</strong> (<em>remainder</em>).</p>
+<p><img alt="Tabel hasil dekomposisi" src="../../assets/images/bab-18/04-hasil-dekomposisi.png" /></p>
+<p><img alt="Data asli dan garis tren" src="../../assets/images/bab-18/05-grafik-tren.png" /></p>
+<p>Cara membacanya pada mode <em>multiplicative</em>: nilai musiman 1,147 (Mei) berarti produksi sekitar 14,7% di atas tren, dan 0,894 (November) sekitar 10,6% di bawah tren. Kolom tren kosong pada 6 bulan pertama dan 6 bulan terakhir karena dihitung dari rata-rata bulan di sekitarnya.</p>
+<h3 id="bagian-c-meramal-dengan-holt-winters-dan-validasi-berurutan">Bagian C: meramal dengan Holt-Winters dan validasi berurutan<a class="headerlink" href="#bagian-c-meramal-dengan-holt-winters-dan-validasi-berurutan" title="Permanent link">&para;</a></h3>
+<p><strong>Langkah 5.</strong> Sambungkan Retrieve Milk ke <strong>Forecast Validation</strong>. Atur:</p>
+<ul>
+<li><code>time series attribute</code> = kolom produksi susu</li>
+<li><code>has indices</code> dicentang, <code>indices attribute = Date</code></li>
+<li><code>window size = 96</code> (belajar dari 8 tahun)</li>
+<li><code>step size = 12</code></li>
+<li><code>horizon size = 12</code> (meramal 1 tahun)</li>
+</ul>
+<p><img alt="Parameter Forecast Validation" src="../../assets/images/bab-18/06-forecast-validation.png" /></p>
+<p>Operator ini belajar dari 96 bulan, meramal 12 bulan sesudahnya, lalu bergeser 12 bulan. Pada data 168 bulan terjadi 6 putaran, yaitu 72 ramalan yang diuji.</p>
+<p><strong>Langkah 6.</strong> Klik dua kali operator itu. Di sisi Training pasang <strong>Holt-Winters</strong>, sambungkan <code>tra</code> ke <code>exa</code> dan <code>for</code> ke <code>mod</code>. Atur <code>alpha = 0,2</code>, <code>beta = 0,1</code>, <code>gamma = 0,3</code>, <code>period = 12</code>, dan <code>seasonality model = multiplicative</code>.</p>
+<p><strong>Langkah 7.</strong> Di sisi Testing pasang <strong>Performance (Regression)</strong> dengan <code>root mean squared error</code> dan <code>absolute error</code>. Sambungkan <code>tes</code> ke <code>lab</code>, <code>per</code> ke <code>per</code>, dan <code>exa</code> ke <code>tes</code>.</p>
+<p><img alt="Holt-Winters di sisi Training" src="../../assets/images/bab-18/07-holt-winters.png" /></p>
+<p><strong>Langkah 8.</strong> Di proses utama, sambungkan <code>per</code> dan <code>tes</code> ke <code>res</code>. Jalankan dan simpan sebagai <code>bab-18-hw</code>.</p>
+<p><img alt="Data asli dan ramalan pada data uji" src="../../assets/images/bab-18/08-hasil-uji-hw.png" /></p>
+<p><img alt="Holt-Winters multiplicative: RMSE 43,16" src="../../assets/images/bab-18/09-performa-hw.png" /></p>
+<div class="admonition note">
+<p class="admonition-title">Tanggal pada data uji</p>
+<p>Kolom <code>Date</code> pada hasil uji bisa bergeser beberapa hari, misalnya 31 Desember untuk bulan Januari. Jangan menggabungkannya dengan data lain hanya berdasarkan tanggal persis.</p>
+</div>
+<h3 id="bagian-d-arima-dan-baseline">Bagian D: ARIMA dan baseline<a class="headerlink" href="#bagian-d-arima-dan-baseline" title="Permanent link">&para;</a></h3>
+<p><strong>Langkah 9.</strong> Buat proses yang sama, tetapi ganti Holt-Winters dengan <strong>ARIMA</strong>: <code>p = 1</code>, <code>d = 0</code>, <code>q = 1</code>, <code>estimate constant</code> dicentang, <code>main criterion = aic</code>. Simpan sebagai <code>bab-18-arima101</code>.</p>
+<p><img alt="ARIMA(1,0,1): RMSE 94,13" src="../../assets/images/bab-18/11-performa-arima.png" /></p>
+<p><strong>Langkah 10.</strong> Buat <strong>baseline</strong> dengan <strong>Default Forecast</strong>, <code>method = last value</code>: seluruh 12 bulan diramal sama dengan nilai terakhir data latih. Simpan sebagai <code>bab-18-baseline</code>.</p>
+<p><img alt="Default Forecast dengan method last value" src="../../assets/images/bab-18/12-baseline.png" /></p>
+<p><img alt="Baseline: RMSE 80,43" src="../../assets/images/bab-18/13-performa-baseline.png" /></p>
+<p>ARIMA(1,0,1) ternyata <strong>lebih buruk daripada baseline</strong>. Model ini tidak memiliki komponen musiman. Karena itu baseline selalu perlu dihitung: angka RMSE sendirian tidak memberi tahu apakah suatu model berguna.</p>
+<h3 id="bagian-e-windowing-dan-linear-regression">Bagian E: Windowing dan Linear Regression<a class="headerlink" href="#bagian-e-windowing-dan-linear-regression" title="Permanent link">&para;</a></h3>
+<p><strong>Langkah 11.</strong> Susun <strong>Retrieve Milk</strong>, <strong>Windowing</strong>, <strong>Split Data</strong>, <strong>Linear Regression</strong>, <strong>Apply Model</strong>, dan <strong>Performance (Regression)</strong>.</p>
+<p><strong>Langkah 12.</strong> Pada Windowing, atur <code>has indices</code> dicentang, <code>indices attribute = Date</code>, <code>window size = 12</code>, <code>step size = 1</code>, <code>create horizon (labels)</code> dicentang, <code>horizon attribute</code> = kolom produksi susu, dan <code>horizon size = 1</code>.</p>
+<p><img alt="Proses Windowing dan parameternya" src="../../assets/images/bab-18/17-windowing.png" /></p>
+<p><strong>Langkah 13.</strong> Pada Split Data, isi rasio <code>0.8</code> dan <code>0.2</code>, lalu pilih <code>sampling type = linear sampling</code> supaya urutan waktu terjaga. Sambungkan bagian pertama ke Linear Regression dan bagian kedua ke Apply Model.</p>
+<p><strong>Langkah 14.</strong> Jalankan dan simpan sebagai <code>bab-18-windowing</code>. Setiap baris kini berisi 12 bulan sebelumnya sebagai atribut dan bulan berikutnya sebagai label.</p>
+<p><img alt="Tabel hasil windowing beserta prediksi" src="../../assets/images/bab-18/18-tabel-window.png" /></p>
+<p><img alt="Windowing dan Linear Regression: RMSE 23,29" src="../../assets/images/bab-18/19-performa-windowing.png" /></p>
+<div class="admonition warning">
+<p class="admonition-title">Jangan bandingkan langsung dengan Bagian C</p>
+<p>Di sini model meramal <strong>1 bulan</strong> ke depan dan selalu memakai 12 bulan data asli sebelumnya. Forecast Validation meramal <strong>12 bulan</strong> sekaligus, yang jauh lebih sulit.</p>
+</div>
+<h3 id="bagian-f-meramal-masa-depan">Bagian F: meramal masa depan<a class="headerlink" href="#bagian-f-meramal-masa-depan" title="Permanent link">&para;</a></h3>
+<p>Setelah memilih model, latih dengan <strong>seluruh</strong> data. Pilihan di sini adalah Holt-Winters <em>additive</em>, yang paling kecil galatnya pada Latihan 1.</p>
+<p><strong>Langkah 15.</strong> Susun <strong>Retrieve Milk</strong>, <strong>Holt-Winters</strong> (<code>seasonality model = additive</code>, parameter lain seperti Langkah 6), dan <strong>Apply Forecast</strong>.</p>
+<p><strong>Langkah 16.</strong> Pada Apply Forecast, atur <code>forecast horizon = 24</code>, serta centang <code>add original time series</code> dan <code>add combined time series</code>.</p>
+<p><img alt="Proses Apply Forecast" src="../../assets/images/bab-18/15-apply-forecast.png" /></p>
+<p><strong>Langkah 17.</strong> Jalankan dan simpan sebagai <code>bab-18-ramal</code>. Hasilnya 192 baris: 168 data asli dan 24 ramalan.</p>
+<p><img alt="Grafik data asli disambung ramalan 24 bulan" src="../../assets/images/bab-18/16-grafik-ramalan.png" /></p>
+<p>Bagian setelah 1976 adalah ramalan. Garis-garisnya bertumpuk karena kolom gabungan memuat data asli dan ramalan sekaligus.</p>
+<h2 id="contoh-merencanakan-stok-bulanan">Contoh: merencanakan stok bulanan<a class="headerlink" href="#contoh-merencanakan-stok-bulanan" title="Permanent link">&para;</a></h2>
+<p>Seorang pengelola koperasi ingin memperkirakan produksi 12 bulan ke depan untuk mengatur gudang dan pengiriman.</p>
+<pre class="mermaid"><code>flowchart LR
+    A["Data bulanan"] --&gt; B["Lihat tren dan musiman"]
+    B --&gt; C["Forecast Validation"]
+    C --&gt; D["Bandingkan dengan baseline"]
+    D --&gt; E["Latih ulang dengan semua data"]
+    E --&gt; F["Apply Forecast"]</code></pre>
+<p>Hasil validasi 12 bulan ke depan (6 putaran):</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>RMSE</th>
+<th>MAE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ARIMA(1,0,1)</td>
+<td>94,13</td>
+<td>77,12</td>
+</tr>
+<tr>
+<td>Baseline nilai terakhir</td>
+<td>80,43</td>
+<td>63,15</td>
+</tr>
+<tr>
+<td>Holt-Winters multiplicative</td>
+<td>43,16</td>
+<td>39,63</td>
+</tr>
+<tr>
+<td>Holt-Winters additive</td>
+<td><strong>22,67</strong></td>
+<td><strong>21,16</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Cara membacanya:</p>
+<ul>
+<li>MAE 21,16 berarti ramalan Holt-Winters additive rata-rata meleset sekitar 21 pon per sapi, pada data yang nilainya sekitar 550 sampai 970.</li>
+<li>Model yang memahami musiman jauh lebih baik daripada yang tidak.</li>
+<li>Nilai <code>alpha</code>, <code>beta</code>, dan <code>gamma</code> di sini tidak dioptimasi. Hasilnya bisa berubah jika nilainya diganti, dan parameternya bisa dicari dengan grid seperti di <a href="../bab-16-optimasi-validasi/">Bab 16</a>.</li>
+</ul>
+<h2 id="kesalahan-umum">Kesalahan umum<a class="headerlink" href="#kesalahan-umum" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Gejala</th>
+<th>Penyebab</th>
+<th>Cara mengatasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Skor sangat bagus, tetapi ramalan nyata meleset</td>
+<td>Data diacak saat dibagi</td>
+<td>Pakai <code>linear sampling</code> atau Forecast Validation</td>
+</tr>
+<tr>
+<td>Ramalan negatif atau sangat besar</td>
+<td>Model tidak stabil, seperti ARIMA dengan <code>d = 1</code> pada Latihan 2</td>
+<td>Selalu lihat tabel atau grafik ramalan, jangan hanya angka RMSE</td>
+</tr>
+<tr>
+<td>Ramalan hampir datar</td>
+<td>Model tidak menangkap musiman</td>
+<td>Pakai model musiman dan atur <code>period</code> yang benar</td>
+</tr>
+<tr>
+<td>Operator menolak data</td>
+<td>Kolom waktu belum dipilih</td>
+<td>Centang <code>has indices</code> dan pilih <code>indices attribute</code></td>
+</tr>
+<tr>
+<td>Error karena data kurang panjang</td>
+<td><code>window size</code> terlalu besar, atau kurang dari dua periode untuk Holt-Winters</td>
+<td>Sesuaikan ukuran window dan periode</td>
+</tr>
+</tbody>
+</table>
+<h2 id="latihan">Latihan<a class="headerlink" href="#latihan" title="Permanent link">&para;</a></h2>
+<p><strong>Latihan 1 (mudah).</strong> Ubah <code>seasonality model</code> pada Holt-Winters di Bagian C menjadi <code>additive</code>. Apakah RMSE membaik?</p>
+<p><strong>Latihan 2 (sedang).</strong> Pada ARIMA di Bagian D, ubah <code>d</code> menjadi 1. Lihat tabel hasil uji, bukan hanya RMSE. Apakah ramalannya masuk akal?</p>
+<p><strong>Latihan 3 (menantang).</strong> Pada Bagian E, ganti <code>linear sampling</code> menjadi <code>shuffled sampling</code> (seed 1992). Bandingkan RMSE dan jelaskan mengapa angkanya berbeda.</p>
+<h2 id="jawaban">Jawaban<a class="headerlink" href="#jawaban" title="Permanent link">&para;</a></h2>
+<details class="success">
+<summary>Jawaban Latihan 1</summary>
+<p>Ya. RMSE turun dari 43,16 menjadi <strong>22,67</strong>, dan MAE dari 39,63 menjadi 21,16.</p>
+<p><img alt="Holt-Winters additive: RMSE 22,67" src="../../assets/images/bab-18/14-latihan-performa-additive.png" /></p>
+<p>Pada data ini, besar naik-turun musiman tampak kurang lebih tetap dari tahun ke tahun, sehingga bentuk penjumlahan (<em>additive</em>) lebih cocok. Pilih berdasarkan hasil validasi, bukan hanya dari tampilan grafik.</p>
+</details>
+<details class="success">
+<summary>Jawaban Latihan 2</summary>
+<p>Tidak masuk akal. RMSE menjadi <strong>16.153</strong>, dan ramalannya melompat dari nilai negatif sampai puluhan ribu, padahal data asli berkisar 550 sampai 970.</p>
+<p><img alt="ARIMA dengan d = 1 menghasilkan ramalan yang meledak" src="../../assets/images/bab-18/10-arima-meledak.png" /></p>
+<p>Pembedaan (<code>d = 1</code>) secara teori membantu data bertren. Namun pada versi yang diuji, hasilnya tidak stabil pada data ini. Penyebab pastinya belum kami pastikan. Pelajarannya: periksa ramalan itu sendiri sebelum memakainya.</p>
+</details>
+<details class="success">
+<summary>Jawaban Latihan 3</summary>
+<table>
+<thead>
+<tr>
+<th>Pembagian</th>
+<th>RMSE</th>
+<th>MAE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>linear sampling</code></td>
+<td>23,29</td>
+<td>18,75</td>
+</tr>
+<tr>
+<td><code>shuffled sampling</code></td>
+<td>18,01</td>
+<td>12,99</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Pembagian acak: RMSE 18,01" src="../../assets/images/bab-18/20-latihan-performa-acak.png" /></p>
+<p>Skor acak tampak lebih baik, tetapi tidak jujur. Baris latih bisa berasal dari bulan <strong>setelah</strong> baris uji, dan baris windowing yang berdekatan berbagi hampir semua nilainya. Model ikut melihat masa depan. Laporkan angka dari pembagian berurutan.</p>
+</details>
+<h2 id="ringkasan">Ringkasan<a class="headerlink" href="#ringkasan" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Kenali tren dan musiman sebelum memilih model; <strong>Classic Decomposition</strong> memisahkannya.</li>
+<li>Nilai ramalan dengan <strong>Forecast Validation</strong>, tanpa mengacak urutan.</li>
+<li>Selalu bandingkan dengan <strong>baseline</strong>.</li>
+<li><strong>Windowing</strong> memungkinkan algoritma regresi biasa dipakai untuk deret waktu.</li>
+<li>Periksa ramalannya, bukan hanya angka galat.</li>
+<li>Latih ulang dengan seluruh data sebelum <strong>Apply Forecast</strong>.</li>
+</ul>
+<p>Di Bab 19, Anda akan mempelajari Auto Model dan Turbo Prep.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Kembali ke atas
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../bab-16-optimasi-validasi/" class="md-footer__link md-footer__link--prev" aria-label="Sebelumnya: Bab 16: Optimasi dan Validasi">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Sebelumnya
+              </span>
+              <div class="md-ellipsis">
+                Bab 16: Optimasi dan Validasi
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.path", "navigation.footer", "navigation.top", "navigation.tracking", "toc.follow", "search.highlight", "search.suggest", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Tersalin ke clipboard", "clipboard.copy": "Salin ke clipboard", "search.result.more.one": "1 lagi di halaman ini", "search.result.more.other": "# lagi di halaman ini", "search.result.none": "Tidak ada dokumen yang sesuai", "search.result.one": "1 dokumen ditemukan", "search.result.other": "# dokumen ditemukan", "search.result.placeholder": "Ketik untuk mulai pencarian", "search.result.term.missing": "Tidak ada", "select.version": "Pilih versi"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+      
+        <script src="../../javascripts/mermaid-config.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
