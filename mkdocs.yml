@@ -56,6 +56,7 @@ nav:
   - "Bagian 3: Pemodelan":
       - "Bab 8: Klasifikasi": bab/bab-08-klasifikasi.md
       - "Bab 9: Evaluasi Model": bab/bab-09-evaluasi-model.md
+      - "Bab 10: Regresi": bab/bab-10-regresi.md
 
 # --- Plugins ----------------------------------------------------------------
 plugins:

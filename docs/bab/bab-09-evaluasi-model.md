@@ -256,4 +256,4 @@ Naikkan recall Logistic Regression dengan ambang `0,3`. Apa yang dikorbankan?
 - Periksa kelas positif dan `roc bias` sebelum menyimpulkan.
 - Model terbaik bergantung pada tujuan pemakaiannya.
 
-Di Bab 10, Anda akan mempelajari regresi.
+Di [Bab 10](bab-10-regresi.md), Anda akan mempelajari regresi.
