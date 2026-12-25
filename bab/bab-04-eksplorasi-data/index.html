@@ -1,0 +1,1581 @@
+
+<!doctype html>
+<html lang="id" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Materi pembelajaran RapidMiner untuk data mining dan machine learning.">
+      
+      
+      
+        <link rel="canonical" href="https://topekox.github.io/materi-rapidminer/bab/bab-04-eksplorasi-data/">
+      
+      
+        <link rel="prev" href="../bab-03-mengelola-data/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Bab 4: Eksplorasi Data - Materi RapidMiner</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#bab-4-eksplorasi-data" class="md-skip">
+          Lewati ke isi
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Materi RapidMiner" class="md-header__button md-logo" aria-label="Materi RapidMiner" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Materi RapidMiner
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Bab 4: Eksplorasi Data
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Theme: system (click for light)"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Theme: system (click for light)" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Theme: light (click for dark)"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Theme: light (click for dark)" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Theme: dark (click for system)"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Theme: dark (click for system)" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Cari" placeholder="Cari" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Cari">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Kosongkan" aria-label="Kosongkan" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Mempersiapkan pencarian
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigasi" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Materi RapidMiner" class="md-nav__button md-logo" aria-label="Materi RapidMiner" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Materi RapidMiner
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Beranda
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bagian 1: Pemula
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Bagian 1: Pemula
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-01-pengenalan-data-mining/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 1: Pengenalan Data Mining
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-02-mengenal-rapidminer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 2: Mengenal RapidMiner
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-03-mengelola-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 3: Mengelola Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 4: Eksplorasi Data
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 4: Eksplorasi Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Daftar isi">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Daftar isi
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tujuan-pembelajaran" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tujuan pembelajaran
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#konsep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Konsep
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Konsep">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#apa-itu-eksplorasi-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Apa itu eksplorasi data?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#istilah" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Istilah
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#membaca-angka-korelasi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Membaca angka korelasi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#persiapan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Persiapan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#langkah-detail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Langkah detail
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Langkah detail">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bagian-a-membaca-statistics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian A: Membaca Statistics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bagian-b-histogram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian B: Histogram
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bagian-c-scatter-plot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian C: Scatter plot
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bagian-d-correlation-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian D: Correlation Matrix
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contoh-mencari-atribut-pembeda-spesies-iris" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contoh: Mencari atribut pembeda spesies Iris
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kesalahan-umum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kesalahan umum
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#latihan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Latihan">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#latihan-1-mudah-profil-atribut-a4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan 1 (mudah): Profil atribut a4
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#latihan-2-sedang-membandingkan-pasangan-atribut" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan 2 (sedang): Membandingkan pasangan atribut
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#latihan-3-menantang-menyusun-aturan-dari-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan 3 (menantang): Menyusun aturan dari data
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jawaban" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jawaban
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ringkasan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ringkasan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Daftar isi">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Daftar isi
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tujuan-pembelajaran" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tujuan pembelajaran
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#konsep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Konsep
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Konsep">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#apa-itu-eksplorasi-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Apa itu eksplorasi data?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#istilah" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Istilah
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#membaca-angka-korelasi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Membaca angka korelasi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#persiapan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Persiapan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#langkah-detail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Langkah detail
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Langkah detail">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bagian-a-membaca-statistics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian A: Membaca Statistics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bagian-b-histogram" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian B: Histogram
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bagian-c-scatter-plot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian C: Scatter plot
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bagian-d-correlation-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian D: Correlation Matrix
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contoh-mencari-atribut-pembeda-spesies-iris" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contoh: Mencari atribut pembeda spesies Iris
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kesalahan-umum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kesalahan umum
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#latihan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Latihan">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#latihan-1-mudah-profil-atribut-a4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan 1 (mudah): Profil atribut a4
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#latihan-2-sedang-membandingkan-pasangan-atribut" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan 2 (sedang): Membandingkan pasangan atribut
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#latihan-3-menantang-menyusun-aturan-dari-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan 3 (menantang): Menyusun aturan dari data
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jawaban" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jawaban
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ringkasan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ringkasan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigasi" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Beranda
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../bab-01-pengenalan-data-mining/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Bagian 1: Pemula
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="bab-4-eksplorasi-data">Bab 4: Eksplorasi Data<a class="headerlink" href="#bab-4-eksplorasi-data" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Versi yang dipakai</p>
+<p>Langkah dan screenshot di bab ini diambil dari <strong>Rapidminer AI Studio Educational 2609</strong> di macOS. Nama menu dan jenis grafik bisa berbeda pada versi lain.</p>
+</div>
+<h2 id="tujuan-pembelajaran">Tujuan pembelajaran<a class="headerlink" href="#tujuan-pembelajaran" title="Permanent link">&para;</a></h2>
+<p>Setelah menyelesaikan bab ini, Anda dapat:</p>
+<ol>
+<li>membaca ringkasan atribut di tab <strong>Statistics</strong>;</li>
+<li>membuat <strong>histogram</strong> dan <strong>scatter plot</strong> di tab <strong>Visualizations</strong>;</li>
+<li>mewarnai grafik menurut kelas untuk mencari atribut pembeda;</li>
+<li>menghitung hubungan antaratribut dengan operator <strong>Correlation Matrix</strong>;</li>
+<li>menyimpulkan atribut mana yang paling berguna untuk membedakan spesies Iris.</li>
+</ol>
+<h2 id="konsep">Konsep<a class="headerlink" href="#konsep" title="Permanent link">&para;</a></h2>
+<h3 id="apa-itu-eksplorasi-data">Apa itu eksplorasi data?<a class="headerlink" href="#apa-itu-eksplorasi-data" title="Permanent link">&para;</a></h3>
+<p><strong>Eksplorasi data</strong> adalah memeriksa data sebelum membuat model. Pada kerangka CRISP-DM dari <a href="../bab-01-pengenalan-data-mining/">Bab 1</a>, ini bagian dari tahap <em>Data Understanding</em>.</p>
+<p>Tiga pertanyaan yang dicari jawabannya:</p>
+<ul>
+<li>Bagaimana sebaran nilai setiap atribut?</li>
+<li>Atribut mana yang nilainya berbeda antarkelas?</li>
+<li>Atribut mana yang membawa informasi yang mirip?</li>
+</ul>
+<pre class="mermaid"><code>flowchart LR
+    A["Statistics: ringkasan angka"] --&gt; B["Histogram: sebaran satu atribut"]
+    B --&gt; C["Scatter plot: dua atribut"]
+    C --&gt; D["Correlation Matrix: semua pasangan"]</code></pre>
+<h3 id="istilah">Istilah<a class="headerlink" href="#istilah" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Istilah</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Average</strong></td>
+<td>Rata-rata nilai</td>
+</tr>
+<tr>
+<td><strong>Deviation</strong></td>
+<td>Simpangan baku, yaitu seberapa jauh nilai tersebar dari rata-rata. Makin besar, makin beragam</td>
+</tr>
+<tr>
+<td><strong>Histogram</strong></td>
+<td>Grafik batang yang menghitung banyaknya nilai pada tiap rentang</td>
+</tr>
+<tr>
+<td><strong>Bin</strong></td>
+<td>Satu rentang pada histogram</td>
+</tr>
+<tr>
+<td><strong>Scatter plot</strong></td>
+<td>Grafik titik. Satu titik mewakili satu example, posisinya ditentukan dua atribut</td>
+</tr>
+<tr>
+<td><strong>Korelasi</strong></td>
+<td>Angka dari -1 sampai 1 yang mengukur seberapa kuat dua atribut berubah mengikuti garis lurus</td>
+</tr>
+</tbody>
+</table>
+<h3 id="membaca-angka-korelasi">Membaca angka korelasi<a class="headerlink" href="#membaca-angka-korelasi" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Nilai</th>
+<th>Artinya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mendekati <strong>1</strong></td>
+<td>Jika satu atribut naik, atribut lainnya cenderung ikut naik</td>
+</tr>
+<tr>
+<td>Mendekati <strong>-1</strong></td>
+<td>Jika satu atribut naik, atribut lainnya cenderung turun</td>
+</tr>
+<tr>
+<td>Mendekati <strong>0</strong></td>
+<td>Tidak ada hubungan garis lurus yang jelas</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Korelasi bukan sebab-akibat</p>
+<p>Dua atribut yang berkorelasi tinggi belum tentu saling menyebabkan. Korelasi hanya menyatakan bahwa keduanya berubah bersama.</p>
+</div>
+<h2 id="persiapan">Persiapan<a class="headerlink" href="#persiapan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Dataset:</strong> <code>//Samples/data/Iris</code>, berisi 150 bunga dari tiga spesies dengan empat atribut angka, <code>a1</code> sampai <code>a4</code>.</li>
+<li><strong>Extension:</strong> tidak ada.</li>
+<li><strong>Bab prasyarat:</strong> <a href="../bab-02-mengenal-rapidminer/">Bab 2</a> untuk menyusun proses, dan <a href="../bab-03-mengelola-data/">Bab 3</a> untuk tipe data dan role.</li>
+</ul>
+<h2 id="langkah-detail">Langkah detail<a class="headerlink" href="#langkah-detail" title="Permanent link">&para;</a></h2>
+<h3 id="bagian-a-membaca-statistics">Bagian A: Membaca Statistics<a class="headerlink" href="#bagian-a-membaca-statistics" title="Permanent link">&para;</a></h3>
+<p><strong>Langkah 1.</strong> Pada panel <strong>Repository</strong>, buka <strong>Samples</strong>, lalu <strong>data</strong>, lalu klik dua kali <strong>Iris</strong>.</p>
+<p><img alt="Data Iris di Results View dengan kolom id, label, dan a1 sampai a4" src="../../assets/images/bab-04/01-data-iris.png" /></p>
+<p><strong>Langkah 2.</strong> Klik <strong>Statistics</strong> di sisi kiri.</p>
+<p><img alt="Statistik enam atribut Iris dengan nilai minimum, maksimum, dan rata-rata" src="../../assets/images/bab-04/02-statistik-iris.png" /></p>
+<p>Tidak ada <em>missing value</em>. Atribut <code>a3</code> memiliki rentang paling lebar, dari 1 sampai 6,9.</p>
+<p><strong>Langkah 3.</strong> Klik panah di kiri atribut <strong>a3</strong>.</p>
+<p><img alt="Rincian atribut a3 dengan histogram kecil yang memiliki dua kelompok" src="../../assets/images/bab-04/03-histogram-a3.png" /></p>
+<p>Selain rata-rata (3,759), muncul <strong>Deviation</strong> (1,764) dan histogram kecil. Histogramnya memperlihatkan dua kelompok yang terpisah oleh celah.</p>
+<div class="admonition tip">
+<p class="admonition-title">Rata-rata bisa menipu</p>
+<p>Rata-rata <code>a3</code> adalah 3,759, padahal hampir tidak ada bunga dengan nilai di sekitar 2,5 dan sangat sedikit di sekitar 3. Lihat juga grafiknya, jangan hanya rata-ratanya.</p>
+</div>
+<h3 id="bagian-b-histogram">Bagian B: Histogram<a class="headerlink" href="#bagian-b-histogram" title="Permanent link">&para;</a></h3>
+<p><strong>Langkah 4.</strong> Klik <strong>Open visualizations</strong> di bawah histogram kecil.</p>
+<p><img alt="Histogram a3 berukuran besar di tab Visualizations" src="../../assets/images/bab-04/04-histogram-visualisasi.png" /></p>
+<p>Panel di kiri grafik mengatur tampilannya:</p>
+<table>
+<thead>
+<tr>
+<th>Pengaturan</th>
+<th>Nilai</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Plot type</strong></td>
+<td><code>Histogram</code></td>
+<td>Jenis grafik</td>
+</tr>
+<tr>
+<td><strong>Value column</strong></td>
+<td><code>a3</code></td>
+<td>Atribut yang digambar</td>
+</tr>
+<tr>
+<td><strong>Color</strong></td>
+<td><code>-</code></td>
+<td>Belum diwarnai</td>
+</tr>
+<tr>
+<td><strong>Number of Bins</strong></td>
+<td><code>10</code></td>
+<td>Banyaknya rentang</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Langkah 5.</strong> Pada <strong>Color</strong>, klik tanda panah, lalu pilih <code>label</code>.</p>
+<p><img alt="Histogram a3 berwarna menurut tiga spesies" src="../../assets/images/bab-04/05-histogram-a3-per-kelas.png" /></p>
+<p>Sekarang polanya jelas:</p>
+<ul>
+<li><strong>Iris-setosa</strong> (biru) berdiri sendiri di nilai kecil.</li>
+<li><strong>Iris-versicolor</strong> (hijau) dan <strong>Iris-virginica</strong> (jingga) berdekatan, dengan sebagian nilai yang tumpang tindih.</li>
+</ul>
+<p><strong>Langkah 6.</strong> Ganti <strong>Value column</strong> menjadi <code>a2</code>.</p>
+<p><img alt="Histogram a2 dengan tiga warna yang saling menutupi" src="../../assets/images/bab-04/06-histogram-a2-per-kelas.png" /></p>
+<p>Ketiga warna menumpuk. Mengetahui nilai <code>a2</code> saja hampir tidak cukup untuk menebak spesies. Jadi <code>a3</code> jauh lebih berguna daripada <code>a2</code>.</p>
+<div class="admonition note">
+<p class="admonition-title">Batang saling menutupi</p>
+<p>Batang warna yang digambar belakangan menutupi batang di belakangnya. Karena itu, jangan membaca tinggi batang yang tertutup sebagai nol.</p>
+</div>
+<h3 id="bagian-c-scatter-plot">Bagian C: Scatter plot<a class="headerlink" href="#bagian-c-scatter-plot" title="Permanent link">&para;</a></h3>
+<p><strong>Langkah 7.</strong> Klik <strong>Plot type</strong> untuk melihat pilihan grafik.</p>
+<p><img alt="Daftar jenis grafik, antara lain Scatter, Histogram, Boxplot, dan Heatmap" src="../../assets/images/bab-04/07-pilihan-jenis-grafik.png" /></p>
+<p><strong>Langkah 8.</strong> Pilih <strong>Scatter / Bubble</strong>.</p>
+<p><strong>Langkah 9.</strong> Pada <strong>X-Axis column</strong>, pilih <code>a3</code>.</p>
+<p><strong>Langkah 10.</strong> Klik tombol di bawah <strong>Value columns</strong>. Pada jendela yang muncul, klik dua kali atribut yang sedang terpilih (<code>a2</code>) untuk mengeluarkannya, lalu klik dua kali <code>a4</code> untuk memasukkannya.</p>
+<p><img alt="Jendela Select Attributes dengan a4 pada daftar Selected Attributes" src="../../assets/images/bab-04/08-pilih-atribut-y.png" /></p>
+<p><strong>Langkah 11.</strong> Klik <strong>Apply</strong>, lalu pada <strong>Color</strong> pilih <code>label</code>.</p>
+<p><img alt="Scatter plot a3 lawan a4 dengan tiga kelompok warna" src="../../assets/images/bab-04/09-scatter-a3-a4.png" /></p>
+<p>Ketiga spesies membentuk tiga kelompok. Setosa terpisah jauh, sedangkan versicolor dan virginica hanya bercampur sedikit di perbatasannya.</p>
+<p><strong>Langkah 12.</strong> Sebagai pembanding, ganti <strong>X-Axis column</strong> menjadi <code>a1</code> dan <strong>Value column</strong> menjadi <code>a2</code>.</p>
+<p><img alt="Scatter plot a1 lawan a2 dengan versicolor dan virginica bercampur" src="../../assets/images/bab-04/10-scatter-a1-a2.png" /></p>
+<p>Setosa masih terlihat terpisah, tetapi versicolor dan virginica bercampur di banyak tempat.</p>
+<h3 id="bagian-d-correlation-matrix">Bagian D: Correlation Matrix<a class="headerlink" href="#bagian-d-correlation-matrix" title="Permanent link">&para;</a></h3>
+<p><strong>Langkah 13.</strong> Klik <strong>Design</strong>, buat proses baru, lalu pilih <strong>Blank Process</strong>.</p>
+<p><strong>Langkah 14.</strong> Tarik <strong>Iris</strong> dari <code>//Samples/data/</code> ke kanvas.</p>
+<p><strong>Langkah 15.</strong> Cari <code>correlation matrix</code> di panel <strong>Operators</strong>, lalu tarik <strong>Correlation Matrix</strong> ke kanvas.</p>
+<p><strong>Langkah 16.</strong> Sambungkan <code>out</code> pada <strong>Retrieve Iris</strong> ke <code>exa</code> pada <strong>Correlation Matrix</strong>.</p>
+<p><strong>Langkah 17.</strong> Sambungkan <code>mat</code> pada <strong>Correlation Matrix</strong> ke <code>res</code>.</p>
+<p><img alt="Retrieve Iris tersambung ke Correlation Matrix, port mat ke res" src="../../assets/images/bab-04/11-proses-correlation-matrix.png" /></p>
+<p>Biarkan parameternya sesuai bawaan:</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Nilai</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>attribute filter type</code></td>
+<td><code>all attributes</code></td>
+<td>Semua atribut reguler dihitung</td>
+</tr>
+<tr>
+<td><code>also apply to special attributes</code></td>
+<td>tidak dicentang</td>
+<td><code>id</code> dan <code>label</code> tidak ikut</td>
+</tr>
+<tr>
+<td><code>squared correlation</code></td>
+<td>tidak dicentang</td>
+<td>Tanda positif dan negatif tetap terlihat</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Port pada Correlation Matrix</p>
+<p><code>mat</code> mengeluarkan matriks korelasi, <code>wei</code> mengeluarkan bobot atribut, dan <code>exa</code> meneruskan datanya. Di bab ini hanya <code>mat</code> yang dipakai.</p>
+</div>
+<p><strong>Langkah 18.</strong> Simpan proses di folder <code>processes</code> dengan nama <code>bab-04-korelasi</code>.</p>
+<p><strong>Langkah 19.</strong> Klik <strong>Run</strong>.</p>
+<p><img alt="Tabel matriks korelasi empat atribut Iris" src="../../assets/images/bab-04/12-hasil-matriks-korelasi.png" /></p>
+<p><strong>Langkah 20.</strong> Klik <strong>Matrix Visualization</strong> di sisi kiri.</p>
+<p><img alt="Peta warna matriks korelasi, merah untuk korelasi tinggi" src="../../assets/images/bab-04/13-visualisasi-matriks-korelasi.png" /></p>
+<p>Warna merah berarti korelasi mendekati 1, dan biru berarti mendekati -1.</p>
+<h2 id="contoh-mencari-atribut-pembeda-spesies-iris">Contoh: Mencari atribut pembeda spesies Iris<a class="headerlink" href="#contoh-mencari-atribut-pembeda-spesies-iris" title="Permanent link">&para;</a></h2>
+<p>Kasus: seorang peneliti hanya sempat mengukur dua dari empat ukuran bunga di lapangan. Ukuran mana yang sebaiknya dipilih?</p>
+<pre class="mermaid"><code>flowchart LR
+    A["Histogram per kelas"] --&gt; B["Calon: a3 dan a4"]
+    B --&gt; C["Scatter plot: cek pemisahan"]
+    C --&gt; D["Correlation Matrix: cek kemiripan"]
+    D --&gt; E["Kesimpulan"]</code></pre>
+<p>Matriks korelasi hasil proses <code>bab-04-korelasi</code>:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>a1</code></th>
+<th><code>a2</code></th>
+<th><code>a3</code></th>
+<th><code>a4</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>a1</code></strong></td>
+<td>1</td>
+<td>-0,109</td>
+<td>0,872</td>
+<td>0,818</td>
+</tr>
+<tr>
+<td><strong><code>a2</code></strong></td>
+<td>-0,109</td>
+<td>1</td>
+<td>-0,421</td>
+<td>-0,357</td>
+</tr>
+<tr>
+<td><strong><code>a3</code></strong></td>
+<td>0,872</td>
+<td>-0,421</td>
+<td>1</td>
+<td>0,963</td>
+</tr>
+<tr>
+<td><strong><code>a4</code></strong></td>
+<td>0,818</td>
+<td>-0,357</td>
+<td>0,963</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cara membacanya:</strong></p>
+<ul>
+<li><strong><code>a3</code> dan <code>a4</code> berkorelasi 0,963.</strong> Keduanya naik bersama hampir mengikuti garis lurus, sehingga informasinya banyak yang sama.</li>
+<li><strong><code>a1</code> juga berkorelasi kuat dengan <code>a3</code> (0,872).</strong></li>
+<li><strong><code>a2</code> paling berbeda dari yang lain</strong>, tetapi histogramnya menunjukkan ia lemah dalam membedakan spesies. Berbeda belum tentu berguna.</li>
+<li><strong>Diagonal selalu 1</strong>, karena setiap atribut berkorelasi sempurna dengan dirinya sendiri.</li>
+</ul>
+<p><strong>Kesimpulan:</strong> <code>a3</code> dan <code>a4</code> memisahkan spesies paling jelas. Jika hanya boleh mengukur dua, pilih keduanya. Karena informasinya mirip, satu di antaranya pun sudah memberi gambaran yang baik.</p>
+<div class="admonition note">
+<p class="admonition-title">Kesimpulan ini masih dugaan</p>
+<p>Grafik memberi petunjuk, bukan bukti bahwa model akan akurat. Akurasi baru bisa diukur setelah model dibuat dan diuji di Bab 8 dan 9. Cara memilih atribut secara otomatis dibahas di Bab 15.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Arti a1 sampai a4</p>
+<p>Dataset contoh ini tidak menyertakan nama asli atributnya. Pada data Iris yang umum dikenal, urutannya adalah panjang sepal, lebar sepal, panjang petal, dan lebar petal, dalam sentimeter.</p>
+</div>
+<h2 id="kesalahan-umum">Kesalahan umum<a class="headerlink" href="#kesalahan-umum" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Masalah</th>
+<th>Penyebab</th>
+<th>Cara mengatasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grafik hanya satu warna</td>
+<td><strong>Color</strong> belum diisi</td>
+<td>Pilih <code>label</code> pada <strong>Color</strong></td>
+</tr>
+<tr>
+<td>Scatter plot hanya menampilkan deretan titik menurut nomor baris</td>
+<td><strong>X-Axis column</strong> masih <code>-</code></td>
+<td>Pilih atribut untuk sumbu X</td>
+</tr>
+<tr>
+<td>Pilihan <strong>Value column</strong> berupa tombol, bukan daftar</td>
+<td>Grafik itu bisa menerima beberapa kolom sekaligus</td>
+<td>Klik tombolnya, lalu pindahkan atribut yang diinginkan</td>
+</tr>
+<tr>
+<td><code>label</code> tidak muncul di matriks korelasi</td>
+<td>Ia special attribute dan berupa kategori</td>
+<td>Ini wajar. Gunakan grafik berwarna untuk membandingkan antarkelas</td>
+</tr>
+<tr>
+<td>Hasil korelasi tidak muncul</td>
+<td>Yang tersambung bukan port <code>mat</code></td>
+<td>Sambungkan <code>mat</code> ke <code>res</code></td>
+</tr>
+<tr>
+<td>Muncul operator yang tidak diinginkan setelah mencari</td>
+<td><span class="keys"><kbd class="key-enter">Enter</kbd></span> ditekan saat operator lain masih terpilih di daftar</td>
+<td>Hapus dengan <span class="keys"><kbd class="key-backspace">Backspace</kbd></span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="latihan">Latihan<a class="headerlink" href="#latihan" title="Permanent link">&para;</a></h2>
+<h3 id="latihan-1-mudah-profil-atribut-a4">Latihan 1 (mudah): Profil atribut a4<a class="headerlink" href="#latihan-1-mudah-profil-atribut-a4" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Berapa nilai minimum, maksimum, rata-rata, dan <em>Deviation</em> dari <code>a4</code>?</li>
+<li>Buat histogram <code>a4</code> yang diwarnai menurut <code>label</code>. Spesies mana yang terpisah sepenuhnya?</li>
+</ol>
+<h3 id="latihan-2-sedang-membandingkan-pasangan-atribut">Latihan 2 (sedang): Membandingkan pasangan atribut<a class="headerlink" href="#latihan-2-sedang-membandingkan-pasangan-atribut" title="Permanent link">&para;</a></h3>
+<p>Perhatikan scatter plot <code>a1</code> lawan <code>a2</code> dan <code>a3</code> lawan <code>a4</code>.</p>
+<ol>
+<li>Pasangan mana yang lebih baik untuk membedakan spesies? Jelaskan.</li>
+<li>Spesies mana yang paling sulit dibedakan?</li>
+<li>Korelasi <code>a3</code> dan <code>a4</code> adalah 0,963. Apa artinya jika Anda ingin mengurangi jumlah atribut?</li>
+</ol>
+<h3 id="latihan-3-menantang-menyusun-aturan-dari-data">Latihan 3 (menantang): Menyusun aturan dari data<a class="headerlink" href="#latihan-3-menantang-menyusun-aturan-dari-data" title="Permanent link">&para;</a></h3>
+<p>Gunakan operator <strong>Aggregate</strong> untuk mencari nilai minimum dan maksimum <code>a3</code> dan <code>a4</code> pada tiap spesies. Lalu jawab:</p>
+<ol>
+<li>Buat satu aturan sederhana yang mengenali <strong>Iris-setosa</strong> tanpa salah.</li>
+<li>Pada rentang berapa versicolor dan virginica tumpang tindih?</li>
+<li>Mungkinkah membuat aturan satu atribut yang memisahkan versicolor dan virginica tanpa salah?</li>
+</ol>
+<h2 id="jawaban">Jawaban<a class="headerlink" href="#jawaban" title="Permanent link">&para;</a></h2>
+<details class="success">
+<summary>Jawaban Latihan 1</summary>
+<p><strong>Langkah:</strong></p>
+<ol>
+<li>
+<p>Buka <strong>Iris</strong>, klik <strong>Statistics</strong>, lalu klik panah di kiri <strong>a4</strong>.</p>
+<p><img alt="Rincian statistik a3 dan a4" src="../../assets/images/bab-04/18-latihan-statistik-a4.png" /></p>
+</li>
+<li>
+<p>Klik <strong>Visualizations</strong>, pilih <strong>Histogram</strong>, isi <strong>Value column</strong> dengan <code>a4</code> dan <strong>Color</strong> dengan <code>label</code>.</p>
+<p><img alt="Histogram a4 berwarna menurut spesies" src="../../assets/images/bab-04/14-latihan-histogram-a4.png" /></p>
+</li>
+</ol>
+<p><strong>Hasil:</strong></p>
+<ol>
+<li>Minimum <strong>0,1</strong>, maksimum <strong>2,5</strong>, rata-rata <strong>1,199</strong>, dan <em>Deviation</em> <strong>0,763</strong>.</li>
+<li><strong>Iris-setosa</strong> terpisah sepenuhnya. Semua nilainya lebih kecil daripada nilai dua spesies lain.</li>
+</ol>
+</details>
+<details class="success">
+<summary>Jawaban Latihan 2</summary>
+<ol>
+<li><strong><code>a3</code> dan <code>a4</code>.</strong> Ketiga spesies membentuk kelompok yang hampir terpisah. Pada <code>a1</code> dan <code>a2</code>, versicolor dan virginica bercampur.</li>
+<li><strong>Iris-versicolor dan Iris-virginica.</strong></li>
+<li>Keduanya membawa informasi yang banyak sama, sehingga salah satu berpeluang dibuang tanpa banyak kehilangan informasi. Peluang itu tetap perlu diuji dengan membandingkan hasil model, seperti di Bab 15.</li>
+</ol>
+</details>
+<details class="success">
+<summary>Jawaban Latihan 3</summary>
+<p><strong>Langkah:</strong></p>
+<ol>
+<li>Buat proses baru, tarik <strong>Iris</strong> ke kanvas.</li>
+<li>Cari <code>aggregate</code>, lalu tarik <strong>Aggregate</strong> ke kanvas.</li>
+<li>Sambungkan <code>out</code> ke <code>exa</code>, lalu <code>exa</code> di sisi kanan <strong>Aggregate</strong> ke <code>res</code>.</li>
+<li>
+<p>Klik <strong>Edit List (0)...</strong> pada <code>aggregation attributes</code>, tambahkan tiga baris dengan <strong>Add Entry</strong>, lalu isi empat baris berikut.</p>
+<p><img alt="Daftar agregasi minimum dan maksimum untuk a3 dan a4" src="../../assets/images/bab-04/15-latihan-daftar-agregasi.png" /></p>
+</li>
+<li>
+<p>Klik <strong>Apply</strong>.</p>
+</li>
+<li>
+<p>Klik <strong>Select Attributes...</strong> pada <code>group by attributes</code>, pindahkan <code>label</code> ke daftar kanan, lalu klik <strong>Apply</strong>.</p>
+<p><img alt="Proses Retrieve Iris dan Aggregate" src="../../assets/images/bab-04/16-latihan-proses-aggregate.png" /></p>
+</li>
+<li>
+<p>Klik <strong>Run</strong>.</p>
+<p><img alt="Hasil Aggregate berupa tiga baris, satu per spesies" src="../../assets/images/bab-04/17-latihan-hasil-aggregate.png" /></p>
+</li>
+</ol>
+<p><strong>Hasil:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Spesies</th>
+<th>Min <code>a3</code></th>
+<th>Max <code>a3</code></th>
+<th>Min <code>a4</code></th>
+<th>Max <code>a4</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Iris-setosa</td>
+<td>1</td>
+<td>1,9</td>
+<td>0,1</td>
+<td>0,6</td>
+</tr>
+<tr>
+<td>Iris-versicolor</td>
+<td>3</td>
+<td>5,1</td>
+<td>1</td>
+<td>1,8</td>
+</tr>
+<tr>
+<td>Iris-virginica</td>
+<td>4,5</td>
+<td>6,9</td>
+<td>1,4</td>
+<td>2,5</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li><strong>Jika <code>a3</code> &lt; 2,5, maka Iris-setosa.</strong> Nilai <code>a3</code> terbesar pada setosa 1,9, sedangkan nilai terkecil pada spesies lain 3. Aturan ini benar untuk ke-50 setosa dan tidak menangkap spesies lain.</li>
+<li>Pada <code>a3</code> antara <strong>4,5 dan 5,1</strong>, dan pada <code>a4</code> antara <strong>1,4 dan 1,8</strong>.</li>
+<li><strong>Tidak</strong>, baik dengan <code>a3</code> maupun <code>a4</code> saja, karena rentang keduanya tumpang tindih. Atribut <code>a1</code> dan <code>a2</code> juga bercampur, terlihat pada scatter plot di Langkah 12.</li>
+</ol>
+<p>Operator <strong>Aggregate</strong> dibahas lebih lengkap di Bab 7.</p>
+</details>
+<h2 id="ringkasan">Ringkasan<a class="headerlink" href="#ringkasan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Statistics</strong> memberi ringkasan cepat: rentang, rata-rata, simpangan baku, dan <em>missing value</em>.</li>
+<li><strong>Histogram</strong> menunjukkan sebaran satu atribut, sedangkan <strong>scatter plot</strong> menunjukkan hubungan dua atribut.</li>
+<li>Mewarnai grafik menurut <code>label</code> memperlihatkan atribut mana yang membedakan kelas.</li>
+<li><strong>Correlation Matrix</strong> mengukur kemiripan antaratribut angka.</li>
+<li>Pada data Iris, <code>a3</code> dan <code>a4</code> paling jelas membedakan spesies, dan keduanya berkorelasi 0,963.</li>
+<li>Setosa mudah dipisahkan, sedangkan versicolor dan virginica tumpang tindih.</li>
+</ul>
+<p>Bagian 1 selesai. Di Bab 5, Anda akan membersihkan data yang kosong, ganda, dan menyimpang.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Kembali ke atas
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../bab-03-mengelola-data/" class="md-footer__link md-footer__link--prev" aria-label="Sebelumnya: Bab 3: Mengelola Data">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Sebelumnya
+              </span>
+              <div class="md-ellipsis">
+                Bab 3: Mengelola Data
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.indexes", "navigation.path", "navigation.footer", "navigation.top", "navigation.tracking", "toc.follow", "search.highlight", "search.suggest", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Tersalin ke clipboard", "clipboard.copy": "Salin ke clipboard", "search.result.more.one": "1 lagi di halaman ini", "search.result.more.other": "# lagi di halaman ini", "search.result.none": "Tidak ada dokumen yang sesuai", "search.result.one": "1 dokumen ditemukan", "search.result.other": "# dokumen ditemukan", "search.result.placeholder": "Ketik untuk mulai pencarian", "search.result.term.missing": "Tidak ada", "select.version": "Pilih versi"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+      
+        <script src="../../javascripts/mermaid-config.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
