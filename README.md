@@ -20,7 +20,8 @@ Situs dibangun dengan [MkDocs](https://www.mkdocs.org/) + [Material for MkDocs](
 | 3. Pemodelan | [Bab 8: Klasifikasi](docs/bab/bab-08-klasifikasi.md) | Tersedia |
 | 3. Pemodelan | [Bab 9: Evaluasi Model](docs/bab/bab-09-evaluasi-model.md) | Tersedia |
 | 3. Pemodelan | [Bab 10: Regresi](docs/bab/bab-10-regresi.md) | Tersedia |
-| 3. Pemodelan | Bab 11-12 | Direncanakan |
+| 3. Pemodelan | [Bab 11: Clustering](docs/bab/bab-11-clustering.md) | Tersedia |
+| 3. Pemodelan | Bab 12 | Direncanakan |
 | 4. Praktisi | Bab 13-20 | Direncanakan |
 | 5. Proyek Akhir | Churn, harga rumah, segmentasi pelanggan, keranjang belanja | Direncanakan |
 

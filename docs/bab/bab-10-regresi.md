@@ -261,4 +261,4 @@ Tambahkan atribut baru dengan **Generate Attributes** agar **Linear Regression**
 - Scatter plot membantu menemukan pola yang terlewat.
 - Atribut yang tepat bisa lebih berpengaruh daripada mengganti algoritma.
 
-Di Bab 11, Anda akan mempelajari clustering.
+Di [Bab 11](bab-11-clustering.md), Anda akan mempelajari clustering.
