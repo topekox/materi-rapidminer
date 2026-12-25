@@ -105,7 +105,7 @@ screencapture -x -o -l<window_id> docs/assets/images/bab-01/01-import-data.png
 | 11 | Clustering | k-Means, DBSCAN, Agglomerative, Cluster Distance Performance, elbow, Davies-Bouldin | Cluster Iris tanpa label |
 | 12 | Association Rules | Support, confidence, lift, FP-Growth, Create Association Rules | Lima aturan terkuat dari data belanja |
 
-### Bagian 4: Praktisi
+### Bagian 4: Lanjutan
 
 | Bab | Judul | Pokok materi | Latihan inti |
 |---|---|---|---|
