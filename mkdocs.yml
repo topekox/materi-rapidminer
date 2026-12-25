@@ -69,6 +69,7 @@ nav:
       - "Bab 20: Deployment dan Dokumentasi": bab/bab-20-deployment-dokumentasi.md
   - "Bagian 5: Proyek Akhir":
       - "Proyek 1: Prediksi Churn Pelanggan": proyek/proyek-01-churn.md
+      - "Proyek 2: Prediksi Harga Rumah": proyek/proyek-02-harga-rumah.md
 
 # --- Plugins ----------------------------------------------------------------
 plugins:
