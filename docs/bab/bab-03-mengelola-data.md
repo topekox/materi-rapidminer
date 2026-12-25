@@ -413,4 +413,4 @@ Toko ingin fokus pada pelanggan yang **berhenti**, sehingga `ya` seharusnya menj
 - **Set Role** tidak mengubah data di repository. Gunakan **Store** untuk menyimpan hasilnya.
 - Setelah mengimpor, selalu periksa jumlah baris, tipe, dan missing value.
 
-Di Bab 4, Anda akan menjelajahi data lebih dalam dengan statistik, grafik, dan korelasi.
+Di [Bab 4](bab-04-eksplorasi-data.md), Anda akan menjelajahi data lebih dalam dengan statistik, grafik, dan korelasi.

@@ -13,7 +13,7 @@ Situs dibangun dengan [MkDocs](https://www.mkdocs.org/) + [Material for MkDocs](
 | 1. Pemula | [Bab 1: Pengenalan Data Mining](docs/bab/bab-01-pengenalan-data-mining.md) | Tersedia |
 | 1. Pemula | [Bab 2: Mengenal RapidMiner](docs/bab/bab-02-mengenal-rapidminer.md) | Tersedia |
 | 1. Pemula | [Bab 3: Mengelola Data](docs/bab/bab-03-mengelola-data.md) | Tersedia |
-| 1. Pemula | Bab 4: Eksplorasi Data | Direncanakan |
+| 1. Pemula | [Bab 4: Eksplorasi Data](docs/bab/bab-04-eksplorasi-data.md) | Tersedia |
 | 2. Persiapan Data | Bab 5-7 | Direncanakan |
 | 3. Pemodelan | Bab 8-12 | Direncanakan |
 | 4. Praktisi | Bab 13-20 | Direncanakan |

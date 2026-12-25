@@ -49,6 +49,7 @@ nav:
       - "Bab 1: Pengenalan Data Mining": bab/bab-01-pengenalan-data-mining.md
       - "Bab 2: Mengenal RapidMiner": bab/bab-02-mengenal-rapidminer.md
       - "Bab 3: Mengelola Data": bab/bab-03-mengelola-data.md
+      - "Bab 4: Eksplorasi Data": bab/bab-04-eksplorasi-data.md
 
 # --- Plugins ----------------------------------------------------------------
 plugins:
