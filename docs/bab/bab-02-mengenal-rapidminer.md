@@ -279,7 +279,7 @@ Buat satu proses yang menampilkan `Iris` **dan** `Golf` sekaligus dalam sekali *
 ??? success "Jawaban Latihan 1"
     **Langkah:**
 
-    1. Pilih **File**, lalu **New Process**.
+    1. Pilih **File**, lalu **New Process**. Jika jendela sambutan muncul, pilih **Blank Process**.
     2. Tarik **Golf** dari `//Samples/data/` ke kanvas.
     3. Sambungkan `out` pada **Retrieve Golf** ke `res`.
     4. Klik **Run**, lalu buka **Statistics**.
@@ -308,7 +308,7 @@ Buat satu proses yang menampilkan `Iris` **dan** `Golf` sekaligus dalam sekali *
 ??? success "Jawaban Latihan 3"
     **Langkah:**
 
-    1. Pilih **File**, lalu **New Process**.
+    1. Pilih **File**, lalu **New Process**. Jika jendela sambutan muncul, pilih **Blank Process**.
     2. Tarik **Iris** dan **Golf** ke kanvas. Muncul dua operator, **Retrieve Iris** dan **Retrieve Golf**.
     3. Sambungkan `out` pada **Retrieve Iris** ke port `res` pertama.
     4. Sambungkan `out` pada **Retrieve Golf** ke port `res` kedua, yang muncul setelah port pertama terpakai.
@@ -333,4 +333,4 @@ Buat satu proses yang menampilkan `Iris` **dan** `Golf` sekaligus dalam sekali *
 - Metadata memungkinkan Anda memeriksa data sebelum proses dijalankan.
 - Data Iris berisi 150 example, 4 atribut reguler, dan 3 kelas yang masing-masing berjumlah 50.
 
-Di Bab 3, Anda akan mengimpor data sendiri dari Excel dan mengatur role atributnya.
+Di [Bab 3](bab-03-mengelola-data.md), Anda akan mengimpor data sendiri dari Excel dan mengatur role atributnya.
