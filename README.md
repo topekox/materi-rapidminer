@@ -1,10 +1,30 @@
 # Materi RapidMiner
 
-Situs materi RapidMiner berbasis [MkDocs](https://www.mkdocs.org/) + [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/).
+Materi belajar RapidMiner (kini dikenal sebagai AI Studio) berbahasa Indonesia, dari pemula sampai praktisi. Setiap bab berisi konsep, langkah detail, screenshot dari aplikasi asli, contoh, latihan, dan jawabannya.
+
+**Baca di sini:** <https://topekox.github.io/materi-rapidminer/>
+
+Situs dibangun dengan [MkDocs](https://www.mkdocs.org/) + [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/).
+
+## Daftar materi
+
+| Bagian | Bab | Status |
+|---|---|---|
+| 1. Pemula | [Bab 1: Pengenalan Data Mining](docs/bab/bab-01-pengenalan-data-mining.md) | Tersedia |
+| 1. Pemula | [Bab 2: Mengenal RapidMiner](docs/bab/bab-02-mengenal-rapidminer.md) | Tersedia |
+| 1. Pemula | Bab 3-4: Mengelola Data, Eksplorasi Data | Direncanakan |
+| 2. Persiapan Data | Bab 5-7 | Direncanakan |
+| 3. Pemodelan | Bab 8-12 | Direncanakan |
+| 4. Praktisi | Bab 13-20 | Direncanakan |
+| 5. Proyek Akhir | Churn, harga rumah, segmentasi pelanggan, keranjang belanja | Direncanakan |
+
+Materi ditulis dengan Rapidminer AI Studio Educational 2609 di macOS. Nama menu dan operator bisa berbeda pada versi lain.
 
 ## Instalasi
 
 ```bash
+git clone https://github.com/topekox/materi-rapidminer.git
+cd materi-rapidminer
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -14,7 +34,24 @@ pip install -r requirements.txt
 
 ```bash
 mkdocs serve              # http://127.0.0.1:8000
-mkdocs build --strict     # build ke site/
+mkdocs build --strict     # build ke site/, harus lolos sebelum commit
 ```
 
-Konten ada di `docs/`, navigasi di `mkdocs.yml`.
+| Lokasi | Isi |
+|---|---|
+| `docs/bab/` | Satu file per bab |
+| `docs/assets/images/bab-XX/` | Screenshot per bab |
+| `mkdocs.yml` | Konfigurasi dan navigasi |
+| `CLAUDE.md` | Panduan penulisan dan kurikulum lengkap |
+
+## Deploy
+
+```bash
+mkdocs gh-deploy --strict
+```
+
+Perintah ini membangun situs dan mengirimnya ke branch `gh-pages`, yang disajikan oleh GitHub Pages. Push ke `main` saja tidak memperbarui situs.
+
+## Lisensi
+
+[MIT](LICENSE)
