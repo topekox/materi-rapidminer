@@ -50,6 +50,8 @@ nav:
       - "Bab 2: Mengenal RapidMiner": bab/bab-02-mengenal-rapidminer.md
       - "Bab 3: Mengelola Data": bab/bab-03-mengelola-data.md
       - "Bab 4: Eksplorasi Data": bab/bab-04-eksplorasi-data.md
+  - "Bagian 2: Persiapan Data":
+      - "Bab 5: Pembersihan Data": bab/bab-05-pembersihan-data.md
 
 # --- Plugins ----------------------------------------------------------------
 plugins:

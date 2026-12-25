@@ -314,4 +314,4 @@ Gunakan operator **Aggregate** untuk mencari nilai minimum dan maksimum `a3` dan
 - Pada data Iris, `a3` dan `a4` paling jelas membedakan spesies, dan keduanya berkorelasi 0,963.
 - Setosa mudah dipisahkan, sedangkan versicolor dan virginica tumpang tindih.
 
-Bagian 1 selesai. Di Bab 5, Anda akan membersihkan data yang kosong, ganda, dan menyimpang.
+Bagian 1 selesai. Di [Bab 5](bab-05-pembersihan-data.md), Anda akan membersihkan data yang kosong, ganda, dan menyimpang.
