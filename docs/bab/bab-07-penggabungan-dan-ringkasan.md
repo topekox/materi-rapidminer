@@ -246,4 +246,4 @@ Produk mana yang tidak pernah dibeli sebanyak 5 unit dalam satu transaksi?
 - **Append** menumpuk baris dari tabel yang atributnya sama.
 - Periksa jumlah baris setiap selesai menggabungkan data.
 
-Bagian 2 selesai. Di Bab 8, Anda akan mulai membuat model klasifikasi.
+Bagian 2 selesai. Di [Bab 8](bab-08-klasifikasi.md), Anda akan mulai membuat model klasifikasi.
