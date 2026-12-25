@@ -8,11 +8,12 @@
 Setelah menyelesaikan bab ini, Anda dapat:
 
 1. menjelaskan apa itu data mining dan kapan ia berguna;
-2. memakai istilah example, atribut, label, dan model dengan tepat;
-3. membedakan supervised dan unsupervised learning;
-4. menentukan apakah sebuah masalah termasuk klasifikasi, regresi, clustering, atau asosiasi;
-5. menjelaskan enam tahap CRISP-DM dan menerapkannya pada sebuah kasus;
-6. membuka dataset contoh di AI Studio dan mengenali labelnya.
+2. membedakan data mining dari machine learning, BI, data science, dan AI;
+3. memakai istilah example, atribut, label, dan model dengan tepat;
+4. membedakan supervised dan unsupervised learning;
+5. menentukan apakah sebuah masalah termasuk klasifikasi, regresi, clustering, atau asosiasi;
+6. menjelaskan enam tahap CRISP-DM dan menerapkannya pada sebuah kasus;
+7. membuka dataset contoh di AI Studio dan mengenali labelnya.
 
 ## Konsep
 
@@ -29,6 +30,81 @@ Bayangkan toko dengan ribuan transaksi. Pertanyaan "berapa total penjualan bulan
 | Berapa rata-rata harga rumah di kota ini? | Berapa perkiraan harga rumah dengan ciri tertentu? |
 
 Pola dari data adalah **perkiraan**, bukan kepastian. Karena itu setiap hasil perlu dievaluasi sebelum dipakai.
+
+### Data mining, machine learning, BI, data science: apa bedanya?
+
+Istilah-istilah ini terdengar mirip karena **sama-sama mengolah data** dan sering memakai alat yang sama. Bedanya ada pada **tujuan** dan **cakupan**. Batasnya tidak tegas, dan sumber yang berbeda bisa mendefinisikannya sedikit berbeda.
+
+| Istilah | Fokus utama | Pertanyaan khas | Hasil |
+|---|---|---|---|
+| **Statistika** | Meringkas data dan menarik kesimpulan beserta ketidakpastiannya | "Apakah perbedaan ini nyata atau kebetulan?" | Ringkasan, pengujian, perkiraan |
+| **Business Intelligence (BI)** | Memantau kinerja organisasi | "Apa yang terjadi, di mana, dan berapa?" | Laporan dan dashboard |
+| **Data analytics** (analisis data) | Menganalisis data untuk menjawab pertanyaan tertentu | "Mengapa penjualan turun?" | Temuan dan rekomendasi |
+| **Data mining** | Menemukan pola tersembunyi di data | "Pola apa yang ada, dan siapa yang kemungkinan berhenti?" | Model, aturan, kelompok |
+| **Machine learning** (ML) | Metode agar komputer belajar dari contoh | "Bagaimana membuat prediksi yang akurat pada data baru?" | Algoritma dan model |
+| **Data science** (sains data) | Seluruh proses memperoleh nilai dari data | "Masalah apa yang bisa diselesaikan dengan data, dan bagaimana?" | Solusi dari data mentah sampai dipakai |
+| **Artificial intelligence** (AI) | Membuat mesin melakukan tugas yang butuh kecerdasan | "Bagaimana mesin memahami, memutuskan, atau membuat sesuatu?" | Sistem cerdas |
+| **Deep learning** | Cabang ML dengan jaringan saraf berlapis banyak | "Bagaimana belajar dari gambar, suara, atau teks?" | Model jaringan saraf |
+
+Ada dua istilah lain yang juga sering muncul:
+
+- **Big data** bukan metode, melainkan keadaan data yang sangat besar, cepat bertambah, atau beragam bentuknya sehingga sulit diolah dengan cara biasa.
+- **Data engineering** membangun jalur dan tempat penyimpanan data, agar data tersedia dan bisa dipercaya untuk semua kegiatan di atas.
+
+#### Hubungan antar istilah
+
+```mermaid
+flowchart TB
+    subgraph AI["Artificial Intelligence"]
+        subgraph ML["Machine Learning"]
+            DL["Deep Learning"]
+        end
+    end
+    ST["Statistika"] --> DM["Data Mining"]
+    ML -->|"menyediakan algoritma"| DM
+    DB["Basis data"] --> DM
+    DM --> DS["Data Science"]
+    DS --- BI["BI dan data analytics"]
+```
+
+Cara membaca diagram:
+
+- **Deep learning** bagian dari **machine learning**, dan machine learning bagian dari **AI**. Tidak semua AI memakai ML, misalnya sistem yang hanya mengikuti aturan buatan manusia.
+- **Data mining** meminjam dari statistika, machine learning, dan basis data.
+- **Data science** adalah payung yang lebih luas: data mining termasuk di dalamnya, bersama pengumpulan data, pemrograman, penyajian hasil, dan penerapan.
+- **BI** dan **data analytics** beririsan dengan data science. BI lebih banyak melihat apa yang sudah terjadi, walaupun alat BI modern juga bisa membuat prediksi.
+
+#### Satu toko, banyak istilah
+
+Sebuah toko daring punya data transaksi. Kegiatan yang berbeda diberi nama yang berbeda:
+
+| Kegiatan | Istilah yang paling pas |
+|---|---|
+| Menyalin data dari aplikasi kasir ke satu gudang data setiap malam | Data engineering |
+| Menampilkan dashboard penjualan per kota | BI |
+| Menyelidiki mengapa penjualan bulan lalu turun | Data analytics |
+| Menguji apakah diskon benar-benar menaikkan penjualan | Statistika |
+| Menemukan bahwa roti sering dibeli bersama selai | Data mining |
+| Melatih model yang memperkirakan pelanggan mana akan berhenti | Machine learning (sebagai metode), data mining (sebagai kegiatan) |
+| Mengenali jenis produk dari foto | Deep learning |
+| Merancang semua itu dari masalah toko sampai hasilnya dipakai | Data science |
+
+#### Data mining dan machine learning: yang paling sering tertukar
+
+**Persamaannya:** keduanya belajar dari data dan memakai banyak algoritma yang sama, seperti Decision Tree dan k-Means.
+
+**Perbedaannya:**
+
+| | Data mining | Machine learning |
+|---|---|---|
+| **Tujuan** | Menghasilkan pengetahuan yang berguna bagi manusia | Membuat mesin bekerja baik pada data baru |
+| **Cakupan** | Termasuk memahami masalah, menyiapkan data, dan menafsirkan hasil | Berpusat pada algoritma, pelatihan, dan kemampuan prediksi |
+| **Contoh hasil** | "Pelanggan yang sering mengeluh cenderung berhenti" | Sistem yang memberi skor risiko pada setiap pelanggan baru |
+
+Anda mungkin juga menemui istilah **KDD** (*Knowledge Discovery in Databases*). Dalam istilah ini, data mining adalah satu langkah di dalam proses penemuan pengetahuan yang lebih panjang. Dalam percakapan sehari-hari, "data mining" sering dipakai untuk seluruh prosesnya, seperti pada materi ini.
+
+!!! tip "Posisi materi ini"
+    Di AI Studio Anda akan banyak mengerjakan **data mining** dengan algoritma **machine learning**, mengikuti langkah CRISP-DM. Keduanya adalah bekal penting untuk data science. Deep learning dikenalkan di [Bab 14](bab-14-svm-neural-network.md).
 
 ### Istilah dasar
 
@@ -384,6 +460,7 @@ Susun rencana untuk keenam tahap CRISP-DM. Sertakan jenis tugas, label, dan satu
 ## Ringkasan
 
 - Data mining menemukan pola yang berguna dari data. Hasilnya berupa perkiraan yang perlu dievaluasi.
+- Data science adalah payung yang luas; data mining fokus menemukan pola, machine learning menyediakan metodenya, dan BI memantau apa yang sudah terjadi.
 - Satu baris disebut example, satu kolom disebut atribut, dan atribut yang ingin diprediksi disebut label.
 - Ada label kategori berarti **klasifikasi**, dan ada label angka berarti **regresi**.
 - Tanpa label, mencari kelompok berarti **clustering**, dan mencari item yang muncul bersama berarti **asosiasi**.
