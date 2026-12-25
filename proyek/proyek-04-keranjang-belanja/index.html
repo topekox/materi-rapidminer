@@ -1,0 +1,2251 @@
+
+<!doctype html>
+<html lang="id" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Materi pembelajaran RapidMiner untuk data mining dan machine learning.">
+      
+      
+      
+        <link rel="canonical" href="https://topekox.github.io/materi-rapidminer/proyek/proyek-04-keranjang-belanja/">
+      
+      
+        <link rel="prev" href="../proyek-03-segmentasi/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Proyek 4: Analisis Keranjang Belanja - Materi RapidMiner</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#proyek-4-analisis-keranjang-belanja" class="md-skip">
+          Lewati ke isi
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Materi RapidMiner" class="md-header__button md-logo" aria-label="Materi RapidMiner" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Materi RapidMiner
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Proyek 4: Analisis Keranjang Belanja
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Theme: system (click for light)"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Theme: system (click for light)" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Theme: light (click for dark)"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Theme: light (click for dark)" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Theme: dark (click for system)"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Theme: dark (click for system)" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Cari" placeholder="Cari" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Cari">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Kosongkan" aria-label="Kosongkan" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Mempersiapkan pencarian
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigasi" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Materi RapidMiner" class="md-nav__button md-logo" aria-label="Materi RapidMiner" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Materi RapidMiner
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Beranda
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bagian 1: Dasar
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Bagian 1: Dasar
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bab/bab-01-pengenalan-data-mining/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 1: Pengenalan Data Mining
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bab/bab-02-mengenal-rapidminer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 2: Mengenal RapidMiner
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bab/bab-03-mengelola-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 3: Mengelola Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bab/bab-04-eksplorasi-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 4: Eksplorasi Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bagian 2: Persiapan Data
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Bagian 2: Persiapan Data
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bab/bab-05-pembersihan-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 5: Pembersihan Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bab/bab-06-transformasi-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 6: Transformasi Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bab/bab-07-penggabungan-dan-ringkasan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 7: Penggabungan dan Ringkasan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bagian 3: Pemodelan
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Bagian 3: Pemodelan
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bab/bab-08-klasifikasi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 8: Klasifikasi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bab/bab-09-evaluasi-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 9: Evaluasi Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bab/bab-10-regresi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 10: Regresi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bab/bab-11-clustering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 11: Clustering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bab/bab-12-association-rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 12: Association Rules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bagian 4: Lanjutan
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Bagian 4: Lanjutan
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bab/bab-13-ensemble/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 13: Ensemble
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bab/bab-14-svm-neural-network/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 14: SVM dan Neural Network
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bab/bab-15-seleksi-fitur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 15: Seleksi Fitur dan Reduksi Dimensi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bab/bab-16-optimasi-validasi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 16: Optimasi dan Validasi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bab/bab-18-time-series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 18: Time Series
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bab/bab-19-auto-model-turbo-prep/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 19: Auto Model dan Turbo Prep
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bab/bab-20-deployment-dokumentasi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 20: Deployment dan Dokumentasi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bagian 5: Proyek Akhir
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Bagian 5: Proyek Akhir
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../proyek-01-churn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proyek 1: Prediksi Churn Pelanggan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../proyek-02-harga-rumah/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proyek 2: Prediksi Harga Rumah
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../proyek-03-segmentasi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proyek 3: Segmentasi Pelanggan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proyek 4: Analisis Keranjang Belanja
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proyek 4: Analisis Keranjang Belanja
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Daftar isi">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Daftar isi
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#masalah" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Masalah
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Data">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mengimpor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mengimpor
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#persiapan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Persiapan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#evaluasi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Evaluasi
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Evaluasi">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#jebakan-confidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jebakan confidence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aturan-yang-dipilih" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aturan yang dipilih
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rekomendasi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rekomendasi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kesalahan-umum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kesalahan umum
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#latihan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Latihan">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#latihan-1-mudah" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan 1 (mudah)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#latihan-2-sedang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan 2 (sedang)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#latihan-3-menantang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan 3 (menantang)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jawaban" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jawaban
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ringkasan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ringkasan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Daftar isi">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Daftar isi
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#masalah" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Masalah
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Data">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mengimpor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mengimpor
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#persiapan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Persiapan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#evaluasi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Evaluasi
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Evaluasi">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#jebakan-confidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jebakan confidence
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aturan-yang-dipilih" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aturan yang dipilih
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rekomendasi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rekomendasi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kesalahan-umum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kesalahan umum
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#latihan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Latihan">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#latihan-1-mudah" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan 1 (mudah)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#latihan-2-sedang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan 2 (sedang)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#latihan-3-menantang" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan 3 (menantang)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jawaban" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jawaban
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ringkasan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ringkasan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigasi" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Beranda
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../proyek-01-churn/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Bagian 5: Proyek Akhir
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="proyek-4-analisis-keranjang-belanja">Proyek 4: Analisis Keranjang Belanja<a class="headerlink" href="#proyek-4-analisis-keranjang-belanja" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Versi yang dipakai</p>
+<p>Langkah, screenshot, dan angka hasil diambil dari <strong>Rapidminer AI Studio Educational 2609</strong> di macOS. Angka bisa berbeda pada versi lain.</p>
+</div>
+<p>Teknik: association rules. Bekal: <a href="../../bab/bab-05-pembersihan-data/">Bab 5</a>, <a href="../../bab/bab-07-penggabungan-dan-ringkasan/">Bab 7</a>, dan <a href="../../bab/bab-12-association-rules/">Bab 12</a>.</p>
+<h2 id="masalah">Masalah<a class="headerlink" href="#masalah" title="Permanent link">&para;</a></h2>
+<p>Sebuah swalayan ingin tahu produk mana yang sering dibeli <strong>bersamaan</strong>, untuk menata rak, menyusun paket promo, dan menyarankan produk di kasir. Tidak ada target yang diprediksi, jadi yang dicari adalah <strong>aturan asosiasi</strong>.</p>
+<p>Istilah <em>support</em>, <em>confidence</em>, dan <em>lift</em> dijelaskan di <a href="../../bab/bab-12-association-rules/">Bab 12</a>. Singkatnya, untuk aturan <code>[A] --&gt; [B]</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Ukuran</th>
+<th>Pertanyaan yang dijawab</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Support</td>
+<td>Seberapa sering A dan B muncul bersama di seluruh nota?</td>
+</tr>
+<tr>
+<td>Confidence</td>
+<td>Dari nota yang berisi A, berapa bagian yang juga berisi B?</td>
+</tr>
+<tr>
+<td>Lift</td>
+<td>Apakah lebih sering daripada kebetulan? Di atas 1 berarti ya</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid"><code>flowchart LR
+    A["Baris nota"] --&gt; B["Seragamkan nama"]
+    B --&gt; C["Satu baris per nota"]
+    C --&gt; D["FP-Growth"]
+    D --&gt; E["Aturan"]
+    E --&gt; F["Pilih dan tindak lanjuti"]</code></pre>
+<h2 id="data">Data<a class="headerlink" href="#data" title="Permanent link">&para;</a></h2>
+<div class="admonition warning">
+<p class="admonition-title">Data sintetis</p>
+<p>Data proyek ini <strong>dibuat oleh program</strong> untuk latihan, bukan data penjualan nyata. Data keranjang belanja di <a href="../../bab/bab-12-association-rules/">Bab 12</a> tidak dipakai lagi karena kecil dan nama produknya hanya <code>Product 11</code>, <code>Product 12</code>, dan seterusnya.</p>
+</div>
+<ul>
+<li>Unduh <a href="../../assets/data/nota_swalayan.csv">nota_swalayan.csv</a>: 3.000 nota</li>
+<li>Program pembuatnya: <a href="../../assets/data/buat_data_swalayan.py">buat_data_swalayan.py</a>. Sebaiknya dibaca setelah proyek selesai, karena di dalamnya ada kebiasaan belanja yang sengaja ditanam.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Atribut</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>no_nota</code></td>
+<td>Nomor nota</td>
+</tr>
+<tr>
+<td><code>nama_produk</code></td>
+<td>Nama produk seperti yang diketik kasir</td>
+</tr>
+<tr>
+<td><code>jumlah</code></td>
+<td>Jumlah barang</td>
+</tr>
+</tbody>
+</table>
+<h3 id="mengimpor">Mengimpor<a class="headerlink" href="#mengimpor" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Klik <strong>Import Data</strong>, pilih <strong>My Computer</strong>, lalu pilih <code>nota_swalayan.csv</code>.</li>
+<li>Pastikan <strong>Column Separator</strong> = <code>Comma ","</code>.</li>
+<li>
+<p>Pada langkah kolom, pastikan <code>no_nota</code> dan <code>nama_produk</code> bertipe <em>polynominal</em>, dan <code>jumlah</code> bertipe <em>integer</em>.</p>
+<p><img alt="Tipe kolom saat mengimpor nota" src="../../assets/images/proyek-04/01-import-kolom.png" /></p>
+</li>
+<li>
+<p>Simpan sebagai <code>//Local Repository/data/nota_swalayan</code>.</p>
+</li>
+</ol>
+<p><img alt="Statistik data nota" src="../../assets/images/proyek-04/02-statistik-nota.png" /></p>
+<p>Ada 8.138 baris. Perhatikan <code>nama_produk</code>: tercatat <strong>57 ejaan</strong>, padahal produknya hanya 19. Contohnya <code>gula pasir</code>, <code>Gula Pasir</code>, dan <code>GULA PASIR</code>.</p>
+<h2 id="persiapan">Persiapan<a class="headerlink" href="#persiapan" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Operator</th>
+<th>Pengaturan</th>
+<th>Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Retrieve</strong></td>
+<td><code>nota_swalayan</code></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Generate Attributes</strong></td>
+<td><code>produk</code> = <code>lower(trim(nama_produk))</code></td>
+<td>Huruf kecil semua, tanpa spasi di ujung</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Aggregate</strong></td>
+<td><code>use default aggregation</code> tidak dicentang; <code>produk</code> = <code>concatenation</code>; <code>group by</code> = <code>no_nota</code></td>
+<td>FP-Growth butuh satu baris per nota</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Rename</strong></td>
+<td><code>concat(produk)</code> menjadi <code>daftar_produk</code></td>
+<td>Nama lebih jelas</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Set Role</strong></td>
+<td><code>no_nota</code> = <code>id</code></td>
+<td>Nomor nota bukan item</td>
+</tr>
+</tbody>
+</table>
+<p>Langkah yang tidak diperlukan:</p>
+<ul>
+<li><strong>Normalize</strong>, karena tidak ada jarak yang dihitung.</li>
+<li>Memakai kolom <code>jumlah</code>, karena aturan hanya melihat ada atau tidaknya produk pada nota.</li>
+</ul>
+<h2 id="model">Model<a class="headerlink" href="#model" title="Permanent link">&para;</a></h2>
+<p>Buat proses <code>p4-aturan</code>. Setelah lima operator persiapan, tambahkan:</p>
+<ol>
+<li>
+<p><strong>FP-Growth</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Nilai</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>input format</code></td>
+<td><code>item list in a column</code></td>
+</tr>
+<tr>
+<td><code>item separators</code></td>
+<td><code>&#124;</code></td>
+</tr>
+<tr>
+<td><code>min requirement</code></td>
+<td><code>support</code></td>
+</tr>
+<tr>
+<td><code>min support</code></td>
+<td><code>0.02</code> (paling sedikit 60 nota)</td>
+</tr>
+<tr>
+<td><code>find min number of itemsets</code></td>
+<td>tidak dicentang</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p><strong>Create Association Rules</strong>: <code>criterion = confidence</code>, <code>min confidence = 0.3</code>.</p>
+</li>
+<li>Sambungkan port <strong>rul</strong> dan <strong>ite</strong> ke <strong>res</strong>.</li>
+</ol>
+<p><img alt="Proses pencarian aturan" src="../../assets/images/proyek-04/03-proses-aturan.png" /></p>
+<p><code>find min number of itemsets</code> dimatikan supaya batas support benar-benar dipakai, tidak diturunkan otomatis.</p>
+<p>Jalankan.</p>
+<p><img alt="Frequent itemset" src="../../assets/images/proyek-04/04-frequent-itemsets.png" /></p>
+<p>Diperoleh <strong>82 itemset</strong> dengan ukuran sampai 3 produk. Produk terlaris adalah <code>air mineral</code>, ada pada 45,8% nota.</p>
+<p>Pada tab <strong>AssociationRules</strong> ada <strong>64 aturan</strong>:</p>
+<ol>
+<li>Geser <strong>Min. Criterion Value</strong> ke paling kiri agar semua aturan tampil.</li>
+<li>Geser tabel ke kanan, lalu klik judul <strong>Lift</strong> sampai panah mengarah ke bawah.</li>
+<li>Seret kolom <strong>Lift</strong> mendekati <strong>Confidence</strong>.</li>
+</ol>
+<p><img alt="Aturan diurutkan berdasarkan lift" src="../../assets/images/proyek-04/05-aturan-urut-lift.png" /></p>
+<h2 id="evaluasi">Evaluasi<a class="headerlink" href="#evaluasi" title="Permanent link">&para;</a></h2>
+<h3 id="jebakan-confidence">Jebakan confidence<a class="headerlink" href="#jebakan-confidence" title="Permanent link">&para;</a></h3>
+<p><code>[roti tawar] --&gt; [air mineral]</code> punya confidence 0,400: empat dari sepuluh pembeli roti juga membeli air mineral. Kelihatannya kuat, tetapi lift-nya <strong>0,873</strong>, di bawah 1. Air mineral ada pada 45,8% <strong>semua</strong> nota, jadi pembeli roti justru sedikit <strong>lebih jarang</strong> membelinya.</p>
+<p>Banyak aturan lain dengan <code>air mineral</code> sebagai kesimpulan juga seperti ini. Saring dengan lift sebelum percaya pada confidence.</p>
+<h3 id="aturan-yang-dipilih">Aturan yang dipilih<a class="headerlink" href="#aturan-yang-dipilih" title="Permanent link">&para;</a></h3>
+<p>Kriterianya: lift di atas 2, support minimal 0,02, produk di kedua sisi masuk akal untuk dipromosikan, dan satu aturan untuk tiap kebiasaan.</p>
+<table>
+<thead>
+<tr>
+<th>Aturan</th>
+<th>Nota</th>
+<th>Support</th>
+<th>Confidence</th>
+<th>Lift</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[popok bayi] --&gt; [tisu basah]</code></td>
+<td>117</td>
+<td>0,039</td>
+<td>0,565</td>
+<td>8,192</td>
+</tr>
+<tr>
+<td><code>[sabun mandi, pasta gigi] --&gt; [sampo]</code></td>
+<td>78</td>
+<td>0,026</td>
+<td>0,886</td>
+<td>6,961</td>
+</tr>
+<tr>
+<td><code>[roti tawar] --&gt; [selai cokelat]</code></td>
+<td>316</td>
+<td>0,105</td>
+<td>0,561</td>
+<td>4,514</td>
+</tr>
+<tr>
+<td><code>[kopi bubuk] --&gt; [gula pasir]</code></td>
+<td>281</td>
+<td>0,094</td>
+<td>0,556</td>
+<td>3,661</td>
+</tr>
+<tr>
+<td><code>[mi instan] --&gt; [telur]</code></td>
+<td>353</td>
+<td>0,118</td>
+<td>0,494</td>
+<td>2,505</td>
+</tr>
+</tbody>
+</table>
+<p>Kolom <strong>Nota</strong> adalah support × 3.000.</p>
+<div class="admonition note">
+<p class="admonition-title">Arah aturan penting</p>
+<p><code>[roti tawar] --&gt; [selai cokelat]</code> punya confidence 0,561, sedangkan <code>[selai cokelat] --&gt; [roti tawar]</code> 0,847. Lift dan support keduanya sama. Artinya pembeli selai hampir selalu membeli roti, tetapi tidak sebaliknya.</p>
+</div>
+<h2 id="rekomendasi">Rekomendasi<a class="headerlink" href="#rekomendasi" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Temuan</th>
+<th>Tindakan</th>
+<th>Cara mengukur hasilnya</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Roti dan selai (lift 4,5; 316 nota)</td>
+<td>Letakkan selai di dekat rak roti; paket hemat roti + selai</td>
+<td>Confidence roti → selai naik</td>
+</tr>
+<tr>
+<td>Kopi dan gula (281 nota)</td>
+<td>Sarankan gula di dekat rak kopi</td>
+<td>Penjualan gula pada nota berisi kopi</td>
+</tr>
+<tr>
+<td>Mi instan dan telur (353 nota)</td>
+<td>Sediakan telur eceran di dekat mi instan</td>
+<td>Penjualan telur</td>
+</tr>
+<tr>
+<td>Popok dan tisu basah (lift 8,2)</td>
+<td>Dekatkan keduanya di rak bayi</td>
+<td>Confidence popok → tisu naik</td>
+</tr>
+<tr>
+<td>Sampo, sabun, pasta gigi</td>
+<td>Paket perlengkapan mandi</td>
+<td>Penjualan paket</td>
+</tr>
+<tr>
+<td>Air mineral</td>
+<td>Jangan dijadikan paket hanya karena confidence; ia dibeli bersama apa saja</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Saran tambahan:</p>
+<ol>
+<li><strong>Jangan memberi diskon untuk keduanya sekaligus</strong> pada pasangan yang sudah sering dibeli bersama. Diskon pada salah satu biasanya cukup.</li>
+<li>Coba perubahan di satu cabang atau satu periode dulu, lalu bandingkan dengan yang tidak diubah. Aturan asosiasi <strong>bukan bukti sebab-akibat</strong>.</li>
+<li>Hitung ulang aturan secara berkala, karena kebiasaan belanja bisa berubah, misalnya menjelang hari raya.</li>
+</ol>
+<h2 id="kesalahan-umum">Kesalahan umum<a class="headerlink" href="#kesalahan-umum" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Gejala</th>
+<th>Penyebab</th>
+<th>Solusi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Satu produk muncul sebagai beberapa item</td>
+<td>Ejaan tidak seragam</td>
+<td>Bersihkan sebelum <strong>Aggregate</strong></td>
+</tr>
+<tr>
+<td>Satu item berisi banyak nama produk</td>
+<td><code>item separators</code> tidak sama dengan pemisah data</td>
+<td>Pakai <code>&#124;</code></td>
+</tr>
+<tr>
+<td>Aturan yang tampil lebih sedikit</td>
+<td>Penggeser <strong>Min. Criterion Value</strong> menyaring tampilan</td>
+<td>Geser ke paling kiri</td>
+</tr>
+<tr>
+<td>Tidak ada aturan</td>
+<td><code>min support</code> atau <code>min confidence</code> terlalu tinggi</td>
+<td>Turunkan bertahap</td>
+</tr>
+<tr>
+<td>Ratusan aturan yang mirip</td>
+<td>Batas terlalu rendah</td>
+<td>Naikkan, lalu saring dengan lift</td>
+</tr>
+</tbody>
+</table>
+<h2 id="latihan">Latihan<a class="headerlink" href="#latihan" title="Permanent link">&para;</a></h2>
+<h3 id="latihan-1-mudah">Latihan 1 (mudah)<a class="headerlink" href="#latihan-1-mudah" title="Permanent link">&para;</a></h3>
+<p>Aturan <code>[roti tawar, mentega] --&gt; [selai cokelat]</code> punya support 0,039, confidence 0,703, dan lift 5,654. Jelaskan ketiga angka itu dalam kalimat biasa.</p>
+<h3 id="latihan-2-sedang">Latihan 2 (sedang)<a class="headerlink" href="#latihan-2-sedang" title="Permanent link">&para;</a></h3>
+<p>Hapus <strong>Generate Attributes</strong>, lalu pada <strong>Aggregate</strong> dan <strong>Rename</strong> pakai <code>nama_produk</code>. Jalankan dan bandingkan dengan hasil semula. Apa dampak ejaan yang tidak seragam?</p>
+<h3 id="latihan-3-menantang">Latihan 3 (menantang)<a class="headerlink" href="#latihan-3-menantang" title="Permanent link">&para;</a></h3>
+<p>Manajer hanya punya anggaran untuk <strong>satu</strong> perubahan tata letak. Aturan mana yang dipilih? Jelaskan dengan angka, dan sebutkan bagaimana memastikan perubahan itu memang berdampak.</p>
+<h2 id="jawaban">Jawaban<a class="headerlink" href="#jawaban" title="Permanent link">&para;</a></h2>
+<details class="success">
+<summary>Jawaban Latihan 1</summary>
+<ul>
+<li>Support 0,039: 3,9% nota (sekitar 116 nota) berisi roti tawar, mentega, dan selai cokelat sekaligus.</li>
+<li>Confidence 0,703: dari pembeli roti dan mentega, sekitar 70% juga membeli selai.</li>
+<li>Lift 5,654: pembeli roti dan mentega membeli selai sekitar 5,7 kali lebih sering daripada pembeli pada umumnya.</li>
+</ul>
+</details>
+<details class="success">
+<summary>Jawaban Latihan 2</summary>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Nama dibersihkan</th>
+<th>Tanpa dibersihkan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Itemset</td>
+<td>82</td>
+<td>76</td>
+</tr>
+<tr>
+<td>Aturan</td>
+<td>64</td>
+<td>60</td>
+</tr>
+<tr>
+<td><code>popok bayi --&gt; tisu basah</code> (support; confidence)</td>
+<td>0,039; 0,565</td>
+<td>0,033; 0,529</td>
+</tr>
+<tr>
+<td><code>roti tawar --&gt; selai cokelat</code> (support; confidence)</td>
+<td>0,105; 0,561</td>
+<td>0,092; 0,527</td>
+</tr>
+</tbody>
+</table>
+<p><code>Roti Tawar</code> dan <code>roti tawar</code> dihitung sebagai barang berbeda, sehingga support dan confidence turun. Ejaan yang jarang tidak mencapai batas support dan hilang dari hasil. Penurunan ini tidak memunculkan pesan galat, jadi mudah terlewat.</p>
+</details>
+<details class="success">
+<summary>Jawaban Latihan 3</summary>
+<p>Jawaban bisa berbeda asal alasannya jelas. Salah satu pilihan: <strong>selai di dekat rak roti</strong>. Alasannya, pasangan ini muncul di 316 nota (support 0,105) dengan lift 4,5, dan baru 56% pembeli roti membeli selai, sehingga masih ada ruang untuk naik.</p>
+<p>Mi instan dan telur muncul di lebih banyak nota (353), tetapi lift-nya lebih kecil (2,5). Popok dan tisu lift-nya paling tinggi (8,2), tetapi notanya lebih sedikit (117).</p>
+<p>Untuk memastikan dampaknya, catat confidence roti → selai sebelum perubahan, ubah tata letak di satu cabang saja, lalu bandingkan dengan cabang yang tidak diubah pada periode yang sama.</p>
+</details>
+<h2 id="ringkasan">Ringkasan<a class="headerlink" href="#ringkasan" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Seragamkan nama produk <strong>sebelum</strong> mencari aturan.</li>
+<li>FP-Growth membutuhkan satu baris per nota.</li>
+<li>Confidence tinggi bisa menipu jika produknya memang laris. Periksa <strong>lift</strong>.</li>
+<li>Pilih aturan yang cukup sering, lift-nya tinggi, dan bisa ditindaklanjuti.</li>
+<li>Aturan asosiasi menunjukkan kebersamaan, bukan sebab-akibat. Uji sebelum diterapkan luas.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Kembali ke atas
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../proyek-03-segmentasi/" class="md-footer__link md-footer__link--prev" aria-label="Sebelumnya: Proyek 3: Segmentasi Pelanggan">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Sebelumnya
+              </span>
+              <div class="md-ellipsis">
+                Proyek 3: Segmentasi Pelanggan
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.path", "navigation.footer", "navigation.top", "navigation.tracking", "toc.follow", "search.highlight", "search.suggest", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Tersalin ke clipboard", "clipboard.copy": "Salin ke clipboard", "search.result.more.one": "1 lagi di halaman ini", "search.result.more.other": "# lagi di halaman ini", "search.result.none": "Tidak ada dokumen yang sesuai", "search.result.one": "1 dokumen ditemukan", "search.result.other": "# dokumen ditemukan", "search.result.placeholder": "Ketik untuk mulai pencarian", "search.result.term.missing": "Tidak ada", "select.version": "Pilih versi"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+      
+        <script src="../../javascripts/mermaid-config.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

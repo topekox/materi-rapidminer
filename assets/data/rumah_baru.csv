@@ -1,0 +1,11 @@
+kode_rumah,lokasi,luas_bangunan,luas_tanah,jumlah_kamar,kamar_mandi,usia_bangunan,jarak_pusat_km,garasi,warna_cat,nomor_blok
+R0601,Pinggiran,168,204,4,2,12,16,tidak,krem,37
+R0602,Pinggiran,114,246,4,4,34,11,ya,biru,20
+R0603,Desa,225,336,6,4,1,33,ya,abu,2
+R0604,Pinggiran,75,222,2,1,0,11,tidak,putih,29
+R0605,Pinggiran,183,276,5,3,34,16,ya,krem,23
+R0606,Pusat,57,96,2,2,4,1,ya,krem,23
+R0607,Pinggiran,117,159,3,1,31,8,tidak,abu,27
+R0608,Desa,234,297,5,4,12,19,ya,biru,12
+R0609,Pinggiran,87,105,2,1,13,14,tidak,krem,20
+R0610,Pusat,78,120,3,1,19,5,ya,abu,21
