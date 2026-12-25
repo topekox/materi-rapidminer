@@ -61,6 +61,7 @@ nav:
       - "Bab 12: Association Rules": bab/bab-12-association-rules.md
   - "Bagian 4: Praktisi":
       - "Bab 13: Ensemble": bab/bab-13-ensemble.md
+      - "Bab 14: SVM dan Neural Network": bab/bab-14-svm-neural-network.md
 
 # --- Plugins ----------------------------------------------------------------
 plugins:

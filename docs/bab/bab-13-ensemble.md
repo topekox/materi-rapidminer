@@ -276,4 +276,4 @@ Ada harga yang dibayar: model ensemble lebih lama dilatih dan lebih sulit dijela
 - Pohon tidak memerlukan normalisasi.
 - Periksa accuracy dan AUC sekaligus, serta jenis kesalahan yang dibuat model.
 
-Di Bab 14, Anda akan mempelajari SVM dan Neural Network, termasuk pengaruh normalisasi pada data Sonar.
+Di [Bab 14](bab-14-svm-neural-network.md), Anda akan mempelajari SVM dan Neural Network, termasuk pengaruh normalisasi pada data Sonar.
