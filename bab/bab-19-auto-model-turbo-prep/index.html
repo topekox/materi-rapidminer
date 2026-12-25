@@ -1,0 +1,1960 @@
+
+<!doctype html>
+<html lang="id" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Materi pembelajaran RapidMiner untuk data mining dan machine learning.">
+      
+      
+      
+        <link rel="canonical" href="https://topekox.github.io/materi-rapidminer/bab/bab-19-auto-model-turbo-prep/">
+      
+      
+        <link rel="prev" href="../bab-18-time-series/">
+      
+      
+        <link rel="next" href="../bab-20-deployment-dokumentasi/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Bab 19: Auto Model dan Turbo Prep - Materi RapidMiner</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#bab-19-auto-model-dan-turbo-prep" class="md-skip">
+          Lewati ke isi
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Materi RapidMiner" class="md-header__button md-logo" aria-label="Materi RapidMiner" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Materi RapidMiner
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Bab 19: Auto Model dan Turbo Prep
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Theme: system (click for light)"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Theme: system (click for light)" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Theme: light (click for dark)"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Theme: light (click for dark)" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Theme: dark (click for system)"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Theme: dark (click for system)" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Cari" placeholder="Cari" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Cari">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Kosongkan" aria-label="Kosongkan" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Mempersiapkan pencarian
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigasi" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Materi RapidMiner" class="md-nav__button md-logo" aria-label="Materi RapidMiner" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Materi RapidMiner
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Beranda
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bagian 1: Dasar
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Bagian 1: Dasar
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-01-pengenalan-data-mining/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 1: Pengenalan Data Mining
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-02-mengenal-rapidminer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 2: Mengenal RapidMiner
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-03-mengelola-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 3: Mengelola Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-04-eksplorasi-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 4: Eksplorasi Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bagian 2: Persiapan Data
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Bagian 2: Persiapan Data
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-05-pembersihan-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 5: Pembersihan Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-06-transformasi-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 6: Transformasi Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-07-penggabungan-dan-ringkasan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 7: Penggabungan dan Ringkasan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bagian 3: Pemodelan
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Bagian 3: Pemodelan
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-08-klasifikasi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 8: Klasifikasi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-09-evaluasi-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 9: Evaluasi Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-10-regresi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 10: Regresi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-11-clustering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 11: Clustering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-12-association-rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 12: Association Rules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bagian 4: Lanjutan
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Bagian 4: Lanjutan
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-13-ensemble/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 13: Ensemble
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-14-svm-neural-network/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 14: SVM dan Neural Network
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-15-seleksi-fitur/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 15: Seleksi Fitur dan Reduksi Dimensi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-16-optimasi-validasi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 16: Optimasi dan Validasi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-18-time-series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 18: Time Series
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 19: Auto Model dan Turbo Prep
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 19: Auto Model dan Turbo Prep
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Daftar isi">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Daftar isi
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tujuan-pembelajaran" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tujuan pembelajaran
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#konsep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Konsep
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#persiapan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Persiapan
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Persiapan">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#preprocessing-yang-diperlukan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preprocessing yang diperlukan
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#langkah-detail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Langkah detail
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Langkah detail">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bagian-a-menyiapkan-data-dengan-turbo-prep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian A: menyiapkan data dengan Turbo Prep
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bagian-b-membuat-model-dengan-auto-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian B: membuat model dengan Auto Model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bagian-c-membuka-prosesnya" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian C: membuka prosesnya
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contoh-auto-model-dibanding-model-buatan-sendiri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contoh: Auto Model dibanding model buatan sendiri
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kesalahan-umum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kesalahan umum
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#latihan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jawaban" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jawaban
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ringkasan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ringkasan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-20-deployment-dokumentasi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 20: Deployment dan Dokumentasi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Daftar isi">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Daftar isi
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tujuan-pembelajaran" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tujuan pembelajaran
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#konsep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Konsep
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#persiapan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Persiapan
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Persiapan">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#preprocessing-yang-diperlukan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preprocessing yang diperlukan
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#langkah-detail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Langkah detail
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Langkah detail">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bagian-a-menyiapkan-data-dengan-turbo-prep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian A: menyiapkan data dengan Turbo Prep
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bagian-b-membuat-model-dengan-auto-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian B: membuat model dengan Auto Model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bagian-c-membuka-prosesnya" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian C: membuka prosesnya
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contoh-auto-model-dibanding-model-buatan-sendiri" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contoh: Auto Model dibanding model buatan sendiri
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kesalahan-umum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kesalahan umum
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#latihan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jawaban" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jawaban
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ringkasan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ringkasan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigasi" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Beranda
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../bab-13-ensemble/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Bagian 4: Lanjutan
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="bab-19-auto-model-dan-turbo-prep">Bab 19: Auto Model dan Turbo Prep<a class="headerlink" href="#bab-19-auto-model-dan-turbo-prep" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Versi yang dipakai</p>
+<p>Langkah, screenshot, dan angka hasil di bab ini diambil dari <strong>Rapidminer AI Studio Educational 2609</strong> di macOS. Tampilan, pilihan model, dan angka hasil bisa berbeda pada versi lain.</p>
+</div>
+<h2 id="tujuan-pembelajaran">Tujuan pembelajaran<a class="headerlink" href="#tujuan-pembelajaran" title="Permanent link">&para;</a></h2>
+<p>Setelah menyelesaikan bab ini, Anda dapat:</p>
+<ol>
+<li>menyiapkan data secara visual dengan <strong>Turbo Prep</strong>;</li>
+<li>membuat model baseline otomatis dengan <strong>Auto Model</strong>;</li>
+<li>membuka proses buatan keduanya untuk melihat apa yang sebenarnya dilakukan;</li>
+<li>membandingkan hasil Auto Model dengan model buatan sendiri secara wajar;</li>
+<li>mengenali data leakage yang lolos dari pemeriksaan otomatis.</li>
+</ol>
+<h2 id="konsep">Konsep<a class="headerlink" href="#konsep" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Istilah</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Turbo Prep</strong></td>
+<td>Tampilan untuk mengubah dan membersihkan data dengan klik, tanpa menyusun operator</td>
+</tr>
+<tr>
+<td><strong>Auto Model</strong></td>
+<td>Panduan bertahap yang melatih beberapa model sekaligus lalu membandingkannya</td>
+</tr>
+<tr>
+<td><strong>Baseline</strong></td>
+<td>Hasil awal sebagai pembanding, sebelum model disetel lebih lanjut</td>
+</tr>
+<tr>
+<td><strong>Hold-out</strong></td>
+<td>Sebagian data yang disisihkan hanya untuk menguji</td>
+</tr>
+<tr>
+<td><strong>ID-ness</strong></td>
+<td>Seberapa mirip suatu kolom dengan nomor identitas (nilainya hampir unik)</td>
+</tr>
+<tr>
+<td><strong>Stability</strong></td>
+<td>Seberapa sering satu nilai yang sama muncul dalam suatu kolom</td>
+</tr>
+</tbody>
+</table>
+<p>Keduanya mempercepat pekerjaan, tetapi tidak menggantikan pemahaman. Anda tetap harus memutuskan kolom mana yang boleh dipakai dan bagaimana membaca hasilnya.</p>
+<h2 id="persiapan">Persiapan<a class="headerlink" href="#persiapan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Dataset:</strong> <code>//Samples/data/Titanic</code> (1.309 baris, 12 kolom).</li>
+<li><strong>Extension:</strong> tidak perlu memasang tambahan.</li>
+<li><strong>Bab prasyarat:</strong> <a href="../bab-08-klasifikasi/">Bab 8</a> untuk klasifikasi Titanic, <a href="../bab-09-evaluasi-model/">Bab 9</a> untuk metrik dan Cross Validation.</li>
+</ul>
+<h3 id="preprocessing-yang-diperlukan">Preprocessing yang diperlukan<a class="headerlink" href="#preprocessing-yang-diperlukan" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Langkah</th>
+<th>Di mana</th>
+<th>Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Membuang <code>Life Boat</code></td>
+<td>Auto Model, tahap <strong>Select Inputs</strong> (manual)</td>
+<td>Nomor sekoci baru diketahui setelah kejadian (data leakage)</td>
+</tr>
+<tr>
+<td>Membuang <code>Name</code>, <code>Ticket Number</code>, <code>Cabin</code></td>
+<td>Sudah tidak tercentang secara default</td>
+<td>Hampir unik atau sebagian besar kosong</td>
+</tr>
+<tr>
+<td>Mengisi nilai kosong</td>
+<td>Diurus Auto Model di dalam prosesnya</td>
+<td>Data latih dan uji dipisah lebih dulu</td>
+</tr>
+<tr>
+<td>Normalisasi</td>
+<td>Tidak ditambahkan manual</td>
+<td>Auto Model mengatur persiapan tiap model sendiri</td>
+</tr>
+</tbody>
+</table>
+<h2 id="langkah-detail">Langkah detail<a class="headerlink" href="#langkah-detail" title="Permanent link">&para;</a></h2>
+<h3 id="bagian-a-menyiapkan-data-dengan-turbo-prep">Bagian A: menyiapkan data dengan Turbo Prep<a class="headerlink" href="#bagian-a-menyiapkan-data-dengan-turbo-prep" title="Permanent link">&para;</a></h3>
+<p><strong>Langkah 1.</strong> Klik <strong>Turbo Prep</strong> di bagian atas, klik <strong>Load Data</strong>, pilih <code>Samples/data/Titanic</code>, lalu klik <strong>Load Data</strong>.</p>
+<p><img alt="Data Titanic di Turbo Prep" src="../../assets/images/bab-19/01-turbo-prep-data.png" /></p>
+<p>Garis berwarna di atas nama kolom menunjukkan kualitas data. Bagian merah berarti nilai kosong.</p>
+<p><strong>Langkah 2.</strong> Klik <strong>Cleanse</strong>. Panel kiri berisi pilihan pembersihan.</p>
+<p><img alt="Panel Cleanse" src="../../assets/images/bab-19/02-turbo-prep-cleanse.png" /></p>
+<p><strong>Langkah 3.</strong> Klik judul kolom <code>Age</code>, klik <strong>Replace Missing</strong>, pilih <code>average</code>, lalu <strong>Apply</strong>.</p>
+<p><img alt="Replace Missing pada kolom Age" src="../../assets/images/bab-19/03-turbo-prep-replace-missing.png" /></p>
+<p><strong>Langkah 4.</strong> Klik <strong>Commit Cleanse</strong>. Nilai <code>Age</code> yang kosong kini terisi rata-rata, yaitu 29,881.</p>
+<p><img alt="Hasil setelah Commit Cleanse" src="../../assets/images/bab-19/04-turbo-prep-hasil.png" /></p>
+<p><strong>Langkah 5.</strong> Klik <strong>Create Process</strong>. AI Studio membuat proses dari langkah-langkah Anda. Simpan sebagai <code>bab-19-turbo-prep</code>.</p>
+<p><img alt="Proses yang dibuat Turbo Prep" src="../../assets/images/bab-19/05-turbo-prep-proses.png" /></p>
+<div class="admonition warning">
+<p class="admonition-title">Jangan langsung dipakai untuk mengukur model</p>
+<p>Rata-rata 29,881 dihitung dari <strong>seluruh</strong> data, termasuk baris yang nanti menjadi data uji. Untuk pemodelan, isi nilai kosong di dalam validasi seperti di <a href="../bab-09-evaluasi-model/">Bab 9</a>.</p>
+</div>
+<h3 id="bagian-b-membuat-model-dengan-auto-model">Bagian B: membuat model dengan Auto Model<a class="headerlink" href="#bagian-b-membuat-model-dengan-auto-model" title="Permanent link">&para;</a></h3>
+<p><strong>Langkah 6.</strong> Klik <strong>Auto Model</strong>, pilih <code>Samples/data/Titanic</code>, lalu <strong>Next</strong>.</p>
+<p><img alt="Memilih data di Auto Model" src="../../assets/images/bab-19/06-auto-model-load.png" /></p>
+<p><strong>Langkah 7.</strong> Pilih <strong>Predict</strong>, klik kolom <code>Survived</code>, lalu <strong>Next</strong>.</p>
+<p><img alt="Memilih tugas Predict dan kolom target" src="../../assets/images/bab-19/07-auto-model-task.png" /></p>
+<p><strong>Langkah 8.</strong> Pada <strong>Prepare Target</strong>, biarkan <code>Class of Highest Interest = Yes</code>, lalu <strong>Next</strong>. Terlihat 809 <code>No</code> dan 500 <code>Yes</code>.</p>
+<p><img alt="Sebaran kelas target" src="../../assets/images/bab-19/08-auto-model-target.png" /></p>
+<p><strong>Langkah 9.</strong> Pada <strong>Select Inputs</strong>, perhatikan warna statusnya. <code>Name</code>, <code>Ticket Number</code>, dan <code>Cabin</code> berwarna merah dan tidak tercentang.</p>
+<p><img alt="Pilihan kolom default: Life Boat masih tercentang" src="../../assets/images/bab-19/09-auto-model-inputs.png" /></p>
+<p><code>Life Boat</code> berwarna kuning tetapi <strong>masih tercentang</strong>.</p>
+<p><strong>Langkah 10.</strong> Hapus centang <code>Life Boat</code>. Tersisa 7 kolom masukan, sama dengan yang dipakai di Bab 8. Klik <strong>Next</strong>.</p>
+<p><img alt="Life Boat tidak lagi tercentang" src="../../assets/images/bab-19/10-auto-model-tanpa-life-boat.png" /></p>
+<p><strong>Langkah 11.</strong> Pada <strong>Model Types</strong>, biarkan semua model aktif, lalu klik <strong>Run</strong>.</p>
+<p><img alt="Daftar model dan pengaturan persiapan data" src="../../assets/images/bab-19/11-auto-model-types.png" /></p>
+<p><strong>Langkah 12.</strong> Setelah selesai, buka <strong>Comparison → Overview</strong>. Kriteria awalnya <code>Classification Error</code> (1 dikurangi accuracy).</p>
+<p><img alt="Perbandingan galat klasifikasi 9 model" src="../../assets/images/bab-19/12-auto-model-overview.png" /></p>
+<p><strong>Langkah 13.</strong> Ganti kriteria menjadi <strong>AUC</strong> lewat daftar di kiri tabel.</p>
+<p><img alt="Perbandingan AUC" src="../../assets/images/bab-19/13-auto-model-auc.png" /></p>
+<p><strong>Langkah 14.</strong> Klik <strong>Decision Tree</strong>. Halaman <strong>Model</strong> menampilkan pohonnya.</p>
+<p><img alt="Pohon keputusan hasil Auto Model" src="../../assets/images/bab-19/14-auto-model-tree.png" /></p>
+<p><strong>Langkah 15.</strong> Klik <strong>Performance</strong> di bawah Decision Tree.</p>
+<p><img alt="Metrik Decision Tree" src="../../assets/images/bab-19/15-auto-model-performa.png" /></p>
+<p>Jumlah baris pada confusion matrix hanya 375, bukan 1.309. Alasannya terlihat di Bagian C.</p>
+<h3 id="bagian-c-membuka-prosesnya">Bagian C: membuka prosesnya<a class="headerlink" href="#bagian-c-membuka-prosesnya" title="Permanent link">&para;</a></h3>
+<p><strong>Langkah 16.</strong> Selagi Decision Tree terpilih, klik <strong>Open Process</strong>. Simpan sebagai <code>bab-19-auto-model-tree</code>.</p>
+<p><img alt="Proses yang dibuat Auto Model" src="../../assets/images/bab-19/16-auto-model-proses.png" /></p>
+<p><strong>Langkah 17.</strong> Klik dua kali <strong>Create Validation Set</strong>, pilih <strong>Split Data</strong>, lalu buka <strong>partitions</strong>. Isinya <code>0.6</code> dan <code>0.4</code>. Tutup dengan <strong>Cancel</strong>.</p>
+<p><img alt="Rasio pembagian 0,6 dan 0,4" src="../../assets/images/bab-19/17-auto-model-rasio.png" /></p>
+<p><strong>Langkah 18.</strong> Kembali ke proses utama, lalu buka <strong>Validate Model</strong>.</p>
+<p><img alt="Validasi dengan beberapa hold-out set" src="../../assets/images/bab-19/18-auto-model-validasi.png" /></p>
+<p>Data uji (40%) dipecah menjadi beberapa bagian. Operator <strong>Performance Average (Robust)</strong> membuang skor tertinggi dan terendah, lalu merata-ratakan sisanya. Karena itu hanya sebagian baris uji yang masuk hitungan.</p>
+<h2 id="contoh-auto-model-dibanding-model-buatan-sendiri">Contoh: Auto Model dibanding model buatan sendiri<a class="headerlink" href="#contoh-auto-model-dibanding-model-buatan-sendiri" title="Permanent link">&para;</a></h2>
+<p>Keduanya memakai 7 kolom masukan yang sama. Angka model buatan sendiri berasal dari <a href="../bab-09-evaluasi-model/">Bab 9</a> (10 fold Cross Validation).</p>
+<pre class="mermaid"><code>flowchart LR
+    A["Data Titanic"] --&gt; B["Buang kolom bocor"]
+    B --&gt; C["Auto Model: 60/40, hold-out"]
+    B --&gt; D["Buatan sendiri: 10 fold"]
+    C --&gt; E["Bandingkan"]
+    D --&gt; E</code></pre>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Accuracy buatan sendiri</th>
+<th>Accuracy Auto Model</th>
+<th>AUC buatan sendiri</th>
+<th>AUC Auto Model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Decision Tree</td>
+<td>79,07%</td>
+<td>77,9%</td>
+<td>0,808</td>
+<td>0,762</td>
+</tr>
+<tr>
+<td>Naive Bayes</td>
+<td>76,93%</td>
+<td>78,1%</td>
+<td>0,820</td>
+<td>0,826</td>
+</tr>
+<tr>
+<td>Logistic Regression</td>
+<td>76,55%</td>
+<td>76,8%</td>
+<td>0,841</td>
+<td>0,838</td>
+</tr>
+</tbody>
+</table>
+<p>Hasil lengkap Auto Model:</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Classification Error</th>
+<th>AUC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Random Forest</td>
+<td><strong>21,1%</strong></td>
+<td>0,843</td>
+</tr>
+<tr>
+<td>Naive Bayes</td>
+<td>21,9%</td>
+<td>0,826</td>
+</tr>
+<tr>
+<td>Fast Large Margin</td>
+<td>22,1%</td>
+<td>0,830</td>
+</tr>
+<tr>
+<td>Decision Tree</td>
+<td>22,1%</td>
+<td>0,762</td>
+</tr>
+<tr>
+<td>Generalized Linear Model</td>
+<td>23,2%</td>
+<td>0,837</td>
+</tr>
+<tr>
+<td>Logistic Regression</td>
+<td>23,2%</td>
+<td>0,838</td>
+</tr>
+<tr>
+<td>Deep Learning</td>
+<td>23,7%</td>
+<td><strong>0,851</strong></td>
+</tr>
+<tr>
+<td>Gradient Boosted Trees</td>
+<td>24,1%</td>
+<td>0,826</td>
+</tr>
+<tr>
+<td>Support Vector Machine</td>
+<td>30,2%</td>
+<td>0,698</td>
+</tr>
+</tbody>
+</table>
+<p>Cara membacanya:</p>
+<ul>
+<li>Selisih antara Auto Model dan model buatan sendiri umumnya kecil. Sebagian berasal dari <strong>cara mengujinya</strong> yang berbeda, bukan hanya dari modelnya.</li>
+<li>Simpangan baku di Auto Model sekitar 3 sampai 6 poin, jadi beda 1 atau 2 poin belum berarti apa-apa.</li>
+<li>Gunakan Auto Model untuk menemukan kandidat dan baseline, lalu uji ulang kandidat itu dengan cara evaluasi yang Anda tentukan sendiri.</li>
+</ul>
+<h2 id="kesalahan-umum">Kesalahan umum<a class="headerlink" href="#kesalahan-umum" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Gejala</th>
+<th>Penyebab</th>
+<th>Cara mengatasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Galat sangat kecil, terlalu bagus</td>
+<td>Kolom bocor masih tercentang</td>
+<td>Periksa tiap kolom di <strong>Select Inputs</strong>, jangan hanya mengandalkan warna</td>
+</tr>
+<tr>
+<td>Angka tidak sama dengan proses buatan sendiri</td>
+<td>Cara validasinya berbeda</td>
+<td>Bandingkan dengan metode evaluasi yang sama</td>
+</tr>
+<tr>
+<td>Jumlah baris di confusion matrix lebih sedikit</td>
+<td>Hanya data hold-out yang dihitung, dan dua skor ekstrem dibuang</td>
+<td>Lihat <strong>Validate Model</strong> pada proses</td>
+</tr>
+<tr>
+<td>Tombol <strong>Open Process</strong> tidak aktif</td>
+<td>Belum memilih model</td>
+<td>Klik salah satu model dulu</td>
+</tr>
+<tr>
+<td>Auto Model lama</td>
+<td>Banyak model dengan optimasi otomatis</td>
+<td>Matikan model yang tidak diperlukan</td>
+</tr>
+</tbody>
+</table>
+<h2 id="latihan">Latihan<a class="headerlink" href="#latihan" title="Permanent link">&para;</a></h2>
+<p><strong>Latihan 1 (mudah).</strong> Dari hasil Auto Model, model mana yang galatnya paling kecil, dan model mana yang AUC-nya paling tinggi? Mengapa jawabannya bisa berbeda?</p>
+<p><strong>Latihan 2 (sedang).</strong> Di Turbo Prep, isi nilai kosong <code>Age</code> lalu buka prosesnya. Nilai apa yang dipakai, dan mengapa tabel hasilnya tidak boleh langsung dipakai untuk menilai model?</p>
+<p><strong>Latihan 3 (menantang).</strong> Jalankan Auto Model lagi dengan <code>Life Boat</code> tetap tercentang. Aktifkan hanya Naive Bayes, Generalized Linear Model, Logistic Regression, dan Decision Tree. Apa yang terjadi pada galatnya?</p>
+<h2 id="jawaban">Jawaban<a class="headerlink" href="#jawaban" title="Permanent link">&para;</a></h2>
+<details class="success">
+<summary>Jawaban Latihan 1</summary>
+<p>Galat terkecil: <strong>Random Forest</strong> (21,1%). AUC tertinggi: <strong>Deep Learning</strong> (0,851).</p>
+<p>Galat dihitung pada satu ambang keputusan, sedangkan AUC menilai urutan keyakinan model pada semua ambang. Pilih kriteria sesuai kebutuhan <strong>sebelum</strong> melihat hasilnya.</p>
+</details>
+<details class="success">
+<summary>Jawaban Latihan 2</summary>
+<p>Nilai yang dipakai adalah rata-rata <code>Age</code>, <strong>29,881</strong>. Rata-rata itu dihitung dari seluruh 1.309 baris. Jika tabel hasilnya lalu dibagi menjadi data latih dan uji, informasi data uji sudah ikut masuk ke data latih. Ini bentuk ringan data leakage (lihat <a href="../bab-16-optimasi-validasi/">Bab 16</a>).</p>
+</details>
+<details class="success">
+<summary>Jawaban Latihan 3</summary>
+<p><img alt="Auto Model dengan Life Boat tercentang" src="../../assets/images/bab-19/19-latihan-life-boat.png" /></p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Galat tanpa Life Boat</th>
+<th>Galat dengan Life Boat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Logistic Regression</td>
+<td>23,2%</td>
+<td><strong>2,9%</strong></td>
+</tr>
+<tr>
+<td>Generalized Linear Model</td>
+<td>23,2%</td>
+<td>3,2%</td>
+</tr>
+<tr>
+<td>Naive Bayes</td>
+<td>21,9%</td>
+<td>5,6%</td>
+</tr>
+<tr>
+<td>Decision Tree</td>
+<td>22,1%</td>
+<td>20,3%</td>
+</tr>
+</tbody>
+</table>
+<p>Skornya melonjak karena <code>Life Boat</code> hampir sama dengan jawabannya: penumpang yang punya nomor sekoci umumnya selamat. Saat memprediksi sebelum kejadian, kolom ini belum ada, jadi model itu tidak bisa dipakai. Auto Model hanya menandainya kuning; keputusan membuangnya tetap ada pada Anda.</p>
+</details>
+<h2 id="ringkasan">Ringkasan<a class="headerlink" href="#ringkasan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Turbo Prep</strong> membersihkan data dengan klik, dan <strong>Create Process</strong> mengubahnya menjadi operator.</li>
+<li><strong>Auto Model</strong> memberi baseline beberapa model dengan cepat.</li>
+<li><strong>Open Process</strong> menunjukkan cara Auto Model membagi dan menguji data.</li>
+<li>Periksa sendiri kolom masukannya; <code>Life Boat</code> membuat hasil tampak luar biasa tetapi palsu.</li>
+<li>Bandingkan model hanya dengan cara evaluasi yang sebanding.</li>
+</ul>
+<p>Di <a href="../bab-20-deployment-dokumentasi/">Bab 20</a>, Anda akan mempelajari deployment dan dokumentasi model.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Kembali ke atas
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../bab-18-time-series/" class="md-footer__link md-footer__link--prev" aria-label="Sebelumnya: Bab 18: Time Series">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Sebelumnya
+              </span>
+              <div class="md-ellipsis">
+                Bab 18: Time Series
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../bab-20-deployment-dokumentasi/" class="md-footer__link md-footer__link--next" aria-label="Selanjutnya: Bab 20: Deployment dan Dokumentasi">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Selanjutnya
+              </span>
+              <div class="md-ellipsis">
+                Bab 20: Deployment dan Dokumentasi
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.path", "navigation.footer", "navigation.top", "navigation.tracking", "toc.follow", "search.highlight", "search.suggest", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Tersalin ke clipboard", "clipboard.copy": "Salin ke clipboard", "search.result.more.one": "1 lagi di halaman ini", "search.result.more.other": "# lagi di halaman ini", "search.result.none": "Tidak ada dokumen yang sesuai", "search.result.one": "1 dokumen ditemukan", "search.result.other": "# dokumen ditemukan", "search.result.placeholder": "Ketik untuk mulai pencarian", "search.result.term.missing": "Tidak ada", "select.version": "Pilih versi"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+      
+        <script src="../../javascripts/mermaid-config.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
