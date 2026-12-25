@@ -235,4 +235,4 @@ Pilih lima aturan terkuat untuk rekomendasi. Tentukan sendiri kriterianya dan je
 - Aturan dengan support sangat kecil jangan dipercaya, walau confidence dan lift-nya tinggi.
 - Aturan menunjukkan kebersamaan, bukan sebab-akibat.
 
-Di Bab 13, Anda akan mempelajari metode ensemble.
+Di [Bab 13](bab-13-ensemble.md), Anda akan mempelajari metode ensemble.

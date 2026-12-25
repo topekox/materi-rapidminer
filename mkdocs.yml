@@ -59,6 +59,8 @@ nav:
       - "Bab 10: Regresi": bab/bab-10-regresi.md
       - "Bab 11: Clustering": bab/bab-11-clustering.md
       - "Bab 12: Association Rules": bab/bab-12-association-rules.md
+  - "Bagian 4: Praktisi":
+      - "Bab 13: Ensemble": bab/bab-13-ensemble.md
 
 # --- Plugins ----------------------------------------------------------------
 plugins:
