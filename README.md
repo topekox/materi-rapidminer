@@ -28,7 +28,8 @@ Situs dibangun dengan [MkDocs](https://www.mkdocs.org/) + [Material for MkDocs](
 | 4. Lanjutan | [Bab 16: Optimasi dan Validasi](docs/bab/bab-16-optimasi-validasi.md) | Tersedia, bagian SMOTE menyusul |
 | 4. Lanjutan | Bab 17: Text Mining | Menunggu extension Text Processing |
 | 4. Lanjutan | [Bab 18: Time Series](docs/bab/bab-18-time-series.md) | Tersedia |
-| 4. Lanjutan | Bab 19-20 | Direncanakan |
+| 4. Lanjutan | [Bab 19: Auto Model dan Turbo Prep](docs/bab/bab-19-auto-model-turbo-prep.md) | Tersedia |
+| 4. Lanjutan | Bab 20 | Direncanakan |
 | 5. Proyek Akhir | Churn, harga rumah, segmentasi pelanggan, keranjang belanja | Direncanakan |
 
 Materi ditulis dengan Rapidminer AI Studio Educational 2609 di macOS. Nama menu dan operator bisa berbeda pada versi lain.

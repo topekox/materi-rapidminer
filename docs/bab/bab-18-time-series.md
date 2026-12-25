@@ -235,4 +235,4 @@ Cara membacanya:
 - Periksa ramalannya, bukan hanya angka galat.
 - Latih ulang dengan seluruh data sebelum **Apply Forecast**.
 
-Di Bab 19, Anda akan mempelajari Auto Model dan Turbo Prep.
+Di [Bab 19](bab-19-auto-model-turbo-prep.md), Anda akan mempelajari Auto Model dan Turbo Prep.
