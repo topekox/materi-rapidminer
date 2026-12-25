@@ -33,7 +33,7 @@ Situs dibangun dengan [MkDocs](https://www.mkdocs.org/) + [Material for MkDocs](
 | 5. Proyek Akhir | [Proyek 1: Prediksi Churn Pelanggan](docs/proyek/proyek-01-churn.md) | Tersedia |
 | 5. Proyek Akhir | [Proyek 2: Prediksi Harga Rumah](docs/proyek/proyek-02-harga-rumah.md) | Tersedia |
 | 5. Proyek Akhir | [Proyek 3: Segmentasi Pelanggan](docs/proyek/proyek-03-segmentasi.md) | Tersedia |
-| 5. Proyek Akhir | Analisis keranjang belanja | Direncanakan |
+| 5. Proyek Akhir | [Proyek 4: Analisis Keranjang Belanja](docs/proyek/proyek-04-keranjang-belanja.md) | Tersedia |
 
 Materi ditulis dengan Rapidminer AI Studio Educational 2609 di macOS. Nama menu dan operator bisa berbeda pada versi lain.
 

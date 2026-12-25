@@ -71,6 +71,7 @@ nav:
       - "Proyek 1: Prediksi Churn Pelanggan": proyek/proyek-01-churn.md
       - "Proyek 2: Prediksi Harga Rumah": proyek/proyek-02-harga-rumah.md
       - "Proyek 3: Segmentasi Pelanggan": proyek/proyek-03-segmentasi.md
+      - "Proyek 4: Analisis Keranjang Belanja": proyek/proyek-04-keranjang-belanja.md
 
 # --- Plugins ----------------------------------------------------------------
 plugins:
