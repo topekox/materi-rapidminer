@@ -32,7 +32,8 @@ Situs dibangun dengan [MkDocs](https://www.mkdocs.org/) + [Material for MkDocs](
 | 4. Lanjutan | [Bab 20: Deployment dan Dokumentasi](docs/bab/bab-20-deployment-dokumentasi.md) | Tersedia |
 | 5. Proyek Akhir | [Proyek 1: Prediksi Churn Pelanggan](docs/proyek/proyek-01-churn.md) | Tersedia |
 | 5. Proyek Akhir | [Proyek 2: Prediksi Harga Rumah](docs/proyek/proyek-02-harga-rumah.md) | Tersedia |
-| 5. Proyek Akhir | Segmentasi pelanggan, keranjang belanja | Direncanakan |
+| 5. Proyek Akhir | [Proyek 3: Segmentasi Pelanggan](docs/proyek/proyek-03-segmentasi.md) | Tersedia |
+| 5. Proyek Akhir | Analisis keranjang belanja | Direncanakan |
 
 Materi ditulis dengan Rapidminer AI Studio Educational 2609 di macOS. Nama menu dan operator bisa berbeda pada versi lain.
 
