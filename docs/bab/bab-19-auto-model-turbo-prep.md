@@ -219,4 +219,4 @@ Cara membacanya:
 - Periksa sendiri kolom masukannya; `Life Boat` membuat hasil tampak luar biasa tetapi palsu.
 - Bandingkan model hanya dengan cara evaluasi yang sebanding.
 
-Di Bab 20, Anda akan mempelajari deployment dan dokumentasi model.
+Di [Bab 20](bab-20-deployment-dokumentasi.md), Anda akan mempelajari deployment dan dokumentasi model.

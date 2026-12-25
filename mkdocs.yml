@@ -66,6 +66,7 @@ nav:
       - "Bab 16: Optimasi dan Validasi": bab/bab-16-optimasi-validasi.md
       - "Bab 18: Time Series": bab/bab-18-time-series.md
       - "Bab 19: Auto Model dan Turbo Prep": bab/bab-19-auto-model-turbo-prep.md
+      - "Bab 20: Deployment dan Dokumentasi": bab/bab-20-deployment-dokumentasi.md
 
 # --- Plugins ----------------------------------------------------------------
 plugins:
