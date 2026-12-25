@@ -52,6 +52,7 @@ nav:
       - "Bab 4: Eksplorasi Data": bab/bab-04-eksplorasi-data.md
   - "Bagian 2: Persiapan Data":
       - "Bab 5: Pembersihan Data": bab/bab-05-pembersihan-data.md
+      - "Bab 6: Transformasi Data": bab/bab-06-transformasi-data.md
 
 # --- Plugins ----------------------------------------------------------------
 plugins:

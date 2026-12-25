@@ -302,4 +302,4 @@ Isi `Age` yang kosong memakai **Impute Missing Values** berisi **k-NN** (`k` = 5
 - **Remove Duplicates** dengan satu atribut bisa membuang data yang sah.
 - **Detect Outlier (Distances)** hanya menandai baris. Keputusan membuang tetap di tangan Anda.
 
-Di Bab 6, Anda akan menyaring, membuat atribut baru, dan menyamakan skala data.
+Di [Bab 6](bab-06-transformasi-data.md), Anda akan menyaring, membuat atribut baru, dan menyamakan skala data.
