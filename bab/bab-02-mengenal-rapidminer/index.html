@@ -1,0 +1,1628 @@
+
+<!doctype html>
+<html lang="id" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Materi pembelajaran RapidMiner untuk data mining dan machine learning.">
+      
+      
+      
+        <link rel="canonical" href="https://topekox.github.io/materi-rapidminer/bab/bab-02-mengenal-rapidminer/">
+      
+      
+        <link rel="prev" href="../bab-01-pengenalan-data-mining/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Bab 2: Mengenal RapidMiner - Materi RapidMiner</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#bab-2-mengenal-rapidminer" class="md-skip">
+          Lewati ke isi
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Materi RapidMiner" class="md-header__button md-logo" aria-label="Materi RapidMiner" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Materi RapidMiner
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Bab 2: Mengenal RapidMiner
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Theme: system (click for light)"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Theme: system (click for light)" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Theme: light (click for dark)"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Theme: light (click for dark)" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Theme: dark (click for system)"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Theme: dark (click for system)" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Cari" placeholder="Cari" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Cari">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Kosongkan" aria-label="Kosongkan" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Mempersiapkan pencarian
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigasi" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Materi RapidMiner" class="md-nav__button md-logo" aria-label="Materi RapidMiner" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Materi RapidMiner
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Beranda
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bagian 1: Pemula
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Bagian 1: Pemula
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-01-pengenalan-data-mining/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 1: Pengenalan Data Mining
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 2: Mengenal RapidMiner
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 2: Mengenal RapidMiner
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Daftar isi">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Daftar isi
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tujuan-pembelajaran" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tujuan pembelajaran
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#konsep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Konsep
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Konsep">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#apa-itu-rapidminer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Apa itu RapidMiner?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lima-panel-utama" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lima panel utama
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#views" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Views
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dua-repository-bawaan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dua repository bawaan
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#persiapan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Persiapan
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Persiapan">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#memasang-ai-studio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Memasang AI Studio
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#memeriksa-lisensi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Memeriksa lisensi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#langkah-detail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Langkah detail
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Langkah detail">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bagian-a-mengenali-antarmuka" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian A: Mengenali antarmuka
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bagian-b-menyusun-proses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian B: Menyusun proses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bagian-c-menyimpan-dan-menjalankan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian C: Menyimpan dan menjalankan
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bagian-d-mencari-operator-dan-membaca-help" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian D: Mencari operator dan membaca Help
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contoh-membaca-profil-data-iris" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contoh: Membaca profil data Iris
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kesalahan-umum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kesalahan umum
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#latihan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Latihan">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#latihan-1-mudah-profil-data-golf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan 1 (mudah): Profil data Golf
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#latihan-2-sedang-profil-data-sonar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan 2 (sedang): Profil data Sonar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#latihan-3-menantang-dua-hasil-dalam-satu-proses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan 3 (menantang): Dua hasil dalam satu proses
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jawaban" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jawaban
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ringkasan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ringkasan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Daftar isi">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Daftar isi
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tujuan-pembelajaran" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tujuan pembelajaran
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#konsep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Konsep
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Konsep">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#apa-itu-rapidminer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Apa itu RapidMiner?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lima-panel-utama" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lima panel utama
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#views" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Views
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dua-repository-bawaan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dua repository bawaan
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#persiapan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Persiapan
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Persiapan">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#memasang-ai-studio" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Memasang AI Studio
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#memeriksa-lisensi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Memeriksa lisensi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#langkah-detail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Langkah detail
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Langkah detail">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bagian-a-mengenali-antarmuka" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian A: Mengenali antarmuka
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bagian-b-menyusun-proses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian B: Menyusun proses
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bagian-c-menyimpan-dan-menjalankan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian C: Menyimpan dan menjalankan
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bagian-d-mencari-operator-dan-membaca-help" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian D: Mencari operator dan membaca Help
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contoh-membaca-profil-data-iris" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contoh: Membaca profil data Iris
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kesalahan-umum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kesalahan umum
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#latihan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Latihan">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#latihan-1-mudah-profil-data-golf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan 1 (mudah): Profil data Golf
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#latihan-2-sedang-profil-data-sonar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan 2 (sedang): Profil data Sonar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#latihan-3-menantang-dua-hasil-dalam-satu-proses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan 3 (menantang): Dua hasil dalam satu proses
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jawaban" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jawaban
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ringkasan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ringkasan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigasi" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Beranda
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../bab-01-pengenalan-data-mining/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Bagian 1: Pemula
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="bab-2-mengenal-rapidminer">Bab 2: Mengenal RapidMiner<a class="headerlink" href="#bab-2-mengenal-rapidminer" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Versi yang dipakai</p>
+<p>Langkah dan screenshot di bab ini diambil dari <strong>Rapidminer AI Studio Educational 2609</strong> di macOS. Nama menu, letak panel, dan jumlah operator bisa berbeda pada versi lain.</p>
+</div>
+<h2 id="tujuan-pembelajaran">Tujuan pembelajaran<a class="headerlink" href="#tujuan-pembelajaran" title="Permanent link">&para;</a></h2>
+<p>Setelah menyelesaikan bab ini, Anda dapat:</p>
+<ol>
+<li>memasang AI Studio dan memeriksa lisensi yang aktif;</li>
+<li>menyebutkan fungsi panel Repository, Operators, Process, Parameters, dan Help;</li>
+<li>membuat proses dengan menarik data ke kanvas dan menyambungkan port;</li>
+<li>menyimpan dan menjalankan proses;</li>
+<li>membaca jumlah baris, atribut, dan kelas dari Results View.</li>
+</ol>
+<h2 id="konsep">Konsep<a class="headerlink" href="#konsep" title="Permanent link">&para;</a></h2>
+<h3 id="apa-itu-rapidminer">Apa itu RapidMiner?<a class="headerlink" href="#apa-itu-rapidminer" title="Permanent link">&para;</a></h3>
+<p><strong>RapidMiner</strong> adalah aplikasi untuk mengolah data dan membuat model tanpa harus menulis kode. Aplikasi desktopnya dulu bernama <em>RapidMiner Studio</em>, dan kini dikenal sebagai <em>AI Studio</em>. Di materi ini kita menyebutnya <strong>AI Studio</strong>.</p>
+<p>Pekerjaan disusun seperti jalur perakitan di pabrik: bahan masuk, melewati beberapa mesin, lalu keluar sebagai hasil.</p>
+<table>
+<thead>
+<tr>
+<th>Istilah</th>
+<th>Arti</th>
+<th>Perumpamaan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Operator</strong></td>
+<td>Kotak yang mengerjakan satu tugas, misalnya mengambil data</td>
+<td>Satu mesin</td>
+</tr>
+<tr>
+<td><strong>Port</strong></td>
+<td>Titik masuk atau keluar data pada operator</td>
+<td>Lubang masuk dan keluar mesin</td>
+</tr>
+<tr>
+<td><strong>Koneksi</strong></td>
+<td>Garis yang menghubungkan dua port</td>
+<td>Ban berjalan</td>
+</tr>
+<tr>
+<td><strong>Parameter</strong></td>
+<td>Pengaturan sebuah operator</td>
+<td>Tombol pengatur mesin</td>
+</tr>
+<tr>
+<td><strong>Process</strong></td>
+<td>Rangkaian operator yang saling tersambung</td>
+<td>Seluruh jalur perakitan</td>
+</tr>
+<tr>
+<td><strong>Repository</strong></td>
+<td>Tempat menyimpan data, proses, dan hasil</td>
+<td>Gudang</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid"><code>flowchart LR
+    A["Repository: data Iris"] --&gt; B["Operator: Retrieve Iris"]
+    B -- "out ke res" --&gt; C["Results: tabel dan statistik"]</code></pre>
+<h3 id="lima-panel-utama">Lima panel utama<a class="headerlink" href="#lima-panel-utama" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Panel</th>
+<th>Letak bawaan</th>
+<th>Fungsi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Repository</strong></td>
+<td>Kiri atas</td>
+<td>Membuka data dan proses</td>
+</tr>
+<tr>
+<td><strong>Operators</strong></td>
+<td>Kiri bawah</td>
+<td>Mencari operator berdasarkan kategori atau nama</td>
+</tr>
+<tr>
+<td><strong>Process</strong></td>
+<td>Tengah</td>
+<td>Kanvas untuk menyusun proses</td>
+</tr>
+<tr>
+<td><strong>Parameters</strong></td>
+<td>Kanan atas</td>
+<td>Mengatur operator yang sedang dipilih</td>
+</tr>
+<tr>
+<td><strong>Help</strong></td>
+<td>Kanan bawah</td>
+<td>Menjelaskan operator yang sedang dipilih</td>
+</tr>
+</tbody>
+</table>
+<p>Isi panel <strong>Parameters</strong> dan <strong>Help</strong> berubah mengikuti operator yang Anda pilih. Jika tidak ada operator yang dipilih, yang tampil adalah pengaturan proses secara keseluruhan.</p>
+<h3 id="views">Views<a class="headerlink" href="#views" title="Permanent link">&para;</a></h3>
+<p>Deretan tombol <strong>Views</strong> di bagian atas mengganti tampilan kerja:</p>
+<table>
+<thead>
+<tr>
+<th>View</th>
+<th>Kegunaan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Design</strong></td>
+<td>Menyusun proses</td>
+</tr>
+<tr>
+<td><strong>Results</strong></td>
+<td>Melihat hasil</td>
+</tr>
+<tr>
+<td><strong>Turbo Prep</strong></td>
+<td>Menyiapkan data secara visual (Bab 19)</td>
+</tr>
+<tr>
+<td><strong>Auto Model</strong></td>
+<td>Membuat model secara otomatis (Bab 19)</td>
+</tr>
+<tr>
+<td><strong>Interactive Analysis</strong></td>
+<td>Analisis interaktif, tidak dibahas di bab ini</td>
+</tr>
+</tbody>
+</table>
+<h3 id="dua-repository-bawaan">Dua repository bawaan<a class="headerlink" href="#dua-repository-bawaan" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Samples:</strong> data dan proses contoh. Isinya hanya bisa dibaca.</li>
+<li><strong>Local Repository:</strong> tempat menyimpan pekerjaan Anda di komputer sendiri. Di dalamnya tersedia folder <code>Connections</code>, <code>data</code>, dan <code>processes</code>.</li>
+</ul>
+<p>Alamat di repository ditulis dengan dua garis miring, misalnya <code>//Samples/data/Iris</code>.</p>
+<h2 id="persiapan">Persiapan<a class="headerlink" href="#persiapan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Dataset:</strong> <code>Iris</code>, <code>Golf</code>, dan <code>Sonar</code> dari <code>//Samples/data/</code>.</li>
+<li><strong>Extension:</strong> tidak ada.</li>
+<li><strong>Bab prasyarat:</strong> <a href="../bab-01-pengenalan-data-mining/">Bab 1</a>, terutama istilah example, atribut, dan label.</li>
+</ul>
+<h3 id="memasang-ai-studio">Memasang AI Studio<a class="headerlink" href="#memasang-ai-studio" title="Permanent link">&para;</a></h3>
+<div class="admonition warning">
+<p class="admonition-title">Belum diverifikasi</p>
+<p>Langkah pemasangan ini ringkasan umum, bukan hasil pemasangan ulang pada versi 2609. Ikuti <a href="https://docs.rapidminer.com/latest/studio/installation">dokumentasi instalasi resmi</a> jika tampilannya berbeda.</p>
+</div>
+<ol>
+<li>Buat atau masuk ke akun RapidMiner, lalu unduh pemasang yang sesuai dengan sistem operasi Anda.</li>
+<li>Pasang aplikasinya:<ul>
+<li><strong>Windows:</strong> jalankan berkas pemasang dan ikuti petunjuknya.</li>
+<li><strong>macOS:</strong> buka berkas unduhan, lalu tarik ikon AI Studio ke folder <strong>Applications</strong>.</li>
+</ul>
+</li>
+<li>Buka aplikasinya dan masuk dengan akun Anda agar lisensinya dikenali.</li>
+</ol>
+<p>Sebagai gambaran, <a href="https://docs.rapidminer.com/10.3/studio/installation/system-requirements.html">persyaratan sistem versi 10.3</a> menyarankan prosesor quad-core, RAM 16 GB, dan ruang kosong lebih dari 100 GB. Angka untuk versi 2609 belum diverifikasi.</p>
+<h3 id="memeriksa-lisensi">Memeriksa lisensi<a class="headerlink" href="#memeriksa-lisensi" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Buka menu <strong>Settings</strong>, lalu pilih <strong>Manage Licenses...</strong>.</li>
+<li>Baca bagian <strong>Active Licenses</strong>. Di sana tertulis jenis lisensi, batas pemakaian, nama pemegang, dan masa berlaku.</li>
+<li>Klik <strong>Close</strong>.</li>
+</ol>
+<p>Pada lisensi <strong>Educational</strong> yang dipakai untuk materi ini tertulis <em>Unlimited data rows</em> dan <em>Unlimited logical processor(s)</em>. Lisensi lain bisa memiliki batas berbeda, jadi periksa milik Anda.</p>
+<p>Jika lisensi Anda belum muncul, jendela yang sama menyediakan dua tombol:</p>
+<ul>
+<li><strong>Sync licenses from your account:</strong> mengambil lisensi dari akun Anda.</li>
+<li><strong>Enter License:</strong> memasukkan kunci lisensi secara manual.</li>
+</ul>
+<div class="admonition example">
+<p class="admonition-title">Screenshot sengaja tidak ditampilkan</p>
+<p>Jendela <strong>Manage Licenses</strong> memuat nama pemegang lisensi. Berhati-hatilah juga saat membagikan tangkapan layar jendela ini.</p>
+</div>
+<h2 id="langkah-detail">Langkah detail<a class="headerlink" href="#langkah-detail" title="Permanent link">&para;</a></h2>
+<p>Anda akan membuat proses pertama: mengambil data Iris dan menampilkannya.</p>
+<h3 id="bagian-a-mengenali-antarmuka">Bagian A: Mengenali antarmuka<a class="headerlink" href="#bagian-a-mengenali-antarmuka" title="Permanent link">&para;</a></h3>
+<p><strong>Langkah 1.</strong> Buka AI Studio dan pastikan <strong>Design</strong> aktif pada deretan <em>Views</em>.</p>
+<p><img alt="Design View dengan panel Repository, Operators, Process, Parameters, dan Help" src="../../assets/images/bab-02/01-antarmuka-design.png" /></p>
+<p>Cocokkan kelima panel dengan tabel di bagian Konsep. Pada kanvas <strong>Process</strong> terdapat dua port bawaan:</p>
+<ul>
+<li><code>inp</code> di kiri, yaitu masukan untuk seluruh proses. Port ini tidak dipakai di bab ini.</li>
+<li><code>res</code> di kanan, singkatan dari <em>result</em>. Apa pun yang disambungkan ke sini akan tampil di Results View.</li>
+</ul>
+<h3 id="bagian-b-menyusun-proses">Bagian B: Menyusun proses<a class="headerlink" href="#bagian-b-menyusun-proses" title="Permanent link">&para;</a></h3>
+<p><strong>Langkah 2.</strong> Pada panel <strong>Repository</strong>, buka <strong>Samples</strong>, lalu <strong>data</strong>.</p>
+<p><strong>Langkah 3.</strong> Tarik <strong>Iris</strong> ke kanvas <strong>Process</strong>, lalu lepaskan.</p>
+<p><img alt="Operator Retrieve Iris berada di kanvas dan panel Parameters menampilkan repository entry" src="../../assets/images/bab-02/03-retrieve-iris.png" /></p>
+<p>Muncul operator bernama <strong>Retrieve Iris</strong>. Perhatikan tiga hal:</p>
+<ul>
+<li>Panel <strong>Parameters</strong> menampilkan <code>repository entry</code> bernilai <code>//Samples/data/Iris</code>. Inilah alamat data yang diambil.</li>
+<li>Panel <strong>Help</strong> menampilkan penjelasan operator <strong>Retrieve</strong>.</li>
+<li>Judul jendela berubah menjadi <code>&lt;new process*&gt;</code>. Tanda <code>*</code> berarti ada perubahan yang belum disimpan.</li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Tarik, jangan klik dua kali</p>
+<p>Klik dua kali pada dataset akan langsung membukanya di Results View, seperti di Bab 1, tanpa membuat operator. Untuk menyusun proses, <strong>tarik</strong> datanya ke kanvas.</p>
+</div>
+<p><strong>Langkah 4.</strong> Tarik garis dari port <code>out</code> pada <strong>Retrieve Iris</strong> ke port <code>res</code> di tepi kanan kanvas.</p>
+<p><img alt="Port out pada Retrieve Iris tersambung ke port res" src="../../assets/images/bab-02/04-port-tersambung.png" /></p>
+<p>Setelah tersambung, muncul port <code>res</code> kedua di bawahnya. Port cadangan ini dipakai jika Anda ingin menampilkan lebih dari satu hasil.</p>
+<p><strong>Langkah 5.</strong> Arahkan kursor ke port <code>res</code> yang tersambung dan tunggu sebentar.</p>
+<p><img alt="Metadata port berisi jumlah example 150 dan enam atribut beserta tipe dan jumlah missing value" src="../../assets/images/bab-02/05-metadata-port.png" /></p>
+<p>Kotak ini berisi <strong>metadata</strong>, yaitu keterangan tentang data: 150 example dan 6 atribut. Metadata sudah bisa dibaca <strong>sebelum</strong> proses dijalankan, sehingga berguna untuk memeriksa apakah data yang mengalir sudah sesuai.</p>
+<h3 id="bagian-c-menyimpan-dan-menjalankan">Bagian C: Menyimpan dan menjalankan<a class="headerlink" href="#bagian-c-menyimpan-dan-menjalankan" title="Permanent link">&para;</a></h3>
+<p><strong>Langkah 6.</strong> Buka menu <strong>File</strong>, lalu pilih <strong>Save Process as...</strong>.</p>
+<p><strong>Langkah 7.</strong> Buka <strong>Local Repository</strong>, lalu klik folder <strong>processes</strong>.</p>
+<p><strong>Langkah 8.</strong> Isi <strong>Name</strong> dengan <code>bab-02-iris</code>.</p>
+<p><img alt="Jendela Repository Browser dengan folder processes terpilih dan nama bab-02-iris" src="../../assets/images/bab-02/06-simpan-proses.png" /></p>
+<p><strong>Langkah 9.</strong> Pastikan baris <strong>Location</strong> menunjukkan <code>//Local Repository/processes/bab-02-iris</code>, lalu klik <strong>OK</strong>.</p>
+<p><img alt="Judul jendela menampilkan lokasi proses yang sudah tersimpan" src="../../assets/images/bab-02/07-proses-tersimpan.png" /></p>
+<p>Judul jendela kini menampilkan lokasi proses dan tanda <code>*</code> hilang. Artinya, semua perubahan sudah tersimpan.</p>
+<p><strong>Langkah 10.</strong> Klik tombol <strong>Run</strong> (segitiga biru) pada toolbar.</p>
+<p><img alt="Results View menampilkan 150 example data Iris" src="../../assets/images/bab-02/08-hasil-data-iris.png" /></p>
+<p>AI Studio berpindah ke <strong>Results</strong> dan membuka tab <strong>ExampleSet (Retrieve Iris)</strong>. Baca keterangan di bawah tabel: <code>ExampleSet (150 examples, 2 special attributes, 4 regular attributes)</code>.</p>
+<p><strong>Langkah 11.</strong> Klik <strong>Statistics</strong> di sisi kiri.</p>
+<p><strong>Langkah 12.</strong> Klik panah di kiri atribut <strong>label</strong> untuk membuka rinciannya.</p>
+<p><img alt="Statistik Iris dengan rincian label yang terdiri atas tiga kelas berjumlah sama" src="../../assets/images/bab-02/09-statistik-iris.png" /></p>
+<p>Ketiga batang pada grafik sama tinggi. Setiap spesies memiliki 50 example.</p>
+<h3 id="bagian-d-mencari-operator-dan-membaca-help">Bagian D: Mencari operator dan membaca Help<a class="headerlink" href="#bagian-d-mencari-operator-dan-membaca-help" title="Permanent link">&para;</a></h3>
+<p><strong>Langkah 13.</strong> Klik <strong>Design</strong> untuk kembali ke kanvas. Tanda centang hijau pada <strong>Retrieve Iris</strong> menunjukkan operator itu sudah selesai dijalankan.</p>
+<p><strong>Langkah 14.</strong> Pada panel <strong>Operators</strong>, ketik <code>decision tree</code> di kotak pencarian, lalu tekan <span class="keys"><kbd class="key-enter">Enter</kbd></span>.</p>
+<p><strong>Langkah 15.</strong> Klik sekali <strong>Decision Tree</strong> pada hasil pencarian.</p>
+<p><img alt="Hasil pencarian decision tree di panel Operators dan penjelasannya di panel Help" src="../../assets/images/bab-02/02-cari-operator.png" /></p>
+<p>Panel <strong>Help</strong> menampilkan penjelasan operator tersebut:</p>
+<table>
+<thead>
+<tr>
+<th>Bagian</th>
+<th>Isi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tags</strong></td>
+<td>Kata kunci, misalnya <em>Classification</em> dan <em>Regression</em></td>
+</tr>
+<tr>
+<td><strong>Synopsis</strong></td>
+<td>Ringkasan fungsi dalam satu atau dua kalimat</td>
+</tr>
+<tr>
+<td><strong>Jump to Tutorial Process</strong></td>
+<td>Tautan ke proses contoh</td>
+</tr>
+<tr>
+<td><strong>Description</strong></td>
+<td>Penjelasan lengkap</td>
+</tr>
+</tbody>
+</table>
+<p>Dari <em>Synopsis</em> terlihat bahwa Decision Tree dapat dipakai untuk klasifikasi dan regresi, dua istilah yang sudah Anda pelajari di Bab 1. Operatornya belum perlu ditambahkan ke kanvas.</p>
+<p><strong>Langkah 16.</strong> Klik tanda silang di kotak pencarian untuk menampilkan kembali semua kategori.</p>
+<h2 id="contoh-membaca-profil-data-iris">Contoh: Membaca profil data Iris<a class="headerlink" href="#contoh-membaca-profil-data-iris" title="Permanent link">&para;</a></h2>
+<p>Kasus: Anda menerima data bunga dari rekan kerja dan perlu menjelaskannya secara singkat sebelum dianalisis.</p>
+<pre class="mermaid"><code>flowchart LR
+    A["Retrieve Iris"] -- "out ke res" --&gt; B["Results"]
+    B --&gt; C["Data: 150 baris"]
+    B --&gt; D["Statistics: tipe, rentang, kelas"]</code></pre>
+<p>Hasil dari proses <code>bab-02-iris</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Pertanyaan</th>
+<th>Jawaban</th>
+<th>Dilihat dari</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Berapa baris?</td>
+<td>150</td>
+<td>Keterangan di bawah tabel</td>
+</tr>
+<tr>
+<td>Berapa atribut reguler?</td>
+<td>4: <code>a1</code>, <code>a2</code>, <code>a3</code>, <code>a4</code></td>
+<td>Keterangan di bawah tabel</td>
+</tr>
+<tr>
+<td>Berapa special attribute?</td>
+<td>2: <code>id</code> dan <code>label</code></td>
+<td>Warna kolom biru dan hijau</td>
+</tr>
+<tr>
+<td>Berapa kelas?</td>
+<td>3: Iris-setosa, Iris-versicolor, Iris-virginica</td>
+<td>Statistics, atribut <code>label</code></td>
+</tr>
+<tr>
+<td>Berapa isi tiap kelas?</td>
+<td>Masing-masing 50</td>
+<td>Statistics, atribut <code>label</code></td>
+</tr>
+<tr>
+<td>Ada missing value?</td>
+<td>Tidak ada</td>
+<td>Statistics, kolom <em>Missing</em></td>
+</tr>
+</tbody>
+</table>
+<p>Rentang nilai tiap atribut:</p>
+<table>
+<thead>
+<tr>
+<th>Atribut</th>
+<th>Min</th>
+<th>Max</th>
+<th>Average</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a1</code></td>
+<td>4,300</td>
+<td>7,900</td>
+<td>5,843</td>
+</tr>
+<tr>
+<td><code>a2</code></td>
+<td>2</td>
+<td>4,400</td>
+<td>3,054</td>
+</tr>
+<tr>
+<td><code>a3</code></td>
+<td>1</td>
+<td>6,900</td>
+<td>3,759</td>
+</tr>
+<tr>
+<td><code>a4</code></td>
+<td>0,100</td>
+<td>2,500</td>
+<td>1,199</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cara membacanya:</strong></p>
+<ul>
+<li><strong>Kelasnya seimbang.</strong> Jika kita selalu menebak satu spesies, tebakan benar hanya 50 dari 150, atau sekitar 33,3%. Itulah baseline-nya.</li>
+<li><strong><code>a3</code> paling lebar rentangnya</strong>, dari 1 sampai 6,9. Ini petunjuk awal bahwa <code>a3</code> mungkin membedakan spesies. Dugaan ini diperiksa di Bab 4.</li>
+<li><strong>Metadata menyebut 6 atribut, sedangkan tabel menyebut 4 atribut reguler.</strong> Keduanya benar, karena 6 = 4 atribut reguler + 2 special attribute.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Arti a1 sampai a4</p>
+<p>Dataset contoh ini tidak menyertakan nama asli atributnya. Pada data Iris yang umum dikenal, urutannya adalah panjang sepal, lebar sepal, panjang petal, dan lebar petal, dalam sentimeter.</p>
+</div>
+<h2 id="kesalahan-umum">Kesalahan umum<a class="headerlink" href="#kesalahan-umum" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Masalah</th>
+<th>Penyebab</th>
+<th>Cara mengatasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data terbuka di Results, tetapi kanvas tetap kosong</td>
+<td>Dataset diklik dua kali</td>
+<td>Kembali ke <strong>Design</strong>, lalu tarik dataset ke kanvas</td>
+</tr>
+<tr>
+<td>Data tidak tampil di Results setelah <strong>Run</strong></td>
+<td>Port <code>out</code> belum tersambung ke <code>res</code></td>
+<td>Sambungkan <code>out</code> ke <code>res</code>, lalu jalankan lagi</td>
+</tr>
+<tr>
+<td>Tidak bisa menyimpan ke <strong>Samples</strong></td>
+<td>Folder contoh hanya bisa dibaca</td>
+<td>Simpan ke <strong>Local Repository</strong></td>
+</tr>
+<tr>
+<td>Hasil pencarian operator tidak muncul</td>
+<td>Pencarian belum dijalankan</td>
+<td>Tekan <span class="keys"><kbd class="key-enter">Enter</kbd></span> setelah mengetik</td>
+</tr>
+<tr>
+<td>Panel Parameters menampilkan pengaturan yang tidak dikenal</td>
+<td>Operator belum dipilih</td>
+<td>Klik operator di kanvas terlebih dahulu</td>
+</tr>
+<tr>
+<td>Panel hilang</td>
+<td>Panel tertutup</td>
+<td>Buka menu <strong>View</strong>, lalu <strong>Show Panel</strong>, dan pilih nama panelnya</td>
+</tr>
+<tr>
+<td>Susunan panel berantakan</td>
+<td>Panel tergeser</td>
+<td>Buka menu <strong>View</strong>, lalu <strong>Restore Default View</strong></td>
+</tr>
+<tr>
+<td>Ada tanda <code>*</code> pada judul jendela</td>
+<td>Perubahan belum disimpan</td>
+<td>Pilih <strong>File</strong>, lalu <strong>Save Process</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="latihan">Latihan<a class="headerlink" href="#latihan" title="Permanent link">&para;</a></h2>
+<h3 id="latihan-1-mudah-profil-data-golf">Latihan 1 (mudah): Profil data Golf<a class="headerlink" href="#latihan-1-mudah-profil-data-golf" title="Permanent link">&para;</a></h3>
+<p>Buat proses baru yang mengambil <code>//Samples/data/Golf</code>, sambungkan ke <code>res</code>, lalu jalankan. Jawab:</p>
+<ol>
+<li>Berapa jumlah example dan atribut regulernya?</li>
+<li>Atribut mana yang menjadi label, dan berapa isi tiap kelasnya?</li>
+<li>Berapa rata-rata <code>Temperature</code>?</li>
+</ol>
+<h3 id="latihan-2-sedang-profil-data-sonar">Latihan 2 (sedang): Profil data Sonar<a class="headerlink" href="#latihan-2-sedang-profil-data-sonar" title="Permanent link">&para;</a></h3>
+<p>Ulangi untuk <code>//Samples/data/Sonar</code> dan simpan prosesnya sebagai <code>bab-02-sonar</code>. Jawab:</p>
+<ol>
+<li>Berapa jumlah example, atribut reguler, dan kelasnya?</li>
+<li>Berapa baseline-nya jika kita selalu menebak kelas terbanyak?</li>
+<li>Metadata pada port akan menyebut berapa atribut? Mengapa angkanya berbeda dari jumlah atribut reguler?</li>
+</ol>
+<h3 id="latihan-3-menantang-dua-hasil-dalam-satu-proses">Latihan 3 (menantang): Dua hasil dalam satu proses<a class="headerlink" href="#latihan-3-menantang-dua-hasil-dalam-satu-proses" title="Permanent link">&para;</a></h3>
+<p>Buat satu proses yang menampilkan <code>Iris</code> <strong>dan</strong> <code>Golf</code> sekaligus dalam sekali <strong>Run</strong>. Jelaskan operator yang dipakai, port yang disambungkan, dan hasil yang Anda harapkan. Gunakan juga panel <strong>Help</strong> untuk mencari tahu fungsi operator <strong>Filter Examples</strong>.</p>
+<h2 id="jawaban">Jawaban<a class="headerlink" href="#jawaban" title="Permanent link">&para;</a></h2>
+<details class="success">
+<summary>Jawaban Latihan 1</summary>
+<p><strong>Langkah:</strong></p>
+<ol>
+<li>Pilih <strong>File</strong>, lalu <strong>New Process</strong>.</li>
+<li>Tarik <strong>Golf</strong> dari <code>//Samples/data/</code> ke kanvas.</li>
+<li>Sambungkan <code>out</code> pada <strong>Retrieve Golf</strong> ke <code>res</code>.</li>
+<li>Klik <strong>Run</strong>, lalu buka <strong>Statistics</strong>.</li>
+</ol>
+<p><img alt="Statistik Golf dengan Play sebagai label dan empat atribut reguler" src="../../assets/images/bab-02/10-statistik-golf.png" /></p>
+<p><strong>Hasil:</strong></p>
+<ol>
+<li>Ada <strong>14 example</strong> dan <strong>4 atribut reguler</strong>: <code>Outlook</code>, <code>Temperature</code>, <code>Humidity</code>, dan <code>Wind</code>.</li>
+<li>Labelnya <strong><code>Play</code></strong>, dengan <code>yes</code> sebanyak 9 dan <code>no</code> sebanyak 5.</li>
+<li>Rata-rata <code>Temperature</code> adalah <strong>73,571</strong>.</li>
+</ol>
+<p>Screenshot di atas diambil dengan membuka dataset langsung dari Repository, sehingga nama tabnya <code>ExampleSet (//Samples/data/Golf)</code>. Jika dijalankan lewat proses, nama tabnya mengikuti nama operator, tetapi angkanya sama karena datanya sama.</p>
+</details>
+<details class="success">
+<summary>Jawaban Latihan 2</summary>
+<p><strong>Langkah:</strong> sama seperti Latihan 1 dengan data <strong>Sonar</strong>. Simpan lewat <strong>File</strong>, lalu <strong>Save Process as...</strong>, di folder <code>processes</code> dengan nama <code>bab-02-sonar</code>.</p>
+<p><img alt="Statistik Sonar dengan class sebagai label dan 60 atribut reguler" src="../../assets/images/bab-02/11-statistik-sonar.png" /></p>
+<p><strong>Hasil:</strong></p>
+<ol>
+<li>Ada <strong>208 example</strong>, <strong>60 atribut reguler</strong>, dan <strong>2 kelas</strong>: <code>Mine</code> sebanyak 111 dan <code>Rock</code> sebanyak 97.</li>
+<li>Kelas terbanyak adalah <code>Mine</code>, jadi baseline-nya 111 / 208 ≈ <strong>53,4%</strong>.</li>
+<li>Metadata menghitung semua atribut, termasuk label: 60 + 1 = <strong>61</strong>. Angka yang sama terlihat pada tulisan <em>Filter (61 / 61 attributes)</em> di Statistics.</li>
+</ol>
+</details>
+<details class="success">
+<summary>Jawaban Latihan 3</summary>
+<p><strong>Langkah:</strong></p>
+<ol>
+<li>Pilih <strong>File</strong>, lalu <strong>New Process</strong>.</li>
+<li>Tarik <strong>Iris</strong> dan <strong>Golf</strong> ke kanvas. Muncul dua operator, <strong>Retrieve Iris</strong> dan <strong>Retrieve Golf</strong>.</li>
+<li>Sambungkan <code>out</code> pada <strong>Retrieve Iris</strong> ke port <code>res</code> pertama.</li>
+<li>Sambungkan <code>out</code> pada <strong>Retrieve Golf</strong> ke port <code>res</code> kedua, yang muncul setelah port pertama terpakai.</li>
+<li>Klik <strong>Run</strong>.</li>
+</ol>
+<pre class="mermaid"><code>flowchart LR
+    A["Retrieve Iris"] -- "out" --&gt; C["res pertama"]
+    B["Retrieve Golf"] -- "out" --&gt; D["res kedua"]</code></pre>
+<p><strong>Hasil yang diharapkan (belum diverifikasi):</strong> Results View membuka dua tab, satu berisi 150 example Iris dan satu lagi 14 example Golf. Kedua operator tidak saling tersambung karena datanya memang tidak berhubungan.</p>
+<p><strong>Filter Examples:</strong> ketik namanya di panel <strong>Operators</strong>, tekan <span class="keys"><kbd class="key-enter">Enter</kbd></span>, lalu klik hasilnya dan baca <em>Synopsis</em> di panel <strong>Help</strong>. Operator ini memilih baris yang memenuhi syarat tertentu, dan dipraktikkan di Bab 6.</p>
+</details>
+<h2 id="ringkasan">Ringkasan<a class="headerlink" href="#ringkasan" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Proses di AI Studio tersusun dari operator yang dihubungkan lewat port.</li>
+<li><strong>Repository</strong> menyimpan data, <strong>Operators</strong> menyediakan alat, <strong>Process</strong> menjadi kanvas, <strong>Parameters</strong> untuk pengaturan, dan <strong>Help</strong> untuk penjelasan.</li>
+<li>Menarik dataset ke kanvas membuat operator <strong>Retrieve</strong>, sedangkan klik dua kali hanya membuka datanya.</li>
+<li>Hasil tampil di Results jika tersambung ke port <code>res</code>.</li>
+<li>Metadata memungkinkan Anda memeriksa data sebelum proses dijalankan.</li>
+<li>Data Iris berisi 150 example, 4 atribut reguler, dan 3 kelas yang masing-masing berjumlah 50.</li>
+</ul>
+<p>Di Bab 3, Anda akan mengimpor data sendiri dari Excel dan mengatur role atributnya.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Kembali ke atas
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../bab-01-pengenalan-data-mining/" class="md-footer__link md-footer__link--prev" aria-label="Sebelumnya: Bab 1: Pengenalan Data Mining">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Sebelumnya
+              </span>
+              <div class="md-ellipsis">
+                Bab 1: Pengenalan Data Mining
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.indexes", "navigation.path", "navigation.footer", "navigation.top", "navigation.tracking", "toc.follow", "search.highlight", "search.suggest", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Tersalin ke clipboard", "clipboard.copy": "Salin ke clipboard", "search.result.more.one": "1 lagi di halaman ini", "search.result.more.other": "# lagi di halaman ini", "search.result.none": "Tidak ada dokumen yang sesuai", "search.result.one": "1 dokumen ditemukan", "search.result.other": "# dokumen ditemukan", "search.result.placeholder": "Ketik untuk mulai pencarian", "search.result.term.missing": "Tidak ada", "select.version": "Pilih versi"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+      
+        <script src="../../javascripts/mermaid-config.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

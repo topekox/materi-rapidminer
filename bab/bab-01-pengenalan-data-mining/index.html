@@ -1,0 +1,1867 @@
+
+<!doctype html>
+<html lang="id" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Materi pembelajaran RapidMiner untuk data mining dan machine learning.">
+      
+      
+      
+        <link rel="canonical" href="https://topekox.github.io/materi-rapidminer/bab/bab-01-pengenalan-data-mining/">
+      
+      
+        <link rel="prev" href="../..">
+      
+      
+        <link rel="next" href="../bab-02-mengenal-rapidminer/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Bab 1: Pengenalan Data Mining - Materi RapidMiner</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#bab-1-pengenalan-data-mining" class="md-skip">
+          Lewati ke isi
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Materi RapidMiner" class="md-header__button md-logo" aria-label="Materi RapidMiner" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Materi RapidMiner
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Bab 1: Pengenalan Data Mining
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Theme: system (click for light)"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Theme: system (click for light)" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Theme: light (click for dark)"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Theme: light (click for dark)" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Theme: dark (click for system)"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Theme: dark (click for system)" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Cari" placeholder="Cari" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Cari">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Kosongkan" aria-label="Kosongkan" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Mempersiapkan pencarian
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigasi" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Materi RapidMiner" class="md-nav__button md-logo" aria-label="Materi RapidMiner" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Materi RapidMiner
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Beranda
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bagian 1: Pemula
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Bagian 1: Pemula
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 1: Pengenalan Data Mining
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 1: Pengenalan Data Mining
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Daftar isi">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Daftar isi
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tujuan-pembelajaran" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tujuan pembelajaran
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#konsep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Konsep
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Konsep">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#apa-itu-data-mining" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Apa itu data mining?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#istilah-dasar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Istilah dasar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#supervised-dan-unsupervised" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Supervised dan unsupervised
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#empat-jenis-tugas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Empat jenis tugas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Empat jenis tugas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#klasifikasi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Klasifikasi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#regresi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regresi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clustering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clustering
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#asosiasi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Asosiasi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cara-memilih-jenis-tugas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cara memilih jenis tugas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#crisp-dm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CRISP-DM
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#persiapan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Persiapan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#langkah-detail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Langkah detail
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Langkah detail">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bagian-a-membuka-folder-dataset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian A: Membuka folder dataset
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bagian-b-mengamati-data-titanic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian B: Mengamati data Titanic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bagian-c-mengenali-label" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian C: Mengenali label
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rangkuman-pengamatan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rangkuman pengamatan
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contoh-titanic-dengan-crisp-dm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contoh: Titanic dengan CRISP-DM
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kesalahan-umum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kesalahan umum
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#latihan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Latihan">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#latihan-1-mudah-menentukan-jenis-tugas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan 1 (mudah): Menentukan jenis tugas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#latihan-2-sedang-mengenali-label-dan-atribut" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan 2 (sedang): Mengenali label dan atribut
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#latihan-3-menantang-rencana-crisp-dm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan 3 (menantang): Rencana CRISP-DM
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jawaban" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jawaban
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ringkasan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ringkasan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bab-02-mengenal-rapidminer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bab 2: Mengenal RapidMiner
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Daftar isi">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Daftar isi
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#tujuan-pembelajaran" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tujuan pembelajaran
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#konsep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Konsep
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Konsep">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#apa-itu-data-mining" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Apa itu data mining?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#istilah-dasar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Istilah dasar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#supervised-dan-unsupervised" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Supervised dan unsupervised
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#empat-jenis-tugas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Empat jenis tugas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Empat jenis tugas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#klasifikasi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Klasifikasi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#regresi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Regresi
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clustering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Clustering
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#asosiasi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Asosiasi
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cara-memilih-jenis-tugas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cara memilih jenis tugas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#crisp-dm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CRISP-DM
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#persiapan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Persiapan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#langkah-detail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Langkah detail
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Langkah detail">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bagian-a-membuka-folder-dataset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian A: Membuka folder dataset
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bagian-b-mengamati-data-titanic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian B: Mengamati data Titanic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bagian-c-mengenali-label" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bagian C: Mengenali label
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rangkuman-pengamatan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rangkuman pengamatan
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contoh-titanic-dengan-crisp-dm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contoh: Titanic dengan CRISP-DM
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kesalahan-umum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kesalahan umum
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#latihan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Latihan">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#latihan-1-mudah-menentukan-jenis-tugas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan 1 (mudah): Menentukan jenis tugas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#latihan-2-sedang-mengenali-label-dan-atribut" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan 2 (sedang): Mengenali label dan atribut
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#latihan-3-menantang-rencana-crisp-dm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Latihan 3 (menantang): Rencana CRISP-DM
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jawaban" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jawaban
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ringkasan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ringkasan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigasi" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Beranda
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="./" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Bagian 1: Pemula
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="bab-1-pengenalan-data-mining">Bab 1: Pengenalan Data Mining<a class="headerlink" href="#bab-1-pengenalan-data-mining" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Versi yang dipakai</p>
+<p>Langkah dan screenshot di bab ini diambil dari <strong>Rapidminer AI Studio Educational 2609</strong> di macOS. Nama menu dan jumlah operator bisa berbeda pada versi lain.</p>
+</div>
+<h2 id="tujuan-pembelajaran">Tujuan pembelajaran<a class="headerlink" href="#tujuan-pembelajaran" title="Permanent link">&para;</a></h2>
+<p>Setelah menyelesaikan bab ini, Anda dapat:</p>
+<ol>
+<li>menjelaskan apa itu data mining dan kapan ia berguna;</li>
+<li>memakai istilah example, atribut, label, dan model dengan tepat;</li>
+<li>membedakan supervised dan unsupervised learning;</li>
+<li>menentukan apakah sebuah masalah termasuk klasifikasi, regresi, clustering, atau asosiasi;</li>
+<li>menjelaskan enam tahap CRISP-DM dan menerapkannya pada sebuah kasus;</li>
+<li>membuka dataset contoh di AI Studio dan mengenali labelnya.</li>
+</ol>
+<h2 id="konsep">Konsep<a class="headerlink" href="#konsep" title="Permanent link">&para;</a></h2>
+<h3 id="apa-itu-data-mining">Apa itu data mining?<a class="headerlink" href="#apa-itu-data-mining" title="Permanent link">&para;</a></h3>
+<p><strong>Data mining</strong> adalah proses menemukan pola yang berguna dari data, lalu memakainya untuk memahami keadaan atau mengambil keputusan.</p>
+<p>Bayangkan toko dengan ribuan transaksi. Pertanyaan "berapa total penjualan bulan lalu?" cukup dijawab dengan menjumlahkan data. Itu laporan biasa. Pertanyaan "pelanggan mana yang kemungkinan berhenti berbelanja bulan depan?" tidak punya jawaban yang tersimpan di tabel mana pun. Jawabannya harus diperkirakan dari pola, dan di sinilah data mining bekerja.</p>
+<table>
+<thead>
+<tr>
+<th>Laporan biasa</th>
+<th>Data mining</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Berapa pelanggan yang berhenti tahun lalu?</td>
+<td>Siapa yang kemungkinan berhenti berikutnya?</td>
+</tr>
+<tr>
+<td>Produk apa yang paling laku?</td>
+<td>Produk apa yang sering dibeli bersamaan?</td>
+</tr>
+<tr>
+<td>Berapa rata-rata harga rumah di kota ini?</td>
+<td>Berapa perkiraan harga rumah dengan ciri tertentu?</td>
+</tr>
+</tbody>
+</table>
+<p>Pola dari data adalah <strong>perkiraan</strong>, bukan kepastian. Karena itu setiap hasil perlu dievaluasi sebelum dipakai.</p>
+<h3 id="istilah-dasar">Istilah dasar<a class="headerlink" href="#istilah-dasar" title="Permanent link">&para;</a></h3>
+<p>Perhatikan potongan data penumpang Titanic berikut, yang diambil dari dataset <code>Titanic Training</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Survived</th>
+<th>Age</th>
+<th>Passenger Class</th>
+<th>Sex</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Yes</td>
+<td>29</td>
+<td>First</td>
+<td>Female</td>
+</tr>
+<tr>
+<td>No</td>
+<td>2</td>
+<td>First</td>
+<td>Female</td>
+</tr>
+<tr>
+<td>No</td>
+<td>30</td>
+<td>First</td>
+<td>Male</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Istilah</th>
+<th>Arti</th>
+<th>Pada tabel di atas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Dataset</strong></td>
+<td>Kumpulan data yang dianalisis. Di AI Studio disebut <em>ExampleSet</em>.</td>
+<td>Seluruh tabel</td>
+</tr>
+<tr>
+<td><strong>Example</strong></td>
+<td>Satu baris, mewakili satu objek</td>
+<td>Satu penumpang</td>
+</tr>
+<tr>
+<td><strong>Atribut</strong></td>
+<td>Satu kolom, mewakili satu ciri objek</td>
+<td><code>Age</code>, <code>Sex</code></td>
+</tr>
+<tr>
+<td><strong>Label</strong></td>
+<td>Atribut khusus yang ingin diprediksi</td>
+<td><code>Survived</code></td>
+</tr>
+<tr>
+<td><strong>Model</strong></td>
+<td>Pola hasil belajar dari data, dipakai untuk memprediksi atau menjelaskan</td>
+<td>Belum ada, dibuat mulai Bab 8</td>
+</tr>
+</tbody>
+</table>
+<p>Di AI Studio, atribut biasa disebut <strong>regular attribute</strong>. Atribut dengan peran khusus, seperti <code>label</code> dan <code>id</code>, disebut <strong>special attribute</strong>.</p>
+<h3 id="supervised-dan-unsupervised">Supervised dan unsupervised<a class="headerlink" href="#supervised-dan-unsupervised" title="Permanent link">&para;</a></h3>
+<p>Pembeda utamanya adalah ada tidaknya label saat model belajar.</p>
+<ul>
+<li><strong>Supervised learning</strong> belajar dari data yang sudah ada jawabannya. Seperti belajar dengan soal dan kunci jawaban: model melihat ciri penumpang <em>beserta</em> keterangan selamat atau tidak, lalu mencari hubungannya.</li>
+<li><strong>Unsupervised learning</strong> belajar tanpa jawaban. Seperti merapikan tumpukan foto tanpa petunjuk: Anda mengelompokkan yang mirip, lalu memberi arti pada tiap kelompok.</li>
+</ul>
+<pre class="mermaid"><code>flowchart TD
+    A["Data mining"] --&gt; B["Supervised: ada label"]
+    A --&gt; C["Unsupervised: tanpa label"]
+    B --&gt; D["Klasifikasi: label kategori"]
+    B --&gt; E["Regresi: label angka"]
+    C --&gt; F["Clustering: mencari kelompok"]
+    C --&gt; G["Asosiasi: mencari item yang muncul bersama"]</code></pre>
+<h3 id="empat-jenis-tugas">Empat jenis tugas<a class="headerlink" href="#empat-jenis-tugas" title="Permanent link">&para;</a></h3>
+<h4 id="klasifikasi">Klasifikasi<a class="headerlink" href="#klasifikasi" title="Permanent link">&para;</a></h4>
+<p>Memprediksi <strong>kategori</strong> yang pilihannya sudah diketahui sebelumnya.</p>
+<ul>
+<li>Pertanyaan khas: "Termasuk kategori mana?"</li>
+<li>Contoh: email spam atau bukan, penumpang selamat atau tidak, spesies bunga.</li>
+<li>Jika kategorinya dua, disebut klasifikasi biner. Jika lebih dari dua, disebut multikelas.</li>
+<li>Dipraktikkan di Bab 8 dan 9.</li>
+</ul>
+<h4 id="regresi">Regresi<a class="headerlink" href="#regresi" title="Permanent link">&para;</a></h4>
+<p>Memprediksi <strong>angka</strong> yang besarnya bermakna.</p>
+<ul>
+<li>Pertanyaan khas: "Berapa nilainya?"</li>
+<li>Contoh: harga rumah, suhu besok, jumlah penjualan.</li>
+<li>Prediksi dinilai dari jaraknya ke nilai asli. Meleset 5 juta lebih baik daripada meleset 50 juta. Pada klasifikasi biasa, tebakan umumnya hanya dinilai benar atau salah.</li>
+</ul>
+<h4 id="clustering">Clustering<a class="headerlink" href="#clustering" title="Permanent link">&para;</a></h4>
+<p>Membentuk <strong>kelompok</strong> dari objek yang mirip, tanpa kategori yang ditetapkan sebelumnya.</p>
+<ul>
+<li>Pertanyaan khas: "Kelompok apa saja yang ada di data ini?"</li>
+<li>Contoh: segmentasi pelanggan, pengelompokan dokumen.</li>
+<li>Algoritma hanya memberi nama seperti <code>cluster_0</code>. Artinya, misalnya "pelanggan hemat", harus ditafsirkan oleh Anda.</li>
+</ul>
+<h4 id="asosiasi">Asosiasi<a class="headerlink" href="#asosiasi" title="Permanent link">&para;</a></h4>
+<p>Mencari <strong>item yang sering muncul bersama</strong> dalam satu transaksi.</p>
+<ul>
+<li>Pertanyaan khas: "Jika membeli A, apa lagi yang biasanya dibeli?"</li>
+<li>Contoh: susunan rak toko, rekomendasi paket produk.</li>
+<li>Hasilnya berupa aturan "jika … maka …". Aturan ini menunjukkan kemunculan bersama, bukan sebab-akibat.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Klasifikasi</th>
+<th>Regresi</th>
+<th>Clustering</th>
+<th>Asosiasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Perlu label?</td>
+<td>Ya</td>
+<td>Ya</td>
+<td>Tidak</td>
+<td>Tidak</td>
+</tr>
+<tr>
+<td>Hasil</td>
+<td>Kategori</td>
+<td>Angka</td>
+<td>Kelompok</td>
+<td>Aturan</td>
+</tr>
+<tr>
+<td>Contoh</td>
+<td>Selamat atau tidak</td>
+<td>Harga rumah</td>
+<td>Segmen pelanggan</td>
+<td>Keranjang belanja</td>
+</tr>
+<tr>
+<td>Dataset contoh</td>
+<td><code>Titanic Training</code></td>
+<td><code>Polynomial</code></td>
+<td><code>Iris</code> tanpa label</td>
+<td><code>Transactions</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="cara-memilih-jenis-tugas">Cara memilih jenis tugas<a class="headerlink" href="#cara-memilih-jenis-tugas" title="Permanent link">&para;</a></h3>
+<p>Mulailah dari <strong>pertanyaan yang ingin dijawab</strong>, bukan dari algoritmanya.</p>
+<pre class="mermaid"><code>flowchart TD
+    A["Apa yang ingin diketahui?"] --&gt; B{"Ada nilai tertentu yang ingin diprediksi?"}
+    B -- "Ya" --&gt; C{"Nilainya kategori atau angka?"}
+    C -- "Kategori" --&gt; D["Klasifikasi"]
+    C -- "Angka" --&gt; E["Regresi"]
+    B -- "Tidak" --&gt; F{"Mencari kelompok atau item yang muncul bersama?"}
+    F -- "Kelompok" --&gt; G["Clustering"]
+    F -- "Item bersama" --&gt; H["Asosiasi"]</code></pre>
+<p>Untuk klasifikasi dan regresi, ada satu syarat lagi: Anda harus punya data lama yang <strong>sudah berisi jawabannya</strong>. Jika belum, kumpulkan labelnya dulu atau ubah pertanyaannya.</p>
+<h3 id="crisp-dm">CRISP-DM<a class="headerlink" href="#crisp-dm" title="Permanent link">&para;</a></h3>
+<p><strong>CRISP-DM</strong> (<em>Cross-Industry Standard Process for Data Mining</em>) adalah kerangka kerja enam tahap agar proyek data mining berjalan teratur.</p>
+<pre class="mermaid"><code>flowchart TD
+    A["1. Pemahaman bisnis"] --&gt; B["2. Pemahaman data"]
+    B --&gt; A
+    B --&gt; C["3. Persiapan data"]
+    C --&gt; D["4. Pemodelan"]
+    D --&gt; C
+    D --&gt; E["5. Evaluasi"]
+    E --&gt; A
+    E --&gt; F["6. Deployment"]</code></pre>
+<table>
+<thead>
+<tr>
+<th>Tahap</th>
+<th>Pertanyaan utama</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Pemahaman bisnis</td>
+<td>Keputusan apa yang ingin dibantu?</td>
+<td>Tujuan dan ukuran keberhasilan</td>
+</tr>
+<tr>
+<td>2. Pemahaman data</td>
+<td>Data apa yang ada, dan seberapa baik mutunya?</td>
+<td>Catatan isi dan masalah data</td>
+</tr>
+<tr>
+<td>3. Persiapan data</td>
+<td>Apa yang perlu dibersihkan atau diubah?</td>
+<td>Data siap pakai</td>
+</tr>
+<tr>
+<td>4. Pemodelan</td>
+<td>Algoritma apa yang cocok?</td>
+<td>Satu atau beberapa model</td>
+</tr>
+<tr>
+<td>5. Evaluasi</td>
+<td>Apakah hasilnya menjawab tujuan awal?</td>
+<td>Keputusan lanjut atau ulang</td>
+</tr>
+<tr>
+<td>6. Deployment</td>
+<td>Bagaimana hasilnya dipakai dan dipantau?</td>
+<td>Model atau laporan yang digunakan</td>
+</tr>
+</tbody>
+</table>
+<p>Panah balik pada diagram itu penting: CRISP-DM <strong>bukan garis lurus</strong>. Hasil pemodelan sering menunjukkan bahwa data perlu diperbaiki, dan evaluasi kadang mengungkap bahwa pertanyaan awalnya kurang tepat.</p>
+<h2 id="persiapan">Persiapan<a class="headerlink" href="#persiapan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Aplikasi:</strong> Rapidminer AI Studio sudah terinstal dan bisa dibuka. Instalasi dan antarmuka dibahas rinci di Bab 2.</li>
+<li><strong>Dataset:</strong> <code>Titanic</code>, <code>Titanic Training</code>, <code>Polynomial</code>, <code>Iris</code>, <code>Transactions</code>, dan <code>Deals</code> dari <code>//Samples/data/</code>. Semuanya bawaan aplikasi.</li>
+<li><strong>Extension:</strong> tidak ada.</li>
+<li><strong>Bab prasyarat:</strong> tidak ada.</li>
+</ul>
+<h2 id="langkah-detail">Langkah detail<a class="headerlink" href="#langkah-detail" title="Permanent link">&para;</a></h2>
+<p>Pada praktik ini Anda hanya <strong>melihat</strong> data, lalu menentukan tugas yang cocok. Belum ada operator yang dipakai atau port yang disambungkan.</p>
+<h3 id="bagian-a-membuka-folder-dataset">Bagian A: Membuka folder dataset<a class="headerlink" href="#bagian-a-membuka-folder-dataset" title="Permanent link">&para;</a></h3>
+<p><strong>Langkah 1.</strong> Buka AI Studio. Jika muncul jendela <em>Welcome</em>, tutup jendela itu. Pastikan tombol <strong>Design</strong> aktif pada deretan <em>Views</em> di atas.</p>
+<p><img alt="Tampilan Design AI Studio dengan panel Repository dan Operators di kiri, kanvas Process di tengah, serta Parameters dan Help di kanan" src="../../assets/images/bab-01/00-design-view.png" /></p>
+<p>Perhatikan panel <strong>Repository</strong> di kiri atas. Panel ini adalah tempat data dan proses disimpan.</p>
+<p><strong>Langkah 2.</strong> Pada panel <strong>Repository</strong>, klik segitiga kecil di kiri <strong>Samples</strong>.</p>
+<p><img alt="Folder Samples terbuka dan menampilkan subfolder data, processes, dan Time Series" src="../../assets/images/bab-01/01-folder-samples.png" /></p>
+<p>Muncul tiga subfolder: <code>data</code>, <code>processes</code>, dan <code>Time Series</code>. Ikon gembok menandakan isinya hanya bisa dibaca, jadi data contoh aman dari perubahan.</p>
+<p><strong>Langkah 3.</strong> Klik segitiga di kiri folder <strong>data</strong>.</p>
+<p><img alt="Folder data terbuka dan menampilkan dataset contoh seperti Deals, Golf, Iris, Polynomial, Sonar, dan Titanic" src="../../assets/images/bab-01/02-isi-folder-data.png" /></p>
+<p>Gulir panel ke bawah untuk melihat dataset lain, termasuk <code>Titanic Training</code>, <code>Titanic Unlabeled</code>, dan <code>Transactions</code>.</p>
+<h3 id="bagian-b-mengamati-data-titanic">Bagian B: Mengamati data Titanic<a class="headerlink" href="#bagian-b-mengamati-data-titanic" title="Permanent link">&para;</a></h3>
+<p><strong>Langkah 4.</strong> Klik dua kali <strong>Titanic</strong>. AI Studio berpindah ke tampilan <strong>Results</strong> dan menampilkan isi tabel.</p>
+<p><img alt="Tabel dataset Titanic di Results View dengan 1.309 example dan 12 atribut reguler" src="../../assets/images/bab-01/03-data-titanic.png" /></p>
+<p>Baca keterangan di bawah tabel: <code>ExampleSet (1,309 examples, 0 special attributes, 12 regular attributes)</code>.</p>
+<ul>
+<li>Ada 1.309 baris, dan satu baris mewakili satu penumpang.</li>
+<li>Ada 12 atribut.</li>
+<li><em>0 special attributes</em> berarti <strong>belum ada label</strong>. Kolom <code>Survived</code> memang ada, tetapi AI Studio belum tahu bahwa kolom itu yang ingin diprediksi.</li>
+<li>Tanda <code>?</code> adalah <strong>missing value</strong>, yaitu nilai yang tidak tercatat.</li>
+</ul>
+<p><strong>Langkah 5.</strong> Klik <strong>Statistics</strong> di sisi kiri.</p>
+<p><img alt="Statistik atribut Titanic berisi tipe data, jumlah missing value, dan ringkasan nilai" src="../../assets/images/bab-01/04-statistik-titanic.png" /></p>
+<p>Setiap baris sekarang mewakili satu atribut. Tiga hal yang perlu dilihat:</p>
+<table>
+<thead>
+<tr>
+<th>Kolom</th>
+<th>Arti</th>
+<th>Contoh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Type</strong></td>
+<td>Jenis nilai</td>
+<td><code>Age</code> bertipe Real (angka), <code>Sex</code> bertipe Binominal (dua kategori)</td>
+</tr>
+<tr>
+<td><strong>Missing</strong></td>
+<td>Jumlah nilai kosong</td>
+<td><code>Age</code> 263, <code>Cabin</code> 1.014, <code>Life Boat</code> 823</td>
+</tr>
+<tr>
+<td><strong>Statistics</strong></td>
+<td>Ringkasan nilai</td>
+<td>Rata-rata <code>Age</code> 29,881</td>
+</tr>
+</tbody>
+</table>
+<p>Atribut <code>Survived</code> berisi <code>No</code> sebanyak 809 dan <code>Yes</code> sebanyak 500. Isinya dua kategori, jadi memprediksinya adalah tugas <strong>klasifikasi</strong>.</p>
+<div class="admonition note">
+<p class="admonition-title">Negative dan Positive bukan penilaian baik atau buruk</p>
+<p>Pada <code>Survived</code>, AI Studio menampilkan <code>Yes</code> sebagai <em>Negative</em> dan <code>No</code> sebagai <em>Positive</em>. Itu hanya penanda teknis untuk dua nilai atribut binominal. Pengaruhnya pada evaluasi dibahas di Bab 9.</p>
+</div>
+<h3 id="bagian-c-mengenali-label">Bagian C: Mengenali label<a class="headerlink" href="#bagian-c-mengenali-label" title="Permanent link">&para;</a></h3>
+<p><strong>Langkah 6.</strong> Pada panel <strong>Repository</strong> yang kini berada di kanan, klik dua kali <strong>Titanic Training</strong>.</p>
+<p><img alt="Tabel Titanic Training dengan kolom Survived berwarna hijau sebagai label" src="../../assets/images/bab-01/05-data-titanic-training.png" /></p>
+<p>Kolom <code>Survived</code> kini berwarna <strong>hijau</strong>, dan keterangan di bawah menyebut <em>1 special attribute</em>. Kolom itu sudah berperan sebagai label.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>Titanic</code></th>
+<th><code>Titanic Training</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Example</td>
+<td>1.309</td>
+<td>916</td>
+</tr>
+<tr>
+<td>Atribut reguler</td>
+<td>12</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Label</td>
+<td>Belum ditetapkan</td>
+<td><code>Survived</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>Titanic</code> adalah data mentah, sedangkan <code>Titanic Training</code> sudah disiapkan untuk melatih model. Perhatikan baris 11: umurnya 29,881, sama dengan rata-rata <code>Age</code> pada Langkah 5. Kemungkinan besar nilai kosongnya telah diisi dengan rata-rata, teknik yang dibahas di Bab 5.</p>
+<p><strong>Langkah 7.</strong> Klik dua kali <strong>Polynomial</strong>.</p>
+<p><img alt="Tabel Polynomial dengan kolom label berisi angka desimal" src="../../assets/images/bab-01/06-data-polynomial.png" /></p>
+<p>Ada 200 example, 5 atribut reguler, dan satu label. Isi labelnya angka seperti 88,016 dan 138,755, jadi tugas yang cocok adalah <strong>regresi</strong>.</p>
+<p><strong>Langkah 8.</strong> Klik dua kali <strong>Iris</strong>.</p>
+<p><img alt="Tabel Iris dengan kolom id berwarna biru dan kolom label berwarna hijau berisi nama spesies" src="../../assets/images/bab-01/07-data-iris.png" /></p>
+<p>Ada 150 example dan dua special attribute: <code>id</code> (biru) sebagai penanda baris dan <code>label</code> (hijau) berisi nama spesies.</p>
+<ul>
+<li>Jika ingin <strong>memprediksi spesies</strong>, tugasnya klasifikasi.</li>
+<li>Jika label sengaja diabaikan dan Anda ingin <strong>mencari kelompok alami</strong> dari <code>a1</code> sampai <code>a4</code>, tugasnya clustering.</li>
+</ul>
+<p>Data yang sama bisa dipakai untuk tugas berbeda. <strong>Pertanyaannya yang menentukan.</strong></p>
+<p><strong>Langkah 9.</strong> Klik dua kali <strong>Transactions</strong>.</p>
+<p><img alt="Tabel Transactions dengan kolom Customer ID, Product ID, dan Amount tanpa label" src="../../assets/images/bab-01/08-data-transactions.png" /></p>
+<p>Ada 2.328 example dengan <code>Customer ID</code>, <code>Product ID</code>, dan <code>Amount</code>, tanpa label. Pertanyaan "produk apa yang sering dibeli oleh pelanggan yang sama?" cocok dijawab dengan <strong>asosiasi</strong>. Datanya perlu diubah bentuk dulu, dan itu dibahas di Bab 7 dan 12.</p>
+<h3 id="rangkuman-pengamatan">Rangkuman pengamatan<a class="headerlink" href="#rangkuman-pengamatan" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Dataset</th>
+<th>Example</th>
+<th>Atribut reguler</th>
+<th>Label</th>
+<th>Tugas yang cocok</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Titanic Training</code></td>
+<td>916</td>
+<td>6</td>
+<td><code>Survived</code> (kategori)</td>
+<td>Klasifikasi</td>
+</tr>
+<tr>
+<td><code>Polynomial</code></td>
+<td>200</td>
+<td>5</td>
+<td><code>label</code> (angka)</td>
+<td>Regresi</td>
+</tr>
+<tr>
+<td><code>Iris</code></td>
+<td>150</td>
+<td>4</td>
+<td><code>label</code> (kategori)</td>
+<td>Klasifikasi, atau clustering jika label diabaikan</td>
+</tr>
+<tr>
+<td><code>Transactions</code></td>
+<td>2.328</td>
+<td>3</td>
+<td>Tidak ada</td>
+<td>Asosiasi</td>
+</tr>
+</tbody>
+</table>
+<h2 id="contoh-titanic-dengan-crisp-dm">Contoh: Titanic dengan CRISP-DM<a class="headerlink" href="#contoh-titanic-dengan-crisp-dm" title="Permanent link">&para;</a></h2>
+<p>Kasus: <em>berdasarkan ciri penumpang, dapatkah kita memperkirakan siapa yang selamat?</em></p>
+<pre class="mermaid"><code>flowchart LR
+    A["Titanic: 1.309 baris"] --&gt; B["Bersihkan dan pilih atribut"]
+    B --&gt; C["Tetapkan Survived sebagai label"]
+    C --&gt; D["Latih model klasifikasi"]
+    D --&gt; E["Uji pada data yang belum dilihat"]
+    E --&gt; F["Pakai untuk Titanic Unlabeled"]</code></pre>
+<p><strong>1. Pemahaman bisnis.</strong> Tujuannya mengetahui ciri yang berkaitan dengan keselamatan dan memprediksi status penumpang. Ukuran keberhasilan ditetapkan di awal, dan harus lebih baik daripada tebakan sederhana.</p>
+<p>Tebakan sederhana itu bisa dihitung dari Langkah 5. Jika semua penumpang ditebak "tidak selamat", tebakan benar untuk 809 dari 1.309 orang:</p>
+<div class="arithmatex">\[
+\frac{809}{1309} \approx 61{,}8\%
+\]</div>
+<p>Angka ini disebut <strong>baseline</strong>. Model dengan akurasi 62% pada data ini hampir tidak lebih berguna daripada menebak "tidak" terus-menerus.</p>
+<p><strong>2. Pemahaman data.</strong> Dari tampilan Statistics:</p>
+<table>
+<thead>
+<tr>
+<th>Temuan</th>
+<th>Perhitungan</th>
+<th>Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Cabin</code> sangat banyak kosong</td>
+<td>1.014 / 1.309 ≈ 77,5%</td>
+<td>Sulit dipakai langsung</td>
+</tr>
+<tr>
+<td><code>Age</code> sebagian kosong</td>
+<td>263 / 1.309 ≈ 20,1%</td>
+<td>Masih bisa diisi</td>
+</tr>
+<tr>
+<td><code>Name</code> hampir selalu unik</td>
+<td>Nama terbanyak hanya muncul 2 kali</td>
+<td>Tidak membentuk pola umum</td>
+</tr>
+<tr>
+<td><code>Life Boat</code> terkait langsung dengan hasil</td>
+<td>Diketahui saat atau setelah evakuasi</td>
+<td>Berisiko membocorkan jawaban</td>
+</tr>
+</tbody>
+</table>
+<p><strong>3. Persiapan data.</strong> Buang atribut yang tidak layak, isi nilai kosong pada <code>Age</code>, dan tetapkan <code>Survived</code> sebagai label. <code>Titanic Training</code> menunjukkan bentuk akhirnya: <code>Life Boat</code>, <code>Cabin</code>, <code>Name</code>, <code>Ticket Number</code>, dan <code>Port of Embarkation</code> tidak lagi ada.</p>
+<p><strong>4. Pemodelan.</strong> Labelnya kategori, jadi dipilih algoritma klasifikasi seperti Decision Tree. Praktiknya di Bab 8.</p>
+<p><strong>5. Evaluasi.</strong> Uji model pada data yang tidak dipakai saat belajar, lalu bandingkan dengan baseline 61,8%. Hasil model <strong>belum diverifikasi</strong> di bab ini karena modelnya belum dibuat.</p>
+<p><strong>6. Deployment.</strong> Terapkan model pada <code>Titanic Unlabeled</code>, yaitu data penumpang yang statusnya belum diketahui. Praktiknya di Bab 20.</p>
+<div class="admonition tip">
+<p class="admonition-title">Cara membaca contoh ini</p>
+<p>Tiga dari enam tahap dikerjakan sebelum ada model. Memahami masalah dan data adalah bagian besar dari pekerjaan data mining.</p>
+</div>
+<h2 id="kesalahan-umum">Kesalahan umum<a class="headerlink" href="#kesalahan-umum" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Kesalahan</th>
+<th>Mengapa keliru</th>
+<th>Cara mengatasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Menganggap label 0/1 pasti regresi</td>
+<td>Angka 0 dan 1 di sini hanya kode kategori "tidak" dan "ya"</td>
+<td>Tanyakan apakah selisih angkanya bermakna. Jika tidak, itu klasifikasi</td>
+</tr>
+<tr>
+<td>Menyamakan clustering dengan klasifikasi</td>
+<td>Klasifikasi memakai kategori yang sudah ada, clustering mencari kelompok baru</td>
+<td>Periksa apakah ada label untuk dipelajari</td>
+</tr>
+<tr>
+<td>Memilih algoritma sebelum merumuskan pertanyaan</td>
+<td>Hasilnya bisa rapi tetapi tidak menjawab kebutuhan</td>
+<td>Tulis pertanyaannya dalam satu kalimat terlebih dahulu</td>
+</tr>
+<tr>
+<td>Memakai atribut yang baru diketahui setelah kejadian</td>
+<td>Model tampak hebat saat diuji, tetapi gagal saat dipakai. Ini disebut <em>data leakage</em></td>
+<td>Tanyakan apakah nilainya sudah ada saat prediksi dibuat</td>
+</tr>
+<tr>
+<td>Menganggap asosiasi sebagai sebab-akibat</td>
+<td>Dua produk bisa laku bersama karena faktor lain, misalnya promo</td>
+<td>Gunakan sebagai petunjuk, lalu uji</td>
+</tr>
+<tr>
+<td>Mengira kolom otomatis menjadi label</td>
+<td>Pada <code>Titanic</code>, <code>Survived</code> ada tetapi belum berperan sebagai label</td>
+<td>Lihat warna hijau atau jumlah <em>special attributes</em>. Penetapan role dibahas di Bab 3</td>
+</tr>
+<tr>
+<td>Folder <code>Samples</code> tidak terlihat</td>
+<td>Panel Repository tertutup</td>
+<td>Buka kembali lewat menu <strong>View</strong>. Letak submenunya bisa berbeda antar versi</td>
+</tr>
+</tbody>
+</table>
+<h2 id="latihan">Latihan<a class="headerlink" href="#latihan" title="Permanent link">&para;</a></h2>
+<h3 id="latihan-1-mudah-menentukan-jenis-tugas">Latihan 1 (mudah): Menentukan jenis tugas<a class="headerlink" href="#latihan-1-mudah-menentukan-jenis-tugas" title="Permanent link">&para;</a></h3>
+<p>Tentukan jenis tugas untuk setiap masalah dan beri alasannya.</p>
+<ol>
+<li>Bank ingin mengetahui apakah pemohon kredit akan <strong>lancar</strong> atau <strong>macet</strong>, berdasarkan data peminjam lama.</li>
+<li>Pengelola gedung ingin memperkirakan <strong>pemakaian listrik (kWh)</strong> bulan depan.</li>
+<li>Toko daring ingin membagi pelanggan menjadi beberapa segmen, tetapi <strong>belum tahu</strong> segmen apa saja yang ada.</li>
+</ol>
+<h3 id="latihan-2-sedang-mengenali-label-dan-atribut">Latihan 2 (sedang): Mengenali label dan atribut<a class="headerlink" href="#latihan-2-sedang-mengenali-label-dan-atribut" title="Permanent link">&para;</a></h3>
+<p>Buka <code>//Samples/data/Deals</code>, lalu buka tab <strong>Statistics</strong>. Jawab:</p>
+<ol>
+<li>Berapa jumlah example dan atribut regulernya?</li>
+<li>Atribut mana yang menjadi label, dan apa tipenya?</li>
+<li>Apakah ada missing value?</li>
+<li>Apa jenis tugas yang cocok?</li>
+<li>Berapa baseline-nya jika kita selalu menebak kelas terbanyak?</li>
+</ol>
+<h3 id="latihan-3-menantang-rencana-crisp-dm">Latihan 3 (menantang): Rencana CRISP-DM<a class="headerlink" href="#latihan-3-menantang-rencana-crisp-dm" title="Permanent link">&para;</a></h3>
+<p>Perusahaan telekomunikasi kehilangan pelanggan setiap bulan (<em>churn</em>). Tim pemasaran ingin memberi penawaran khusus sebelum pelanggan berhenti. Tersedia data profil, lama berlangganan, tagihan, jumlah keluhan, dan status berhenti pelanggan tahun lalu.</p>
+<p>Susun rencana untuk keenam tahap CRISP-DM. Sertakan jenis tugas, label, dan satu atribut yang berisiko menyebabkan data leakage.</p>
+<h2 id="jawaban">Jawaban<a class="headerlink" href="#jawaban" title="Permanent link">&para;</a></h2>
+<details class="success">
+<summary>Jawaban Latihan 1</summary>
+<ol>
+<li><strong>Klasifikasi.</strong> Yang diprediksi adalah kategori (lancar atau macet), dan data peminjam lama sudah berisi jawabannya.</li>
+<li><strong>Regresi.</strong> Yang diprediksi adalah angka yang besarnya bermakna. Karena datanya berurutan menurut waktu, masalah ini juga bisa ditangani sebagai <em>time series</em> (Bab 18).</li>
+<li><strong>Clustering.</strong> Kelompoknya belum diketahui dan tidak ada label. Jika segmennya sudah ditetapkan dan tersedia contoh pelanggan tiap segmen, tugasnya berubah menjadi klasifikasi.</li>
+</ol>
+</details>
+<details class="success">
+<summary>Jawaban Latihan 2</summary>
+<p><strong>Langkah:</strong> pada panel Repository, buka <strong>Samples</strong>, lalu <strong>data</strong>. Klik dua kali <strong>Deals</strong>, kemudian klik <strong>Statistics</strong>.</p>
+<p><img alt="Statistik Deals dengan Future Customer sebagai label binominal dan tiga atribut reguler" src="../../assets/images/bab-01/09-statistik-deals.png" /></p>
+<ol>
+<li>Ada <strong>1.000 example</strong> dan <strong>3 atribut reguler</strong>: <code>Age</code>, <code>Gender</code>, dan <code>Payment Method</code>.</li>
+<li>Labelnya <strong><code>Future Customer</code></strong>, bertipe Binominal. Barisnya berwarna hijau dan bertanda <em>Label</em>.</li>
+<li><strong>Tidak ada.</strong> Kolom <em>Missing</em> bernilai 0 untuk semua atribut.</li>
+<li><strong>Klasifikasi</strong>, karena labelnya terdiri atas dua kategori, <code>yes</code> dan <code>no</code>.</li>
+<li>Kelas terbanyak adalah <code>no</code> dengan 527 example, jadi baseline-nya 527 / 1.000 = <strong>52,7%</strong>.</li>
+</ol>
+<p>Baseline ini lebih rendah daripada Titanic (61,8%) karena kedua kelas pada <code>Deals</code> hampir seimbang.</p>
+</details>
+<details class="success">
+<summary>Jawaban Latihan 3</summary>
+<p>Berikut contoh jawaban. Rencana Anda boleh berbeda selama alasannya jelas.</p>
+<table>
+<thead>
+<tr>
+<th>Tahap</th>
+<th>Rencana</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Pemahaman bisnis</td>
+<td>Menemukan pelanggan berisiko <strong>sebelum</strong> berhenti agar bisa diberi penawaran. Keberhasilan diukur dari pelanggan yang berhasil dipertahankan dibandingkan biaya penawaran</td>
+</tr>
+<tr>
+<td>2. Pemahaman data</td>
+<td>Memeriksa jumlah pelanggan, missing value, dan perbandingan yang berhenti dengan yang bertahan</td>
+</tr>
+<tr>
+<td>3. Persiapan data</td>
+<td>Mengisi nilai kosong, membuat atribut seperti keluhan per bulan, dan menetapkan label</td>
+</tr>
+<tr>
+<td>4. Pemodelan</td>
+<td>Mencoba beberapa algoritma klasifikasi, misalnya Decision Tree dan Logistic Regression</td>
+</tr>
+<tr>
+<td>5. Evaluasi</td>
+<td>Menguji pada data yang belum dilihat, dengan perhatian pada berapa banyak pelanggan churn yang tertangkap, bukan akurasi saja</td>
+</tr>
+<tr>
+<td>6. Deployment</td>
+<td>Membuat daftar pelanggan berisiko setiap bulan untuk tim pemasaran, lalu memantau hasilnya</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Jenis tugas:</strong> klasifikasi biner.</li>
+<li><strong>Label:</strong> status berhenti (ya atau tidak).</li>
+<li><strong>Risiko data leakage:</strong> misalnya "tanggal penutupan akun" atau "alasan berhenti". Keduanya baru terisi setelah pelanggan berhenti, sehingga tidak tersedia saat prediksi dibutuhkan.</li>
+</ul>
+<p><strong>Mengapa akurasi saja tidak cukup?</strong> Misalkan hanya 5% pelanggan yang berhenti. Model yang selalu menebak "bertahan" mencapai akurasi 95%, tetapi tidak menemukan satu pun pelanggan berisiko. Masalah ini dibahas di Bab 9 dan 16.</p>
+</details>
+<h2 id="ringkasan">Ringkasan<a class="headerlink" href="#ringkasan" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Data mining menemukan pola yang berguna dari data. Hasilnya berupa perkiraan yang perlu dievaluasi.</li>
+<li>Satu baris disebut example, satu kolom disebut atribut, dan atribut yang ingin diprediksi disebut label.</li>
+<li>Ada label kategori berarti <strong>klasifikasi</strong>, dan ada label angka berarti <strong>regresi</strong>.</li>
+<li>Tanpa label, mencari kelompok berarti <strong>clustering</strong>, dan mencari item yang muncul bersama berarti <strong>asosiasi</strong>.</li>
+<li>Jenis tugas ditentukan oleh pertanyaan, bukan oleh datanya saja.</li>
+<li>CRISP-DM terdiri atas enam tahap yang boleh diulang: pemahaman bisnis, pemahaman data, persiapan data, pemodelan, evaluasi, dan deployment.</li>
+<li>Hitung baseline sebelum menilai sebuah model.</li>
+</ul>
+<p>Di Bab 2, Anda akan mengenal antarmuka AI Studio secara lengkap dan menjalankan proses pertama dengan data Iris.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Kembali ke atas
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../.." class="md-footer__link md-footer__link--prev" aria-label="Sebelumnya: Beranda">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Sebelumnya
+              </span>
+              <div class="md-ellipsis">
+                Beranda
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../bab-02-mengenal-rapidminer/" class="md-footer__link md-footer__link--next" aria-label="Selanjutnya: Bab 2: Mengenal RapidMiner">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Selanjutnya
+              </span>
+              <div class="md-ellipsis">
+                Bab 2: Mengenal RapidMiner
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.indexes", "navigation.path", "navigation.footer", "navigation.top", "navigation.tracking", "toc.follow", "search.highlight", "search.suggest", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Tersalin ke clipboard", "clipboard.copy": "Salin ke clipboard", "search.result.more.one": "1 lagi di halaman ini", "search.result.more.other": "# lagi di halaman ini", "search.result.none": "Tidak ada dokumen yang sesuai", "search.result.one": "1 dokumen ditemukan", "search.result.other": "# dokumen ditemukan", "search.result.placeholder": "Ketik untuk mulai pencarian", "search.result.term.missing": "Tidak ada", "select.version": "Pilih versi"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../assets/vendor/mermaid/mermaid.min.js"></script>
+      
+        <script src="../../javascripts/mermaid-config.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
