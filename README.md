@@ -10,10 +10,10 @@ Situs dibangun dengan [MkDocs](https://www.mkdocs.org/) + [Material for MkDocs](
 
 | Bagian | Bab | Status |
 |---|---|---|
-| 1. Pemula | [Bab 1: Pengenalan Data Mining](docs/bab/bab-01-pengenalan-data-mining.md) | Tersedia |
-| 1. Pemula | [Bab 2: Mengenal RapidMiner](docs/bab/bab-02-mengenal-rapidminer.md) | Tersedia |
-| 1. Pemula | [Bab 3: Mengelola Data](docs/bab/bab-03-mengelola-data.md) | Tersedia |
-| 1. Pemula | [Bab 4: Eksplorasi Data](docs/bab/bab-04-eksplorasi-data.md) | Tersedia |
+| 1. Dasar | [Bab 1: Pengenalan Data Mining](docs/bab/bab-01-pengenalan-data-mining.md) | Tersedia |
+| 1. Dasar | [Bab 2: Mengenal RapidMiner](docs/bab/bab-02-mengenal-rapidminer.md) | Tersedia |
+| 1. Dasar | [Bab 3: Mengelola Data](docs/bab/bab-03-mengelola-data.md) | Tersedia |
+| 1. Dasar | [Bab 4: Eksplorasi Data](docs/bab/bab-04-eksplorasi-data.md) | Tersedia |
 | 2. Persiapan Data | [Bab 5: Pembersihan Data](docs/bab/bab-05-pembersihan-data.md) | Tersedia |
 | 2. Persiapan Data | [Bab 6: Transformasi Data](docs/bab/bab-06-transformasi-data.md) | Tersedia |
 | 2. Persiapan Data | [Bab 7: Penggabungan dan Ringkasan](docs/bab/bab-07-penggabungan-dan-ringkasan.md) | Tersedia |

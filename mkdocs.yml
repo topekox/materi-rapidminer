@@ -44,7 +44,7 @@ theme:
 # --- Navigation -----------------------------------------
 nav:
   - Beranda: index.md
-  - "Bagian 1: Pemula":
+  - "Bagian 1: Dasar":
       - "Bab 1: Pengenalan Data Mining": bab/bab-01-pengenalan-data-mining.md
       - "Bab 2: Mengenal RapidMiner": bab/bab-02-mengenal-rapidminer.md
       - "Bab 3: Mengelola Data": bab/bab-03-mengelola-data.md

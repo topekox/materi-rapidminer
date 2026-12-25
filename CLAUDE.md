@@ -78,7 +78,7 @@ screencapture -x -o -l<window_id> docs/assets/images/bab-01/01-import-data.png
 
 ## Kurikulum
 
-### Bagian 1: Pemula
+### Bagian 1: Dasar
 
 | Bab | Judul | Pokok materi | Latihan inti |
 |---|---|---|---|
