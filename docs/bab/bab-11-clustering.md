@@ -315,4 +315,4 @@ Naikkan `epsilon` menjadi `1.0`. Apa yang terjadi pada noise dan jumlah cluster?
 - Elbow dan Davies-Bouldin membantu memilih `k`, bukan memutuskannya sendirian.
 - Cluster baru berguna jika cirinya bisa dijelaskan.
 
-Di Bab 12, Anda akan mempelajari association rules.
+Di [Bab 12](bab-12-association-rules.md), Anda akan mempelajari association rules.

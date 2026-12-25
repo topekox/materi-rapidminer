@@ -58,6 +58,7 @@ nav:
       - "Bab 9: Evaluasi Model": bab/bab-09-evaluasi-model.md
       - "Bab 10: Regresi": bab/bab-10-regresi.md
       - "Bab 11: Clustering": bab/bab-11-clustering.md
+      - "Bab 12: Association Rules": bab/bab-12-association-rules.md
 
 # --- Plugins ----------------------------------------------------------------
 plugins:
