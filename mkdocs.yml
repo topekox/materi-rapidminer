@@ -62,6 +62,7 @@ nav:
   - "Bagian 4: Lanjutan":
       - "Bab 13: Ensemble": bab/bab-13-ensemble.md
       - "Bab 14: SVM dan Neural Network": bab/bab-14-svm-neural-network.md
+      - "Bab 15: Seleksi Fitur dan Reduksi Dimensi": bab/bab-15-seleksi-fitur.md
 
 # --- Plugins ----------------------------------------------------------------
 plugins:

@@ -24,7 +24,8 @@ Situs dibangun dengan [MkDocs](https://www.mkdocs.org/) + [Material for MkDocs](
 | 3. Pemodelan | [Bab 12: Association Rules](docs/bab/bab-12-association-rules.md) | Tersedia |
 | 4. Lanjutan | [Bab 13: Ensemble](docs/bab/bab-13-ensemble.md) | Tersedia |
 | 4. Lanjutan | [Bab 14: SVM dan Neural Network](docs/bab/bab-14-svm-neural-network.md) | Tersedia |
-| 4. Lanjutan | Bab 15-20 | Direncanakan |
+| 4. Lanjutan | [Bab 15: Seleksi Fitur dan Reduksi Dimensi](docs/bab/bab-15-seleksi-fitur.md) | Tersedia |
+| 4. Lanjutan | Bab 16-20 | Direncanakan |
 | 5. Proyek Akhir | Churn, harga rumah, segmentasi pelanggan, keranjang belanja | Direncanakan |
 
 Materi ditulis dengan Rapidminer AI Studio Educational 2609 di macOS. Nama menu dan operator bisa berbeda pada versi lain.

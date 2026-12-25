@@ -239,4 +239,4 @@ Pengaruh skala baru tampak besar jika atributnya sangat berbeda. Lihat Latihan 3
 - `gamma` yang tidak cocok membuat kernel radial menebak satu kelas saja.
 - **Polynominal by Binominal Classification** memungkinkan model dua kelas dipakai untuk banyak kelas.
 
-Di Bab 15, Anda akan mempelajari seleksi fitur dan reduksi dimensi untuk mengurangi atribut Sonar.
+Di [Bab 15](bab-15-seleksi-fitur.md), Anda akan mempelajari seleksi fitur dan reduksi dimensi untuk mengurangi atribut Sonar.
