@@ -76,6 +76,12 @@ nav:
 # --- Plugins ----------------------------------------------------------------
 plugins:
   - search
+  # Klik gambar untuk memperbesar. Berlaku untuk semua gambar di konten;
+  # kecualikan satu gambar dengan { .off-glb }.
+  - glightbox:
+      auto_caption: true # teks alternatif menjadi keterangan
+      background: none
+      shadow: false
 
 # --- Markdown extensions (shared) ------------------------------------------
 markdown_extensions:
