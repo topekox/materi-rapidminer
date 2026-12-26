@@ -2,7 +2,7 @@
 
 Materi belajar RapidMiner (kini dikenal sebagai AI Studio) berbahasa Indonesia, dari pemula sampai praktisi. Setiap bab berisi konsep, langkah detail, screenshot dari aplikasi asli, contoh, latihan, dan jawabannya.
 
-**Baca di sini:** <https://topekox.github.io/materi-rapidminer/>
+**Baca di sini:** <https://topekox.my.id/materi-rapidminer/>
 
 Situs dibangun dengan [MkDocs](https://www.mkdocs.org/) + [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/).
 
